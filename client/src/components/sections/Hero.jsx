@@ -1,11 +1,7 @@
 import alya from '../../assets/images/alya.png'
 import { TrophyIcon } from '../ui/Icons'
+import { profile } from '../../data/profile'
 
-const socials = [
-  { label: 'LinkedIn', short: 'in', href: '#' },
-  { label: 'GitHub', short: 'gh', href: 'https://github.com/alyaasfor20041111-design' },
-  { label: 'Instagram', short: 'ig', href: 'https://www.instagram.com/alya.loading' },
-]
 
 const stats = [
   { value: '4', label: 'مشاريع حقيقية', color: 'text-pink' },
@@ -97,10 +93,10 @@ function Hero() {
               خلّينا نحكي
             </a>
             <div className="mr-2 flex gap-2">
-              {socials.map((s) => (
+              {profile.socials.map((s) => (
                 <a
                   key={s.label}
-                  href={s.href}
+                  href={s.href || '#'}
                   aria-label={s.label}
                   target="_blank"
                   rel="noreferrer"
