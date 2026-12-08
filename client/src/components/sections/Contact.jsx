@@ -103,9 +103,9 @@ function Contact() {
             <span>CONTACT</span>
           </span>
           <h2 className="font-ruqaa text-8xl leading-none font-bold md:text-[120px]">
-            خلّينا
+            تواصل
             <br />
-            <span className="text-pink">نحكي.</span>
+            <span className="text-pink">معي.</span>
           </h2>
           <p className="text-xl font-light text-mut">مشروع، فرصة تدريب، أو حديث عن البرمجة — بردّ على كل رسالة.</p>
           <a href={`mailto:${profile.email}`} dir="ltr" className="self-start border-b-2 border-pink pb-1 font-mono text-[19px] break-all hover:text-pink">
