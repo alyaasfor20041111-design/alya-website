@@ -1,17 +1,46 @@
 import alya from '../../assets/images/alya.png'
-import { TrophyIcon } from '../ui/Icons'
-import { profile } from '../../data/profile'
-
+import { BriefcaseIcon, GraduationIcon, NotebookIcon, PythonIcon } from '../ui/Icons'
+import { articles } from '../../data/articles'
+import { projects } from '../../data/projects'
 
 const stats = [
-  { value: '4', label: 'مشاريع حقيقية', color: 'text-pink' },
-  { value: '+25', label: 'درس بايثون منشور', color: 'text-orange' },
-  { value: '2026', label: 'مسابقة برمجية', color: 'text-pink' },
-  { value: '2027', label: 'سنة التخرّج', color: 'text-leaf' },
+  { value: projects.length, label: 'مشاريع حقيقية', Icon: BriefcaseIcon, className: 'bg-pink text-white' },
+  { value: '+25', label: 'درس بايثون', Icon: PythonIcon, className: 'bg-orange text-white' },
+  { value: articles.length, label: 'مقالات', Icon: NotebookIcon, className: 'bg-sun text-[#16223A]' },
+  { value: '2027', label: 'سنة التخرّج', Icon: GraduationIcon, className: 'bg-leaf text-white' },
 ]
 
-const skills = ['REACT', 'JAVASCRIPT', 'TAILWIND', 'HTML / CSS', 'GIT', 'PYTHON', 'AI ENGINEERING']
-const starColors = ['text-pink', 'text-orange', 'text-leaf']
+const skills = [
+  { name: 'REACT', color: 'bg-sky' },
+  { name: 'NEXT.JS', color: 'bg-ink' },
+  { name: 'JAVASCRIPT', color: 'bg-sun' },
+  { name: 'NODE.JS', color: 'bg-leaf' },
+  { name: 'TAILWIND', color: 'bg-sky' },
+  { name: 'HTML / CSS', color: 'bg-orange' },
+  { name: 'GIT', color: 'bg-orange' },
+  { name: 'GITHUB', color: 'bg-ink' },
+  { name: 'PYTHON', color: 'bg-sun' },
+  { name: 'AI', color: 'bg-pink' },
+]
+
+function SkillsMarquee() {
+  return (
+    <div dir="ltr" className="overflow-hidden border-t border-line py-6 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+      <div className="marquee flex w-max gap-3">
+        {[...skills, ...skills].map((skill, i) => (
+          <span
+            key={i}
+            aria-hidden={i >= skills.length}
+            className="flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 font-mono text-sm tracking-[1px] text-mut"
+          >
+            <i className={`h-2 w-2 rounded-full ${skill.color}`} />
+            {skill.name}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function Portrait() {
   return (
@@ -31,21 +60,13 @@ function Portrait() {
           <span className="text-pink">const</span> dev = <span className="text-leaf">"Alya"</span>
         </div>
 
-        <div className="absolute top-[250px] -left-7 flex -rotate-4 items-center gap-2.5 rounded-[18px] bg-sun px-4 py-3 text-[#16223A] shadow-float">
-          <TrophyIcon size={26} />
-          <span className="flex flex-col leading-tight">
-            <b className="text-[15px]">مسابقة برمجية</b>
-            <span className="font-mono text-[13px]">2026</span>
-          </span>
-        </div>
-
         <div dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
           <span className="flex justify-between gap-8 font-hand text-2xl leading-none">
             Alya loading...
-            <span className="font-mono text-[13px] text-pink">72%</span>
+            <span className="font-mono text-[13px] text-pink">5%</span>
           </span>
           <span className="flex h-2 w-[190px] overflow-hidden rounded-md bg-track">
-            <i className="w-[72%] bg-gradient-to-r from-pink to-orange" />
+            <i className="w-[5%] rounded-md bg-pink" />
           </span>
         </div>
       </div>
@@ -66,10 +87,6 @@ function Hero() {
               <i className="h-[9px] w-[9px] rounded-full bg-leaf shadow-[0_0_0_5px_rgb(58_165_122/0.22)]" />
               متاحة للتدريب والمشاريع
             </span>
-            <span className="flex items-center gap-2 rounded-full bg-sun-soft px-[18px] py-[7px] text-[15px] font-semibold text-sun-ink">
-              <TrophyIcon />
-              مشاركة بمسابقة برمجية 2026
-            </span>
           </div>
 
           <div>
@@ -82,30 +99,16 @@ function Hero() {
           </div>
 
           <p className="max-w-[580px] text-xl leading-[1.7] font-light text-mut sm:text-2xl">
-            مهندسة برمجيات بصمّم وببني واجهات <b className="font-semibold text-ink">نظيفة وبتحبّها الناس</b> — وعم أشق طريقي نحو هندسة الذكاء الاصطناعي.
+            مهندسة برمجيات، ببني أنظمة بتحل مشاكل حقيقية وبتختصر الوقت والجهد.
           </p>
 
           <div className="mt-1 flex flex-wrap items-center gap-3.5">
             <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:-translate-y-0.5">
-              شوف أعمالي ←
+              تصفّح مشاريعي ←
             </a>
             <a href="#contact" className="rounded-[18px] border border-line bg-tint px-8 py-[17px] text-lg font-semibold transition hover:border-pink">
-              خلّينا نحكي
+              تواصل معي
             </a>
-            <div className="mr-2 flex gap-2">
-              {profile.socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href || '#'}
-                  aria-label={s.label}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line font-mono text-sm transition hover:border-pink hover:text-pink"
-                >
-                  {s.short}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -115,14 +118,19 @@ function Hero() {
       </div>
 
       <div className="wrap pt-14 md:pt-[60px]">
-        <div className="grid grid-cols-2 rounded-card border border-line bg-card shadow-soft md:grid-cols-4">
-          {stats.map((s, i) => (
-            <div key={s.label} className={`flex flex-col gap-1 px-8 py-7 ${i % 2 ? 'border-r border-line' : ''} ${i > 1 ? 'border-t border-line md:border-t-0' : ''} ${i === 2 ? 'md:border-r' : ''}`}>
-              <b className={`font-mono text-[44px] leading-none font-medium ${s.color}`}>{s.value}</b>
-              <span className="text-[15px] text-soft">{s.label}</span>
-            </div>
+        <ul className="mx-auto grid max-w-[1000px] grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
+          {stats.map(({ value, label, Icon, className }, i) => (
+            <li
+              key={label}
+              className={`blob flex aspect-square flex-col items-center justify-center gap-1.5 text-center shadow-float ${className}`}
+              style={{ animationDelay: `${-i * 1.8}s` }}
+            >
+              <Icon size={28} />
+              <b className="font-ruqaa text-[40px] leading-none sm:text-5xl">{value}</b>
+              <span className="text-sm font-medium">{label}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div className="flex justify-center pt-10">
@@ -133,14 +141,7 @@ function Hero() {
       </div>
 
       <div className="wrap pt-2.5">
-        <div dir="ltr" className="flex flex-wrap justify-center gap-[18px] border-t border-line pt-[26px] pb-[30px] font-mono text-[15px] tracking-[2px] text-soft md:justify-between">
-          {skills.map((skill, i) => (
-            <span key={skill} className="flex gap-[18px]">
-              {i > 0 && <span className={starColors[(i - 1) % 3]}>✦</span>}
-              {skill}
-            </span>
-          ))}
-        </div>
+        <SkillsMarquee />
       </div>
     </section>
   )
