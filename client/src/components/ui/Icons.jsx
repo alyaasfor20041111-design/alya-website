@@ -22,3 +22,46 @@ export function WhatsAppIcon({ size = 26 }) {
     </svg>
   )
 }
+
+function Outline({ size, children }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
+
+export function BriefcaseIcon({ size = 24 }) {
+  return (
+    <Outline size={size}>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0M12 12v.01" />
+    </Outline>
+  )
+}
+
+export function PythonIcon({ size = 24 }) {
+  return (
+    <Outline size={size}>
+      <path d="M12 9H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h3M12 15h7a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3" />
+      <path d="M8 9V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4M11 6v.01M13 18v.01" />
+    </Outline>
+  )
+}
+
+export function NotebookIcon({ size = 24 }) {
+  return (
+    <Outline size={size}>
+      <path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM9 4v16M13 8h2M13 12h2" />
+    </Outline>
+  )
+}
+
+export function GraduationIcon({ size = 24 }) {
+  return (
+    <Outline size={size}>
+      <path d="M22 9 12 5 2 9l10 4 10-4v6" />
+      <path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4" />
+    </Outline>
+  )
+}
