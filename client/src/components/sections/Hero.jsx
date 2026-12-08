@@ -23,7 +23,7 @@ function Portrait() {
       <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] sm:scale-100">
         <div className="absolute inset-x-2.5 top-5 bottom-10 rounded-full border border-dashed border-line" />
 
-        <div className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,#E2557B,#F08A3C,#FFE36E,#3AA57A,#E2557B)] p-1.5 shadow-[0_50px_100px_var(--shadow)]">
+        <div className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,#E2557B,#F08A3C,#FFE36E,#3AA57A,#E2557B)] p-1.5 shadow-deep">
           <img
             src={alya}
             alt="رسمة عليا الكرتونية مع لابتوب"
@@ -31,11 +31,11 @@ function Portrait() {
           />
         </div>
 
-        <div dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-[0_20px_40px_var(--shadow)] dark:ring-1 dark:ring-line">
+        <div dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
           <span className="text-pink">const</span> dev = <span className="text-leaf">"Alya"</span>
         </div>
 
-        <div className="absolute top-[250px] -left-7 flex -rotate-4 items-center gap-2.5 rounded-[18px] bg-sun px-4 py-3 text-[#16223A] shadow-[0_20px_40px_var(--shadow)]">
+        <div className="absolute top-[250px] -left-7 flex -rotate-4 items-center gap-2.5 rounded-[18px] bg-sun px-4 py-3 text-[#16223A] shadow-float">
           <TrophyIcon size={26} />
           <span className="flex flex-col leading-tight">
             <b className="text-[15px]">مسابقة برمجية</b>
@@ -43,7 +43,7 @@ function Portrait() {
           </span>
         </div>
 
-        <div dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-[0_20px_40px_var(--shadow)]">
+        <div dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
           <span className="flex justify-between gap-8 font-hand text-2xl leading-none">
             Alya loading...
             <span className="font-mono text-[13px] text-pink">72%</span>
@@ -61,9 +61,9 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[radial-gradient(circle_at_22%_38%,rgb(226_85_123/0.12),transparent_38%),radial-gradient(circle_at_80%_10%,rgb(255_227_110/0.3),transparent_35%),linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] bg-[size:auto,auto,56px_56px,56px_56px] dark:bg-[radial-gradient(circle_at_22%_38%,rgb(226_85_123/0.16),transparent_38%),radial-gradient(circle_at_80%_10%,rgb(255_227_110/0.07),transparent_35%),linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)]"
+      className="hero-bg relative overflow-hidden"
     >
-      <div className="mx-auto flex max-w-[1300px] flex-wrap items-center gap-12 px-5 pt-16 md:px-8 md:pt-[90px]">
+      <div className="wrap flex flex-wrap items-center gap-12 pt-16 md:pt-[90px]">
         <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-6">
           <div className="flex flex-wrap gap-2.5">
             <span className="flex items-center gap-2.5 rounded-full border border-line bg-tint px-[18px] py-[7px] text-[15px] text-mut">
@@ -90,7 +90,7 @@ function Hero() {
           </p>
 
           <div className="mt-1 flex flex-wrap items-center gap-3.5">
-            <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-[0_20px_44px_var(--shadow)] transition hover:-translate-y-0.5">
+            <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:-translate-y-0.5">
               شوف أعمالي ←
             </a>
             <a href="#contact" className="rounded-[18px] border border-line bg-tint px-8 py-[17px] text-lg font-semibold transition hover:border-pink">
@@ -118,8 +118,8 @@ function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1300px] px-5 pt-14 md:px-8 md:pt-[60px]">
-        <div className="grid grid-cols-2 rounded-card border border-line bg-card shadow-[0_30px_70px_var(--shadow)] md:grid-cols-4">
+      <div className="wrap pt-14 md:pt-[60px]">
+        <div className="grid grid-cols-2 rounded-card border border-line bg-card shadow-soft md:grid-cols-4">
           {stats.map((s, i) => (
             <div key={s.label} className={`flex flex-col gap-1 px-8 py-7 ${i % 2 ? 'border-r border-line' : ''} ${i > 1 ? 'border-t border-line md:border-t-0' : ''} ${i === 2 ? 'md:border-r' : ''}`}>
               <b className={`font-mono text-[44px] leading-none font-medium ${s.color}`}>{s.value}</b>
@@ -136,7 +136,7 @@ function Hero() {
         </span>
       </div>
 
-      <div className="mx-auto max-w-[1300px] px-5 pt-2.5 md:px-8">
+      <div className="wrap pt-2.5">
         <div dir="ltr" className="flex flex-wrap justify-center gap-[18px] border-t border-line pt-[26px] pb-[30px] font-mono text-[15px] tracking-[2px] text-soft md:justify-between">
           {skills.map((skill, i) => (
             <span key={skill} className="flex gap-[18px]">

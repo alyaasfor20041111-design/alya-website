@@ -1,0 +1,31 @@
+function SectionTitle({ number, label, title, note }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-7">
+      <div className="relative flex flex-col gap-3">
+        <span
+          aria-hidden="true"
+          dir="ltr"
+          className="pointer-events-none absolute -top-[70px] -right-3.5 font-mono text-[150px] leading-none font-medium text-transparent [-webkit-text-stroke:1px_var(--line)] md:text-[210px]"
+        >
+          {number}
+        </span>
+        <span dir="ltr" className="flex items-center justify-end gap-3 font-mono text-[13px] tracking-[4px] text-pink">
+          <span>{number}</span>
+          <i className="h-px w-10 bg-current" />
+          <span>{label}</span>
+        </span>
+        <h2 className="relative font-ruqaa text-6xl leading-[1.05] font-bold md:text-8xl">
+          {title}
+          <span className="text-pink">.</span>
+        </h2>
+      </div>
+      {note && (
+        <p dir="auto" className="max-w-[430px] text-[19px] font-light text-mut">
+          {note}
+        </p>
+      )}
+    </div>
+  )
+}
+
+export default SectionTitle

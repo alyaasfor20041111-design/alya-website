@@ -19,7 +19,7 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-header backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1300px] items-center justify-between gap-4 px-5 py-4 md:px-8">
+      <div className="wrap flex items-center justify-between gap-4 py-4">
         <Logo />
 
         <nav className="hidden gap-0.5 rounded-full border border-line bg-tint p-1.5 text-[15px] font-medium lg:flex">
@@ -40,7 +40,7 @@ function Header() {
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden h-11 items-center rounded-full bg-pink px-5 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgb(226_85_123/0.35)] transition hover:opacity-90 sm:flex"
+            className="hidden h-11 items-center rounded-full bg-pink px-5 text-[15px] font-semibold text-white shadow-pink transition hover:opacity-90 sm:flex"
           >
             السيرة الذاتية ↓
           </a>
