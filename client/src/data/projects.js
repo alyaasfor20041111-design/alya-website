@@ -3,6 +3,14 @@ import khatwaHome from '../assets/images/khatwa/home.jpg'
 import khatwaJobs from '../assets/images/khatwa/jobs.jpg'
 import khatwaPostJob from '../assets/images/khatwa/post-job.jpg'
 import khatwaResume from '../assets/images/khatwa/resume.jpg'
+import multaqaWelcome from '../assets/images/multaqa/welcome.jpg'
+import multaqaAdmin from '../assets/images/multaqa/admin-dashboard.jpg'
+import multaqaManage from '../assets/images/multaqa/manage-bookings.jpg'
+import multaqaHalls from '../assets/images/multaqa/halls.jpg'
+import multaqaUser from '../assets/images/multaqa/user-dashboard.jpg'
+import multaqaBookings from '../assets/images/multaqa/my-bookings.jpg'
+import multaqaLogin from '../assets/images/multaqa/login.jpg'
+import multaqaSplash from '../assets/images/multaqa/splash.jpg'
 
 export const categories = [
   { id: 'web', label: 'مواقع وأنظمة ويب' },
@@ -62,13 +70,13 @@ export const projects = [
     repoUrl: 'https://github.com/alyaasfor20041111-design/khatwa-project',
   },
   {
-    slug: 'smart-hall-booking',
+    slug: 'multaqa',
     number: '03',
-    title: 'نظام حجز القاعات الذكي',
+    title: 'نظام ملتقى',
     category: 'desktop',
     tag: 'C# · WPF',
     badge: 'تطبيق سطح مكتب · SmartHallBooking',
-    summary: 'نظام لإدارة القاعات وتنظيم حجوزاتها بدل التسجيل اليدوي، مع منع تعارض المواعيد.',
+    summary: 'منصة ذكية لحجز وإدارة القاعات بدل التسجيل اليدوي، مع منع تعارض المواعيد.',
     status: 'تطبيق سطح مكتب',
     note: 'C# app',
     color: 'var(--color-navy)',
@@ -94,6 +102,8 @@ export const projects = [
       { title: 'إدارة الحجوزات', text: 'المسؤول بيتابع الطلبات وبيحدّث حالتها.' },
     ],
     stack: ['C#', 'WPF', 'XAML', 'MySQL', 'Material Design'],
+    image: multaqaWelcome,
+    gallery: [multaqaAdmin, multaqaManage, multaqaHalls, multaqaUser, multaqaBookings, multaqaLogin, multaqaSplash],
   },
   {
     slug: 'creators-tool',

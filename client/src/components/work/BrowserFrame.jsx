@@ -13,11 +13,13 @@ function BrowserFrame({ project }) {
         <img src={project.image} alt={`الصفحة الرئيسية لـ ${project.title}`} className="block w-full" />
       </div>
 
-      <div className="absolute bottom-6 left-6 hidden h-[300px] w-[150px] rounded-[30px] bg-navy p-2 shadow-[0_30px_60px_rgb(0_0_0/0.45)] sm:block">
-        <div className="h-full w-full overflow-hidden rounded-[23px] bg-white">
-          <img src={project.image} alt={`${project.title} على الموبايل`} className="h-full w-full object-cover object-[75%_top]" />
+      {project.category !== 'desktop' && (
+        <div className="absolute bottom-6 left-6 hidden h-[300px] w-[150px] rounded-[30px] bg-navy p-2 shadow-[0_30px_60px_rgb(0_0_0/0.45)] sm:block">
+          <div className="h-full w-full overflow-hidden rounded-[23px] bg-white">
+            <img src={project.image} alt={`${project.title} على الموبايل`} className="h-full w-full object-cover object-[75%_top]" />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
