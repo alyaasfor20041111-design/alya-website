@@ -8,7 +8,7 @@ export function SectionLabel({ number, label }) {
   )
 }
 
-function SectionTitle({ number, label, title, note }) {
+function SectionTitle({ as: Heading = 'h2', number, label, title, note }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-7">
       <div className="relative flex flex-col gap-3">
@@ -20,10 +20,10 @@ function SectionTitle({ number, label, title, note }) {
           {number}
         </span>
         <SectionLabel number={number} label={label} />
-        <h2 className="relative font-ruqaa text-6xl leading-[1.05] font-bold md:text-8xl">
+        <Heading className="relative font-ruqaa text-6xl leading-[1.05] font-bold md:text-8xl">
           {title}
           <span className="text-pink">.</span>
-        </h2>
+        </Heading>
       </div>
       {note && (
         <p dir="auto" className="max-w-[430px] text-[19px] font-light text-mut">

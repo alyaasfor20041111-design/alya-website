@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export function useActiveSection(ids) {
+export function useActiveSection(ids, pathname) {
   const [active, setActive] = useState(null)
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function useActiveSection(ids) {
     })
 
     return () => observer.disconnect()
-  }, [ids])
+  }, [ids, pathname])
 
   return active
 }

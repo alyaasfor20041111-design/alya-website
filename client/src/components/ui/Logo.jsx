@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export function LogoMark({ className = '' }) {
   return (
     <span className={`flex flex-col items-center justify-center gap-0.5 font-hand leading-[0.8] ${className}`}>
@@ -13,7 +15,7 @@ export function LogoMark({ className = '' }) {
 
 function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-3.5">
+    <Link to="/" className="flex items-center gap-3.5">
       <LogoMark className="h-[50px] w-[50px] rounded-2xl bg-ink text-4xl text-bg" />
       <span className="flex flex-col leading-tight">
         <b className="whitespace-nowrap text-lg font-semibold">عليا عصفور</b>
@@ -21,7 +23,7 @@ function Logo() {
           SOFTWARE ENGINEER
         </span>
       </span>
-    </a>
+    </Link>
   )
 }
 
