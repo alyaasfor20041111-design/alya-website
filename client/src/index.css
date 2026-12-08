@@ -99,3 +99,10 @@
 ::view-transition-new(root) {
   animation-duration: 0.35s;
 }
+
+@utility card-glow {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(150deg, rgb(226 85 123 / 0.38), var(--line) 45%, var(--line)) border-box;
+}
