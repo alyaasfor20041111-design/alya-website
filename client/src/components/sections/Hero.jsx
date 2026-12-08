@@ -1,12 +1,13 @@
 import alya from '../../assets/images/alya.png'
 import { IconBrandPython, IconBriefcase, IconNotebook, IconSchool } from '@tabler/icons-react'
 import { articles } from '../../data/articles'
+import { profile } from '../../data/profile'
 import { projects } from '../../data/projects'
 
 const stats = [
   { value: projects.length, label: 'مشاريع حقيقية', Icon: IconBriefcase, className: 'bg-pink text-white' },
-  { value: '+25', label: 'درس بايثون', Icon: IconBrandPython, className: 'bg-orange text-white' },
-  { value: articles.length, label: 'مقالات', Icon: IconNotebook, className: 'bg-sun text-[#16223A]' },
+  { value: profile.stats.pythonLessons, label: 'درس بايثون', Icon: IconBrandPython, className: 'bg-orange text-white' },
+  { value: articles.length, label: 'مقالات', Icon: IconNotebook, className: 'bg-sun text-navy' },
   { value: '2027', label: 'سنة التخرّج', Icon: IconSchool, className: 'bg-leaf text-white' },
 ]
 
@@ -48,11 +49,11 @@ function Portrait() {
       <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] sm:scale-100">
         <div className="absolute inset-x-2.5 top-5 bottom-10 rounded-full border border-dashed border-line" />
 
-        <div className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,#E2557B,#F08A3C,#FFE36E,#3AA57A,#E2557B)] p-1.5 shadow-deep">
+        <div className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
           <img
             src={alya}
             alt="رسمة عليا الكرتونية مع لابتوب"
-            className="h-full w-full rounded-full border-[6px] border-bg bg-[#FFF1B8] object-cover object-top"
+            className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top"
           />
         </div>
 
@@ -76,10 +77,7 @@ function Portrait() {
 
 function Hero() {
   return (
-    <section
-      id="top"
-      className="hero-bg relative overflow-hidden"
-    >
+    <section id="top" className="hero-bg relative overflow-hidden">
       <div className="wrap flex flex-wrap items-center gap-12 pt-16 md:pt-[90px]">
         <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-6">
           <div className="flex flex-wrap gap-2.5">

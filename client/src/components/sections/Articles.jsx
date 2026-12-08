@@ -1,12 +1,13 @@
 import SectionTitle from '../ui/SectionTitle'
 import { articles, readTime } from '../../data/articles'
+import { twoDigits } from '../../utils/format'
 
 const numberColors = ['text-leaf', 'text-orange', 'text-sky']
 
 function FeaturedArticle({ article }) {
   return (
     <article className="card-glow flex min-w-0 flex-[1_1_520px] flex-col overflow-hidden rounded-[36px] shadow-deep">
-      <div className="relative flex h-[300px] flex-col items-center justify-center gap-1 bg-sun bg-[linear-gradient(rgb(22_34_58/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(22_34_58/0.08)_1px,transparent_1px)] bg-[size:28px_28px] text-[#16223A]">
+      <div className="relative flex h-[300px] flex-col items-center justify-center gap-1 bg-sun bg-[linear-gradient(rgb(27_39_64/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(27_39_64/0.08)_1px,transparent_1px)] bg-[size:28px_28px] text-navy">
         <span dir="ltr" className="font-mono text-[13px] tracking-[4px]">
           DAY 01 → 25
         </span>
@@ -31,7 +32,7 @@ function FeaturedArticle({ article }) {
 function ArticleRow({ article, index }) {
   return (
     <a href={`/articles/${article.slug}`} className="card-glow group flex items-center gap-5 rounded-[26px] px-[26px] py-6">
-      <span className={`flex-none font-mono text-[34px] leading-none ${numberColors[index % 3]}`}>{String(index + 1).padStart(2, '0')}</span>
+      <span className={`flex-none font-mono text-[34px] leading-none ${numberColors[index % 3]}`}>{twoDigits(index + 1)}</span>
       <div className="flex min-w-0 grow flex-col gap-1">
         <span className="text-[13px] text-soft">{readTime(article.minutes)}</span>
         <h3 className="text-xl leading-[1.45] font-semibold group-hover:text-pink">{article.title}</h3>

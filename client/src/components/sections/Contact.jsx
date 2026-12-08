@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SectionLabel } from '../ui/SectionTitle'
 import { profile } from '../../data/profile'
 
 const requestTypes = ['فرصة تدريب', 'مشروع موقع', 'تعاون بالمحتوى', 'غير ذلك']
@@ -91,17 +92,10 @@ function ContactForm() {
 
 function Contact() {
   return (
-    <section
-      id="contact"
-      className="bg-[radial-gradient(circle_at_80%_30%,rgb(226_85_123/0.12),transparent_40%),linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] bg-[size:auto,56px_56px,56px_56px]"
-    >
+    <section id="contact" className="contact-bg">
       <div className="wrap flex flex-wrap items-start gap-14 pt-28 pb-14 md:pt-[140px] md:pb-[60px]">
         <div className="flex flex-[1_1_440px] flex-col gap-[22px]">
-          <span dir="ltr" className="flex items-center justify-end gap-3 font-mono text-[13px] tracking-[4px] text-pink">
-            <span>08</span>
-            <i className="h-px w-10 bg-current" />
-            <span>CONTACT</span>
-          </span>
+          <SectionLabel number="08" label="CONTACT" />
           <h2 className="font-ruqaa text-8xl leading-none font-bold md:text-[120px]">
             تواصل
             <br />
@@ -112,8 +106,8 @@ function Contact() {
             {profile.email}
           </a>
           <div className="flex flex-wrap gap-2.5 text-[15px] font-semibold">
-            {profile.socials.map((s) => (
-              <a key={s.label} href={s.href || '#'} target="_blank" rel="noreferrer" className="rounded-full border border-line bg-tint px-5 py-[9px] transition hover:border-pink hover:text-pink">
+            {profile.socials.filter((s) => s.href).map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-line bg-tint px-5 py-[9px] transition hover:border-pink hover:text-pink">
                 {s.label} ↗
               </a>
             ))}

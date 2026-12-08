@@ -3,7 +3,7 @@ import { projects } from '../../data/projects'
 
 function BrowserFrame({ project }) {
   return (
-    <div className="relative flex min-h-[320px] min-w-0 flex-[1_1_620px] items-end overflow-hidden rounded-[28px] bg-leaf bg-[radial-gradient(circle_at_80%_0%,rgb(255_255_255/0.25),transparent_50%)] px-6 pt-14 md:px-11">
+    <div className="relative flex min-h-[320px] min-w-0 flex-[1_1_620px] items-end overflow-hidden rounded-card bg-leaf bg-[radial-gradient(circle_at_80%_0%,rgb(255_255_255/0.25),transparent_50%)] px-6 pt-14 md:px-11">
       <span className="absolute top-3.5 right-7 font-mono text-[130px] leading-none text-white/15">{project.number}</span>
 
       <div className="relative w-full overflow-hidden rounded-t-2xl shadow-[0_-10px_50px_rgb(0_0_0/0.25)]">
@@ -16,7 +16,7 @@ function BrowserFrame({ project }) {
         <img src={project.image} alt={`الصفحة الرئيسية لـ ${project.title}`} className="block w-full" />
       </div>
 
-      <div className="absolute bottom-6 left-6 hidden h-[300px] w-[150px] rounded-[30px] bg-[#16223A] p-2 shadow-[0_30px_60px_rgb(0_0_0/0.45)] sm:block">
+      <div className="absolute bottom-6 left-6 hidden h-[300px] w-[150px] rounded-[30px] bg-navy p-2 shadow-[0_30px_60px_rgb(0_0_0/0.45)] sm:block">
         <div className="h-full w-full overflow-hidden rounded-[23px] bg-white">
           <img src={project.image} alt={`${project.title} على الموبايل`} className="h-full w-full object-cover object-[75%_top]" />
         </div>
@@ -37,7 +37,7 @@ function FeaturedProject({ project }) {
       <BrowserFrame project={project} />
 
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-[18px] px-4 py-6 md:px-[26px] md:py-[30px]">
-        <span className="self-start rounded-full bg-sun px-4 py-1 text-sm font-bold text-[#16223A]">{project.badge}</span>
+        <span className="self-start rounded-full bg-sun px-4 py-1 text-sm font-bold text-navy">{project.badge}</span>
         <h3 className="font-ruqaa text-5xl leading-[1.1] font-bold md:text-[58px]">
           <a href={`/work/${project.slug}`} className="hover:text-pink">
             {project.title}
@@ -59,12 +59,16 @@ function FeaturedProject({ project }) {
         </p>
 
         <div className="mt-auto flex flex-wrap gap-3">
-          <a href={project.liveUrl || '#'} target="_blank" rel="noreferrer" className="rounded-[14px] bg-ink px-[26px] py-[13px] font-bold text-bg transition hover:-translate-y-0.5">
-            زيارة الموقع ↗
-          </a>
-          <a href={project.repoUrl || '#'} target="_blank" rel="noreferrer" className="rounded-[14px] border border-line px-6 py-3 font-semibold transition hover:border-pink">
-            الكود ↗
-          </a>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-[14px] bg-ink px-[26px] py-[13px] font-bold text-bg transition hover:-translate-y-0.5">
+              زيارة الموقع ↗
+            </a>
+          )}
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="rounded-[14px] border border-line px-6 py-3 font-semibold transition hover:border-pink">
+              الكود ↗
+            </a>
+          )}
         </div>
       </div>
     </article>

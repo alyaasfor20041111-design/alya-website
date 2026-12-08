@@ -1,4 +1,5 @@
 import SectionTitle from '../ui/SectionTitle'
+import { twoDigits } from '../../utils/format'
 
 const steps = [
   { title: 'بفهم', text: 'بسمع المشكلة من صاحبها، وبحدد شو لازم ينبني بالضبط.', color: 'var(--color-pink)' },
@@ -15,7 +16,7 @@ function Process() {
         {steps.map((step, i) => (
           <li key={step.title} className="card-glow flex flex-col gap-3 rounded-[30px] p-[34px]">
             <span className="font-mono text-[68px] leading-none text-transparent" style={{ WebkitTextStroke: `2px ${step.color}` }}>
-              {String(i + 1).padStart(2, '0')}
+              {twoDigits(i + 1)}
             </span>
             <b className="text-2xl font-semibold">{step.title}</b>
             <span className="text-base text-mut">{step.text}</span>

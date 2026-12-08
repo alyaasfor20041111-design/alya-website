@@ -1,3 +1,13 @@
+export function SectionLabel({ number, label }) {
+  return (
+    <span dir="ltr" className="flex items-center justify-end gap-3 font-mono text-[13px] tracking-[4px] text-pink">
+      <span>{number}</span>
+      <i className="h-px w-10 bg-current" />
+      <span>{label}</span>
+    </span>
+  )
+}
+
 function SectionTitle({ number, label, title, note }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-7">
@@ -9,11 +19,7 @@ function SectionTitle({ number, label, title, note }) {
         >
           {number}
         </span>
-        <span dir="ltr" className="flex items-center justify-end gap-3 font-mono text-[13px] tracking-[4px] text-pink">
-          <span>{number}</span>
-          <i className="h-px w-10 bg-current" />
-          <span>{label}</span>
-        </span>
+        <SectionLabel number={number} label={label} />
         <h2 className="relative font-ruqaa text-6xl leading-[1.05] font-bold md:text-8xl">
           {title}
           <span className="text-pink">.</span>

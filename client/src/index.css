@@ -70,6 +70,9 @@
   --color-pink: #E2557B;
   --color-pink-light: #EE6A8D;
   --color-navy: #1B2740;
+  --color-night: #0E1628;
+  --color-cream-mut: #C9CFDA;
+  --color-cream-soft: #8E99AD;
   --color-cream: #FBF7EE;
   --color-sun: #FFE36E;
   --color-orange: #F08A3C;
@@ -147,6 +150,25 @@
       radial-gradient(circle at 80% 10%, rgb(255 227 110 / 0.07), transparent 35%),
       linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  }
+}
+
+@utility contact-bg {
+  background-image:
+    radial-gradient(circle at 80% 30%, rgb(226 85 123 / 0.12), transparent 40%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+}
+
+@utility navy-panel {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+
+  &:where(.dark, .dark *) {
+    background-color: var(--color-night);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
   }
 }
 

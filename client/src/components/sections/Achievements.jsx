@@ -1,8 +1,9 @@
 import SectionTitle from '../ui/SectionTitle'
+import { profile } from '../../data/profile'
 import { IconBrandInstagram, IconBrandPython, IconBuildingStore, IconFlag, IconPuzzle } from '@tabler/icons-react'
 
 const highlights = [
-  { Icon: IconBrandPython, value: '+25', title: 'درس بايثون نشرتهم ', mark: 'يوم بيوم', text: 'سلسلة من الصفر بالعربي.', color: 'var(--color-orange)' },
+  { Icon: IconBrandPython, value: profile.stats.pythonLessons, title: 'درس بايثون نشرتهم ', mark: 'يوم بيوم', text: 'سلسلة من الصفر بالعربي.', color: 'var(--color-orange)' },
   { Icon: IconBuildingStore, value: '01', title: 'أول موقع ', mark: 'لزبون حقيقي', text: 'موقع سوق الهال لتجارة عائلتي.', color: 'var(--color-leaf)' },
   { Icon: IconPuzzle, value: '4', title: 'جولات «تحدي بايثون» جابت ', mark: 'أعلى تفاعل', text: 'اختبارات تفاعلية على الصفحة.', color: 'var(--color-sky)' },
 ]
@@ -26,16 +27,16 @@ function Achievements() {
         <SectionTitle number="02" label="ACHIEVEMENTS" title="الإنجازات" note="خطوات صغيرة… بس كل وحدة إلها قيمة." />
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr]">
-          <article className="flex flex-col justify-between gap-10 rounded-[30px] bg-navy p-8 text-cream shadow-deep sm:col-span-2 md:p-10 lg:col-span-1 lg:row-span-2 dark:bg-[#0E1628] dark:ring-1 dark:ring-line">
+          <article className="flex flex-col justify-between gap-10 rounded-[30px] navy-panel p-8 shadow-deep sm:col-span-2 md:p-10 lg:col-span-1 lg:row-span-2">
             <div>
               <IconBadge Icon={IconBrandInstagram} color="var(--color-pink-light)" background={tint('var(--color-pink-light)', 18)} />
               <span dir="ltr" className="block text-right font-mono text-7xl leading-none text-pink-light md:text-[84px]">
-                +30K
+                {profile.stats.views}
               </span>
               <h3 className="mt-5 text-2xl leading-relaxed font-semibold">
                 مشاهدة على محتواي، <mark className="rounded bg-sun/25 px-1 text-sun">صانعة محتوى</mark> بالعربي.
               </h3>
-              <p className="mt-2 text-base text-[#C9CFDA]">بشرح البرمجة ببساطة على صفحتي <span dir="ltr" className="whitespace-nowrap">Alya Loading</span>.</p>
+              <p className="mt-2 text-base text-cream-mut">بشرح البرمجة ببساطة على صفحتي <span dir="ltr" className="whitespace-nowrap">Alya Loading</span>.</p>
             </div>
             <div aria-hidden="true" className="flex h-16 items-end gap-2">
               {bars.map((h, i) => (
@@ -64,7 +65,7 @@ function Achievements() {
           ))}
 
           <article className="flex flex-col justify-center rounded-[30px] border border-dashed border-line p-8">
-            <IconBadge Icon={IconFlag} color="#16223A" background="var(--color-sun)" />
+            <IconBadge Icon={IconFlag} color="var(--color-navy)" background="var(--color-sun)" />
             <h3 className="mb-1.5 text-lg font-semibold">شاركت بمسابقة برمجية</h3>
             <p className="text-[15px] text-mut">2026 · تجربة علّمتني أفكّر بسرعة تحت ضغط الوقت.</p>
           </article>

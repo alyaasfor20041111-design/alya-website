@@ -30,7 +30,7 @@ function TapeBand() {
         items={tags}
         reverse
         separator={<i className="h-2 w-2 rounded-full bg-pink" />}
-        className="top-[132px] rotate-[1.6deg] bg-sun py-3.5 font-mono text-base tracking-[3px] text-[#16223A] md:top-[166px] md:text-lg"
+        className="top-[132px] rotate-[1.6deg] bg-sun py-3.5 font-mono text-base tracking-[3px] text-navy md:top-[166px] md:text-lg"
       />
     </div>
   )
