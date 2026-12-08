@@ -8,10 +8,15 @@ import Content from '../components/sections/Content'
 import Process from '../components/sections/Process'
 import Journey from '../components/sections/Journey'
 import Contact from '../components/sections/Contact'
+import { useLanguage } from '../i18n/language'
 
 function Home() {
+  const { t } = useLanguage()
+
   return (
     <>
+      <title>{t.meta.title}</title>
+      <meta name="description" content={t.meta.description} />
       <Hero />
       <About />
       <TapeBand />

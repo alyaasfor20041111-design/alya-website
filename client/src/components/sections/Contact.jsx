@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { SectionLabel } from '../ui/SectionTitle'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/language'
 
-const requestTypes = ['فرصة تدريب', 'مشروع موقع', 'تعاون بالمحتوى', 'غير ذلك']
-const emptyForm = { name: '', email: '', type: requestTypes[0], message: '' }
+const emptyForm = { name: '', email: '', type: 0, message: '' }
 
 const inputClass = 'rounded-[14px] border border-line bg-bg px-3.5 py-[13px] text-base text-ink outline-none transition placeholder:text-soft focus:border-pink'
 
 function validate(form) {
   const errors = {}
-  if (!form.name.trim()) errors.name = 'اكتب اسمك'
-  if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = 'الإيميل مش صحيح'
-  if (form.message.trim().length < 10) errors.message = 'الرسالة قصيرة كتير'
+  if (!form.name.trim()) errors.name = true
+  if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = true
+  if (form.message.trim().length < 10) errors.message = true
   return errors
 }
 
@@ -19,6 +19,8 @@ function ContactForm() {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const { t } = useLanguage()
+  const c = t.contact
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value })
 
@@ -28,7 +30,7 @@ function ContactForm() {
     setErrors(found)
     if (Object.keys(found).length) return
 
-    const subject = `${form.type} — ${form.name}`
+    const subject = `${c.types[form.type]} — ${form.name}`
     const body = `${form.message}\n\n${form.name}\n${form.email}`
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
@@ -37,53 +39,51 @@ function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex min-w-0 flex-[1_1_480px] flex-col gap-4 rounded-panel border border-line bg-card p-7 shadow-deep md:p-[38px]">
-      <b className="text-[22px] font-semibold">احكيلي عن فكرتك</b>
+      <b className="text-[22px] font-semibold">{c.formTitle}</b>
 
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-[15px] font-medium text-mut">
-          الاسم
-          <input type="text" value={form.name} onChange={update('name')} placeholder="اسمك" className={inputClass} />
-          {errors.name && <span className="text-sm text-pink">{errors.name}</span>}
+          {c.name}
+          <input type="text" value={form.name} onChange={update('name')} placeholder={c.namePlaceholder} className={inputClass} />
+          {errors.name && <span className="text-sm text-pink">{c.errors.name}</span>}
         </label>
         <label className="flex flex-col gap-1.5 text-[15px] font-medium text-mut">
-          الإيميل
-          <input type="email" dir="ltr" value={form.email} onChange={update('email')} placeholder="you@email.com" className={`${inputClass} text-right`} />
-          {errors.email && <span className="text-sm text-pink">{errors.email}</span>}
+          {c.email}
+          <input type="email" dir="ltr" value={form.email} onChange={update('email')} placeholder="you@email.com" className={`${inputClass} rtl:text-right`} />
+          {errors.email && <span className="text-sm text-pink">{c.errors.email}</span>}
         </label>
       </div>
 
       <fieldset className="flex flex-col gap-2 text-[15px] font-medium text-mut">
-        <legend className="mb-2">نوع الطلب</legend>
+        <legend className="mb-2">{c.type}</legend>
         <div className="flex flex-wrap gap-2">
-          {requestTypes.map((type) => (
+          {c.types.map((label, type) => (
             <button
-              key={type}
+              key={label}
               type="button"
               aria-pressed={form.type === type}
               onClick={() => setForm({ ...form, type })}
-              className={`cursor-pointer rounded-full px-4 py-1.5 transition ${
-                form.type === type ? 'bg-ink text-bg' : 'border border-line hover:border-pink'
-              }`}
+              className={`cursor-pointer rounded-full px-4 py-1.5 transition ${form.type === type ? 'bg-ink text-bg' : 'border border-line hover:border-pink'}`}
             >
-              {type}
+              {label}
             </button>
           ))}
         </div>
       </fieldset>
 
       <label className="flex flex-col gap-1.5 text-[15px] font-medium text-mut">
-        الرسالة
-        <textarea rows="4" value={form.message} onChange={update('message')} placeholder="احكيلي عن فكرتك…" className={`${inputClass} resize-y`} />
-        {errors.message && <span className="text-sm text-pink">{errors.message}</span>}
+        {c.message}
+        <textarea rows="4" value={form.message} onChange={update('message')} placeholder={c.messagePlaceholder} className={`${inputClass} resize-y`} />
+        {errors.message && <span className="text-sm text-pink">{c.errors.message}</span>}
       </label>
 
       <button type="submit" className="cursor-pointer rounded-2xl bg-pink p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90">
-        أرسل الرسالة ←
+        {c.send}
       </button>
 
       {sent && (
         <p role="status" className="rounded-2xl bg-leaf/15 p-3.5 text-center text-[15px] text-ink">
-          انفتح تطبيق الإيميل عندك والرسالة جاهزة — بس اضغط «إرسال».
+          {c.sent}
         </p>
       )}
     </form>
@@ -91,26 +91,30 @@ function ContactForm() {
 }
 
 function Contact() {
+  const { t } = useLanguage()
+
   return (
     <section id="contact" className="contact-bg">
       <div className="wrap flex flex-wrap items-start gap-14 pt-28 pb-14 md:pt-[140px] md:pb-[60px]">
         <div className="flex flex-[1_1_440px] flex-col gap-[22px]">
           <SectionLabel number="08" label="CONTACT" />
-          <h2 className="font-ruqaa text-8xl leading-none font-bold md:text-[120px]">
-            تواصل
+          <h2 className="font-ruqaa text-8xl leading-none font-bold md:text-[120px] ltr:text-6xl ltr:md:text-[96px]">
+            {t.contact.title}
             <br />
-            <span className="text-pink">معي.</span>
+            <span className="text-pink">{t.contact.titleMark}</span>
           </h2>
-          <p className="text-xl font-light text-mut">مشروع، فرصة تدريب، أو حديث عن البرمجة — بردّ على كل رسالة.</p>
+          <p className="text-xl font-light text-mut">{t.contact.text}</p>
           <a href={`mailto:${profile.email}`} dir="ltr" className="self-start border-b-2 border-pink pb-1 font-mono text-[19px] break-all hover:text-pink">
             {profile.email}
           </a>
           <div className="flex flex-wrap gap-2.5 text-[15px] font-semibold">
-            {profile.socials.filter((s) => s.href).map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-line bg-tint px-5 py-[9px] transition hover:border-pink hover:text-pink">
-                {s.label} ↗
-              </a>
-            ))}
+            {profile.socials
+              .filter((s) => s.href)
+              .map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-line bg-tint px-5 py-[9px] transition hover:border-pink hover:text-pink">
+                  {s.label} ↗
+                </a>
+              ))}
           </div>
         </div>
 

@@ -94,6 +94,11 @@
   --shadow-pink: 0 10px 30px rgb(226 85 123 / 0.35);
 }
 
+html[dir="ltr"] {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-ruqaa: "Playfair Display", serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

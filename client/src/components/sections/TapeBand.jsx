@@ -1,4 +1,5 @@
-const words = ['واجهات', 'تصميم', 'React', 'بايثون', 'ذكاء اصطناعي', 'مقالات', 'محتوى']
+import { useLanguage } from '../../i18n/language'
+
 const tags = ['ALYA LOADING', 'SOFTWARE ENGINEER', 'CLASS OF 2027', 'CODE · DESIGN · CONTENT']
 
 function Tape({ items, separator, className, reverse }) {
@@ -19,19 +20,16 @@ function Tape({ items, separator, className, reverse }) {
 }
 
 function TapeBand() {
+  const { t } = useLanguage()
+
   return (
     <div aria-hidden="true" className="relative h-[220px] overflow-hidden md:h-[260px]">
       <Tape
-        items={words}
+        items={t.tape}
         separator={<span className="text-xl text-sun">✦</span>}
         className="top-10 z-10 -rotate-2 border-y-2 border-y-pink-light bg-pink py-3 font-ruqaa text-[30px] leading-[1.3] text-white shadow-float md:text-[38px]"
       />
-      <Tape
-        items={tags}
-        reverse
-        separator={<i className="h-2 w-2 rounded-full bg-pink" />}
-        className="top-[132px] rotate-[1.6deg] bg-sun py-3.5 font-mono text-base tracking-[3px] text-navy md:top-[166px] md:text-lg"
-      />
+      <Tape items={tags} reverse separator={<i className="h-2 w-2 rounded-full bg-pink" />} className="top-[132px] rotate-[1.6deg] bg-sun py-3.5 font-mono text-base tracking-[3px] text-navy md:top-[166px] md:text-lg" />
     </div>
   )
 }

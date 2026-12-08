@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { IconArrowUp } from '@tabler/icons-react'
 import { WhatsAppIcon } from '../ui/Icons'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/language'
 
-const whatsappMessage = encodeURIComponent('مرحبا عليا، شفت موقعك وحابب نحكي')
 const RADIUS = 25
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
@@ -30,14 +30,15 @@ function useScrollProgress() {
 function FloatingButtons() {
   const progress = useScrollProgress()
   const showTop = progress > 0.05
+  const { t } = useLanguage()
 
   return (
-    <div className="fixed bottom-5 left-5 z-40 flex flex-col items-center gap-3 md:bottom-7 md:left-7">
+    <div className="fixed end-5 bottom-5 z-40 flex flex-col items-center gap-3 md:end-7 md:bottom-7">
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0 })}
-        aria-label="للأعلى"
-        title="للأعلى"
+        aria-label={t.floating.top}
+        title={t.floating.top}
         tabIndex={showTop ? 0 : -1}
         className={`relative grid h-14 w-14 cursor-pointer place-items-center rounded-full bg-card text-ink shadow-float transition duration-300 hover:text-pink ${
           showTop ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
@@ -62,11 +63,11 @@ function FloatingButtons() {
 
       {profile.whatsapp && (
         <a
-          href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}?text=${whatsappMessage}`}
+          href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t.floating.whatsappMessage)}`}
           target="_blank"
           rel="noreferrer"
-          aria-label="راسليني على واتساب"
-          title="واتساب"
+          aria-label={t.floating.whatsapp}
+          title="WhatsApp"
           className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_14px_30px_rgb(37_211_102/0.4)] transition hover:opacity-90"
         >
           <WhatsAppIcon />

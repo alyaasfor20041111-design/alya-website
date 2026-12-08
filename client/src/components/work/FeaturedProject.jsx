@@ -1,12 +1,11 @@
 import BrowserFrame from './BrowserFrame'
 import ProjectLinks from './ProjectLinks'
+import { projectFacts } from './facts'
+import { useLanguage } from '../../i18n/language'
 
 function FeaturedProject({ project }) {
-  const facts = [
-    { label: 'المشكلة', value: project.problem, color: 'text-pink' },
-    { label: 'الحل', value: project.solution, color: 'text-orange' },
-    { label: 'لمين', value: project.audience, color: 'text-leaf' },
-  ]
+  const { t } = useLanguage()
+  const facts = projectFacts(project, t.work.facts)
 
   return (
     <article className="card-glow flex flex-wrap items-stretch gap-5 rounded-[40px] p-[18px] shadow-deep">
@@ -26,7 +25,7 @@ function FeaturedProject({ project }) {
           ))}
         </dl>
 
-        <p dir="ltr" className="text-right font-mono text-sm text-soft">
+        <p dir="ltr" className="self-start font-mono text-sm text-soft">
           {project.stack.join(' · ')}
         </p>
 

@@ -2,7 +2,9 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import BrowserFrame from '../components/work/BrowserFrame'
 import CardCover from '../components/work/CardCover'
 import ProjectLinks from '../components/work/ProjectLinks'
-import { projects } from '../data/projects'
+import { projectFacts } from '../components/work/facts'
+import { useProjects } from '../i18n/content'
+import { useLanguage } from '../i18n/language'
 import { twoDigits } from '../utils/format'
 
 function Section({ number, title, children }) {
@@ -21,19 +23,17 @@ function Section({ number, title, children }) {
 
 function ProjectPage() {
   const { slug } = useParams()
-  const project = projects.find((p) => p.slug === slug)
+  const { t } = useLanguage()
+  const project = useProjects().find((p) => p.slug === slug)
   if (!project) return <Navigate to="/work" replace />
 
-  const facts = [
-    { label: 'المشكلة', value: project.problem, color: 'text-pink' },
-    { label: 'الحل', value: project.solution, color: 'text-orange' },
-    { label: 'لمين', value: project.audience, color: 'text-leaf' },
-  ].filter((f) => f.value)
+  const labels = t.work.sections
+  const facts = projectFacts(project, t.work.facts)
 
   const sections = [
-    { title: 'الفكرة', body: <p>{project.idea ?? project.summary}</p> },
+    { title: labels.idea, body: <p>{project.idea ?? project.summary}</p> },
     facts.length > 0 && {
-      title: 'المشكلة والحل',
+      title: labels.problemSolution,
       body: (
         <dl className="flex flex-col">
           {facts.map((f) => (
@@ -45,9 +45,9 @@ function ProjectPage() {
         </dl>
       ),
     },
-    project.role && { title: 'دوري', body: <p>{project.role}</p> },
+    project.role && { title: labels.role, body: <p>{project.role}</p> },
     project.features && {
-      title: 'الميزات',
+      title: labels.features,
       body: (
         <ul className="grid gap-3 sm:grid-cols-2">
           {project.features.map((f) => (
@@ -60,7 +60,7 @@ function ProjectPage() {
       ),
     },
     project.steps && {
-      title: 'آلية العمل',
+      title: labels.steps,
       body: (
         <ol className="flex flex-col gap-4">
           {project.steps.map((step, i) => (
@@ -76,9 +76,9 @@ function ProjectPage() {
       ),
     },
     project.stack && {
-      title: 'التقنيات',
+      title: labels.stack,
       body: (
-        <ul dir="ltr" className="flex flex-wrap justify-end gap-2.5">
+        <ul className="flex flex-wrap gap-2.5">
           {project.stack.map((t) => (
             <li key={t} className="rounded-full border border-line bg-tint px-4 py-1.5 font-mono text-sm text-ink">
               {t}
@@ -91,9 +91,9 @@ function ProjectPage() {
 
   return (
     <article className="wrap flex flex-col gap-14 py-16 md:py-24">
-      <title>{`${project.title} — عليا عصفور`}</title>
+      <title>{`${project.title} — ${t.meta.suffix}`}</title>
       <Link to="/work" className="self-start font-semibold text-mut hover:text-pink">
-        → كل الأعمال
+        {t.work.back}
       </Link>
 
       <header className="flex flex-wrap items-center gap-10">
@@ -119,11 +119,11 @@ function ProjectPage() {
 
       {project.gallery && (
         <section className="flex flex-col gap-6">
-          <h2 className="text-2xl font-semibold">لقطات من المشروع</h2>
+          <h2 className="text-2xl font-semibold">{t.work.gallery}</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {project.gallery.map((src, i) => (
               <a key={src} href={src} target="_blank" rel="noreferrer" className="card-glow overflow-hidden rounded-[24px] first:md:col-span-2">
-                <img src={src} alt={`${project.title} — لقطة ${i + 1}`} loading="lazy" className="block w-full" />
+                <img src={src} alt={t.work.shot(project.title, i + 1)} loading="lazy" className="block w-full" />
               </a>
             ))}
           </div>

@@ -3,12 +3,13 @@ import { IconBrandPython, IconBriefcase, IconNotebook, IconSchool } from '@table
 import { articles } from '../../data/articles'
 import { profile } from '../../data/profile'
 import { projects } from '../../data/projects'
+import { useLanguage } from '../../i18n/language'
 
 const stats = [
-  { value: projects.length, label: 'مشاريع حقيقية', Icon: IconBriefcase, className: 'bg-pink text-white' },
-  { value: profile.stats.pythonLessons, label: 'درس بايثون', Icon: IconBrandPython, className: 'bg-orange text-white' },
-  { value: articles.length, label: 'مقالات', Icon: IconNotebook, className: 'bg-sun text-navy' },
-  { value: '2027', label: 'سنة التخرّج', Icon: IconSchool, className: 'bg-leaf text-white' },
+  { key: 'projects', value: projects.length, Icon: IconBriefcase, className: 'bg-pink text-white' },
+  { key: 'lessons', value: profile.stats.pythonLessons, Icon: IconBrandPython, className: 'bg-orange text-white' },
+  { key: 'articles', value: articles.length, Icon: IconNotebook, className: 'bg-sun text-navy' },
+  { key: 'graduation', value: '2027', Icon: IconSchool, className: 'bg-leaf text-white' },
 ]
 
 const skills = [
@@ -29,11 +30,7 @@ function SkillsMarquee() {
     <div dir="ltr" className="overflow-hidden border-t border-line py-6 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
       <div className="marquee flex w-max gap-3">
         {[...skills, ...skills].map((skill, i) => (
-          <span
-            key={i}
-            aria-hidden={i >= skills.length}
-            className="flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 font-mono text-sm tracking-[1px] text-mut"
-          >
+          <span key={i} aria-hidden={i >= skills.length} className="flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 font-mono text-sm tracking-[1px] text-mut">
             <i className={`h-2 w-2 rounded-full ${skill.color}`} />
             {skill.name}
           </span>
@@ -43,18 +40,14 @@ function SkillsMarquee() {
   )
 }
 
-function Portrait() {
+function Portrait({ alt }) {
   return (
     <div className="h-[370px] w-[330px] sm:h-[540px] sm:w-[480px]">
-      <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] sm:scale-100">
+      <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] ltr:origin-top-left sm:scale-100">
         <div className="absolute inset-x-2.5 top-5 bottom-10 rounded-full border border-dashed border-line" />
 
         <div className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
-          <img
-            src={alya}
-            alt="رسمة عليا الكرتونية مع لابتوب"
-            className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top"
-          />
+          <img src={alya} alt={alt} className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top" />
         </div>
 
         <div dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
@@ -76,6 +69,8 @@ function Portrait() {
 }
 
 function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section id="top" className="hero-bg relative overflow-hidden">
       <div className="wrap flex flex-wrap items-center gap-12 pt-16 md:pt-[90px]">
@@ -83,49 +78,43 @@ function Hero() {
           <div className="flex flex-wrap gap-2.5">
             <span className="flex items-center gap-2.5 rounded-full border border-line bg-tint px-[18px] py-[7px] text-[15px] text-mut">
               <i className="h-[9px] w-[9px] rounded-full bg-leaf shadow-[0_0_0_5px_rgb(58_165_122/0.22)]" />
-              متاحة للتدريب والمشاريع
+              {t.hero.available}
             </span>
           </div>
 
           <div>
             <p className="mb-1 font-hand text-[40px] leading-none text-pink" dir="ltr">
-              hello, I'm
+              {t.hero.hello}
             </p>
-            <h1 className="font-ruqaa text-[76px] leading-[1.05] font-bold whitespace-nowrap sm:text-[110px] lg:text-[150px]">
-              عليا <span className="text-pink">عصفور</span>
+            <h1 className="font-ruqaa text-[76px] leading-[1.05] font-bold whitespace-nowrap sm:text-[110px] lg:text-[150px] ltr:text-[54px] ltr:sm:text-[96px] ltr:lg:text-[124px]">
+              {t.hero.first} <span className="text-pink">{t.hero.last}</span>
             </h1>
           </div>
 
-          <p className="max-w-[580px] text-xl leading-[1.7] font-light text-mut sm:text-2xl">
-            مهندسة برمجيات، ببني أنظمة بتحل مشاكل حقيقية وبتختصر الوقت والجهد.
-          </p>
+          <p className="max-w-[580px] text-xl leading-[1.7] font-light text-mut sm:text-2xl">{t.hero.tagline}</p>
 
           <div className="mt-1 flex flex-wrap items-center gap-3.5">
             <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:opacity-90">
-              تصفّح مشاريعي ←
+              {t.hero.browse}
             </a>
             <a href="#contact" className="rounded-[18px] border border-line bg-tint px-8 py-[17px] text-lg font-semibold transition hover:border-pink">
-              تواصل معي
+              {t.hero.contact}
             </a>
           </div>
         </div>
 
         <div className="flex flex-[1_1_460px] justify-center">
-          <Portrait />
+          <Portrait alt={t.hero.portraitAlt} />
         </div>
       </div>
 
       <div className="wrap pt-14 md:pt-[60px]">
         <ul className="mx-auto grid max-w-[1000px] grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
-          {stats.map(({ value, label, Icon, className }, i) => (
-            <li
-              key={label}
-              className={`blob flex aspect-square flex-col items-center justify-center gap-1.5 text-center shadow-float ${className}`}
-              style={{ animationDelay: `${-i * 1.8}s` }}
-            >
+          {stats.map(({ key, value, Icon, className }, i) => (
+            <li key={key} className={`blob flex aspect-square flex-col items-center justify-center gap-1.5 text-center shadow-float ${className}`} style={{ animationDelay: `${-i * 1.8}s` }}>
               <Icon size={28} stroke={1.8} />
               <b className="font-ruqaa text-[40px] leading-none sm:text-5xl">{value}</b>
-              <span className="text-sm font-medium">{label}</span>
+              <span className="text-sm font-medium">{t.hero.stats[key]}</span>
             </li>
           ))}
         </ul>
