@@ -1,5 +1,6 @@
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
+import FloatingButtons from './components/layout/FloatingButtons'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import TapeBand from './components/sections/TapeBand'
@@ -28,6 +29,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <FloatingButtons />
     </>
   )
 }

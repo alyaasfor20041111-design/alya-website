@@ -1,6 +1,7 @@
 export const profile = {
   name: 'عليا عصفور',
   email: 'alyaasfor20041111@gmail.com',
+  whatsapp: '',
   socials: [
     { label: 'LinkedIn', short: 'in', href: '' },
     { label: 'GitHub', short: 'gh', href: 'https://github.com/alyaasfor20041111-design' },
