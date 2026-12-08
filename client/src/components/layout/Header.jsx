@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconMenu2, IconX } from '@tabler/icons-react'
 import Logo from '../ui/Logo'
 import ThemeToggle from '../ui/ThemeToggle'
 import { useActiveSection } from '../../hooks/useActiveSection'
@@ -49,9 +50,9 @@ function Header() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="القائمة"
             aria-expanded={menuOpen}
-            className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line bg-tint text-xl lg:hidden"
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line bg-tint lg:hidden"
           >
-            {menuOpen ? '✕' : '☰'}
+            {menuOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
           </button>
         </div>
       </div>

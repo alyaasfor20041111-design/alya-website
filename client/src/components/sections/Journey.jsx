@@ -4,7 +4,7 @@ const stops = [
   { when: 'البداية', title: 'بداية هندسة البرمجيات', text: 'أول خطوة بعالم البرمجة.', color: 'var(--color-sky)' },
   { when: 'بعدها', title: 'الواجهات و React', text: 'أول مشاريع حقيقية على الويب.', color: 'var(--color-orange)' },
   { when: '2026', title: 'Alya Loading ومسابقة برمجية', text: 'محتوى يومي بالعربي، وأول مشاركة بمسابقة.', color: 'var(--color-pink)' },
-  { when: '2027', title: 'هندسة الذكاء الاصطناعي', text: 'الخطوة الجاية… still loading.', color: 'var(--color-leaf)' },
+  { when: '2027', title: 'التخرّج', text: 'الخطوة الجاية… still loading.', color: 'var(--color-leaf)' },
 ]
 
 function Journey() {
