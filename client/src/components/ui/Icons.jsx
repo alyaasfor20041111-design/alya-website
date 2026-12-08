@@ -7,10 +7,15 @@ export function TrophyIcon({ size = 18 }) {
   )
 }
 
-export function ArrowUpIcon({ size = 20 }) {
+export function RocketIcon({ size = 30 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 19V5M5 12l7-7 7 7" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <path className="rocket-flame" d="M13 24.5c0 2.5 1.3 4.5 3 5.5 1.7-1 3-3 3-5.5z" fill="#F08A3C" />
+      <path d="M14.2 24.5c0 1.6.8 3 1.8 3.7 1-.7 1.8-2.1 1.8-3.7z" fill="#FFE36E" />
+      <path d="M11 17.5l-3.5 3.2v3.3l4.2-2zM21 17.5l3.5 3.2v3.3l-4.2-2z" fill="#E2557B" />
+      <path d="M16 2.5c4 3 5.5 8 5.5 12.5 0 3.5-.8 6.5-1.8 9.5h-7.4c-1-3-1.8-6-1.8-9.5C10.5 10.5 12 5.5 16 2.5z" fill="#FBF7EE" stroke="#1B2740" strokeWidth="1.4" strokeLinejoin="round" />
+      <circle cx="16" cy="12.5" r="2.6" fill="#4A8BE0" stroke="#1B2740" strokeWidth="1.2" />
+      <path d="M13.4 5.6c1.6-.7 3.6-.7 5.2 0" stroke="#E2557B" strokeWidth="1.6" strokeLinecap="round" fill="none" />
     </svg>
   )
 }
