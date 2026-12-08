@@ -59,6 +59,22 @@ function ProjectPage() {
         </ul>
       ),
     },
+    project.steps && {
+      title: 'آلية العمل',
+      body: (
+        <ol className="flex flex-col gap-4">
+          {project.steps.map((step, i) => (
+            <li key={step.title} className="flex items-start gap-4">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink font-mono text-sm text-bg">{i + 1}</span>
+              <span>
+                <b className="block text-ink">{step.title}</b>
+                {step.text}
+              </span>
+            </li>
+          ))}
+        </ol>
+      ),
+    },
     project.stack && {
       title: 'التقنيات',
       body: (
