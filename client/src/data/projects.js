@@ -1,11 +1,20 @@
 import souq from '../assets/images/souq.jpg'
 
+export const categories = [
+  { id: 'web', label: 'مواقع وأنظمة ويب' },
+  { id: 'react', label: 'تطبيقات React' },
+  { id: 'tools', label: 'أدوات' },
+]
+
 export const projects = [
   {
     slug: 'souq-alhal',
     number: '01',
     title: 'موقع سوق الهال',
+    category: 'web',
     badge: 'زبون حقيقي · مشروع عائلي',
+    tag: 'REACT · CLIENT',
+    color: 'var(--color-sky)',
     summary: 'موقع لتجارة عائلتي بالخضرة والفواكه بالجملة، بيخدم أصحاب المحلات والمطاعم كل صبح.',
     problem: 'اتصالات كل صبح للسؤال عن الأسعار',
     solution: 'أسعار يومية وطلب مباشر على واتساب',
@@ -20,6 +29,7 @@ export const projects = [
     slug: 'khatwa',
     number: '02',
     title: 'خطوة',
+    category: 'web',
     tag: 'REACT · JOBS',
     summary: 'منصة توظيف كاملة: بحث عن وظائف وشركات، تقديم، ولوحة تحكم للسيرة الذاتية والطلبات.',
     status: 'منشور',
@@ -31,6 +41,7 @@ export const projects = [
     slug: 'creators-tool',
     number: '03',
     title: 'أداة لصنّاع المحتوى',
+    category: 'tools',
     tag: 'FOR CREATORS',
     summary: 'أداة بتختصر شغل صانع المحتوى اليومي، من الفكرة للنشر.',
     status: 'قيد البناء',
@@ -41,6 +52,7 @@ export const projects = [
     slug: 'weather-prayer',
     number: '04',
     title: 'الطقس ومواقيت الصلاة',
+    category: 'react',
     tag: 'REACT · API',
     summary: 'تطبيقين بيجيبوا بيانات حيّة من API ويعرضوها بوضوح.',
     status: 'منشور',
@@ -51,6 +63,7 @@ export const projects = [
     slug: 'bookstore',
     number: '05',
     title: 'متجر الكتب',
+    category: 'react',
     tag: 'REACT · STORE',
     summary: 'متجر إلكتروني للكتب: عرض، بحث، وسلة مشتريات.',
     status: 'قيد البناء',

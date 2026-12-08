@@ -33,12 +33,13 @@ function FloatingButtons() {
 
   return (
     <div className="fixed bottom-5 left-5 z-40 flex flex-col items-center gap-3 md:bottom-7 md:left-7">
-      <a
-        href="#top"
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0 })}
         aria-label="للأعلى"
         title="للأعلى"
         tabIndex={showTop ? 0 : -1}
-        className={`relative grid h-14 w-14 place-items-center rounded-full bg-card text-ink shadow-float transition duration-300 hover:text-pink ${
+        className={`relative grid h-14 w-14 cursor-pointer place-items-center rounded-full bg-card text-ink shadow-float transition duration-300 hover:text-pink ${
           showTop ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
         }`}
       >
@@ -57,7 +58,7 @@ function FloatingButtons() {
           />
         </svg>
         <IconArrowUp size={20} stroke={2} />
-      </a>
+      </button>
 
       {profile.whatsapp && (
         <a
