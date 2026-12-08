@@ -10,9 +10,7 @@ import multaqaHalls from '../assets/images/multaqa/halls.jpg'
 
 export const categories = [
   { id: 'web', label: 'مواقع وأنظمة ويب' },
-  { id: 'react', label: 'تطبيقات React' },
   { id: 'desktop', label: 'تطبيقات سطح المكتب' },
-  { id: 'tools', label: 'أدوات' },
 ]
 
 export const projects = [
@@ -41,8 +39,6 @@ export const projects = [
     category: 'web',
     tag: 'REACT · JOBS',
     summary: 'منصة توظيف كاملة: بحث عن وظائف وشركات، تقديم، ولوحة تحكم للسيرة الذاتية والطلبات.',
-    status: 'منشور',
-    note: 'done ✓',
     color: 'var(--color-leaf)',
     badge: 'مشروع شخصي · منصة توظيف',
     year: '2026',
@@ -73,8 +69,6 @@ export const projects = [
     tag: 'C# · WPF',
     badge: 'تطبيق سطح مكتب · SmartHallBooking',
     summary: 'منصة ذكية لحجز وإدارة القاعات بدل التسجيل اليدوي، مع منع تعارض المواعيد.',
-    status: 'تطبيق سطح مكتب',
-    note: 'C# app',
     color: 'var(--color-navy)',
     idea: 'نظام إلكتروني بيعرض القاعات المتاحة وتفاصيلها، وبيخلّي المستخدم يختار القاعة المناسبة ويحجزها مباشرة بدل الاعتماد على التسجيل اليدوي.',
     problem: 'الحجز اليدوي بيسبب تعارض بالمواعيد وصعوبة بمتابعة القاعات المتاحة.',
@@ -100,38 +94,5 @@ export const projects = [
     stack: ['C#', 'WPF', 'XAML', 'MySQL', 'Material Design'],
     image: multaqaWelcome,
     gallery: [multaqaAdmin, multaqaManage, multaqaHalls],
-  },
-  {
-    slug: 'creators-tool',
-    number: '04',
-    title: 'أداة لصنّاع المحتوى',
-    category: 'tools',
-    tag: 'FOR CREATORS',
-    summary: 'أداة بتختصر شغل صانع المحتوى اليومي، من الفكرة للنشر.',
-    status: 'قيد البناء',
-    note: 'loading...',
-    color: 'var(--color-pink)',
-  },
-  {
-    slug: 'weather-prayer',
-    number: '05',
-    title: 'الطقس ومواقيت الصلاة',
-    category: 'react',
-    tag: 'REACT · API',
-    summary: 'تطبيقين بيجيبوا بيانات حيّة من API ويعرضوها بوضوح.',
-    status: 'منشور',
-    note: 'done ✓',
-    color: 'var(--color-orange)',
-  },
-  {
-    slug: 'bookstore',
-    number: '06',
-    title: 'متجر الكتب',
-    category: 'react',
-    tag: 'REACT · STORE',
-    summary: 'متجر إلكتروني للكتب: عرض، بحث، وسلة مشتريات.',
-    status: 'قيد البناء',
-    note: 'loading...',
-    color: 'var(--color-ocean)',
   },
 ]
