@@ -76,6 +76,10 @@ function FeaturedProject({ project }) {
 }
 
 function ProjectCard({ project }) {
+  const { label, ...link } = project.liveUrl
+    ? { href: project.liveUrl, target: '_blank', rel: 'noreferrer', label: 'زيارة الموقع ↗' }
+    : { href: `/work/${project.slug}`, label: 'التفاصيل ←' }
+
   return (
     <article className="card-glow flex flex-col overflow-hidden rounded-[30px]">
       <div className="stripes relative flex h-[220px] flex-col items-center justify-center gap-2.5 text-white" style={{ backgroundColor: project.color }}>
@@ -91,8 +95,8 @@ function ProjectCard({ project }) {
         </span>
         <h3 className="text-[26px] font-semibold">{project.title}</h3>
         <p className="text-base text-mut">{project.summary}</p>
-        <a href={`/work/${project.slug}`} className="mt-auto text-base font-semibold hover:text-pink">
-          التفاصيل ←
+        <a {...link} className="mt-auto text-base font-semibold hover:text-pink">
+          {label}
         </a>
       </div>
     </article>
@@ -107,7 +111,7 @@ function Work() {
     <section id="work" className="wrap flex flex-col gap-16 py-28 md:py-[140px]">
       <SectionTitle number="03" label="SELECTED WORK" title="أعمال مختارة" note="مشاريع حقيقية لناس حقيقيين — من أول فكرة لحد النشر." />
       <FeaturedProject project={featured} />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {others.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
