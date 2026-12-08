@@ -25,6 +25,10 @@
   --sun-soft: #FFF1B8;
   --tint: rgb(35 50 74 / 0.04);
   --header: rgb(251 247 238 / 0.88);
+  --grid: rgb(35 50 74 / 0.05);
+  --sun-ink: #6B5000;
+  --track: #EFE8D8;
+  --shadow: rgb(35 50 74 / 0.16);
 }
 
 .dark {
@@ -38,6 +42,10 @@
   --sun-soft: rgb(255 227 110 / 0.14);
   --tint: rgb(251 247 238 / 0.05);
   --header: rgb(19 30 51 / 0.86);
+  --grid: rgb(251 247 238 / 0.04);
+  --sun-ink: #FFE36E;
+  --track: rgb(251 247 238 / 0.1);
+  --shadow: rgb(0 0 0 / 0.4);
 }
 
 @theme inline {
@@ -51,6 +59,10 @@
   --color-sun-soft: var(--sun-soft);
   --color-tint: var(--tint);
   --color-header: var(--header);
+  --color-grid: var(--grid);
+  --color-sun-ink: var(--sun-ink);
+  --color-track: var(--track);
+  --color-shadow: var(--shadow);
 }
 
 /* ألوان ثابتة بالوضعين */
