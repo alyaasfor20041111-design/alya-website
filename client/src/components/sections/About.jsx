@@ -9,13 +9,13 @@ const learning = [
 ]
 
 const tools = [
-  { name: 'React', color: 'bg-[#4A8BE0]' },
+  { name: 'React', color: 'bg-sky' },
   { name: 'JavaScript', color: 'bg-[#D4A500]' },
   { name: 'Tailwind', color: 'bg-leaf' },
   { name: 'HTML · CSS', color: 'bg-pink' },
   { name: 'Git · GitHub', color: 'bg-orange' },
   { name: 'Python', color: 'bg-pink' },
-  { name: 'Flutter', color: 'bg-[#4A8BE0]' },
+  { name: 'Flutter', color: 'bg-sky' },
 ]
 
 const courses = ['الذكاء الاصطناعي', 'تعلّم الآلة', 'معالجة اللغات', 'تنقيب البيانات', 'اختبار البرمجيات', 'نظم المعلومات']
