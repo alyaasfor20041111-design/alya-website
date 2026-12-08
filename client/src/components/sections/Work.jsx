@@ -19,8 +19,11 @@ function Work() {
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-      <Link to="/work" className="self-center rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:-translate-y-0.5">
-        كل الأعمال ←
+      <Link to="/work" className="group self-center rounded-full border border-navy p-1.5 dark:border-cream-soft">
+        <span className="flex items-center gap-3.5 rounded-full bg-navy px-9 py-4 text-xl font-semibold text-cream transition group-hover:bg-night md:text-2xl">
+          كل الأعمال
+          <span className="text-sun">←</span>
+        </span>
       </Link>
     </section>
   )

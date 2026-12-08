@@ -101,7 +101,7 @@ function Hero() {
           </p>
 
           <div className="mt-1 flex flex-wrap items-center gap-3.5">
-            <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:-translate-y-0.5">
+            <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:opacity-90">
               تصفّح مشاريعي ←
             </a>
             <a href="#contact" className="rounded-[18px] border border-line bg-tint px-8 py-[17px] text-lg font-semibold transition hover:border-pink">
