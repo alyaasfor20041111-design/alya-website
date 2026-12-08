@@ -22,7 +22,7 @@ const courses = ['الذكاء الاصطناعي', 'تعلّم الآلة', 'م
 
 function About() {
   return (
-    <section id="about" className="mx-auto flex max-w-[1300px] flex-col gap-14 px-5 pt-28 pb-24 md:px-8 md:pt-[140px] md:pb-[130px]">
+    <section id="about" className="wrap flex flex-col gap-14 pt-28 pb-24 md:pt-[140px] md:pb-[130px]">
       <SectionTitle number="01" label="ABOUT" title="قصّتي باختصار" note="“still loading — and loving every step.”" />
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -44,7 +44,7 @@ function About() {
         </div>
 
         <div className="card-glow flex flex-col gap-2.5 rounded-[30px] p-8">
-          <span dir="ltr" className="text-right font-mono text-xs tracking-[3px] text-leaf">
+          <span className="eyebrow text-leaf">
             EDUCATION
           </span>
           <b className="text-[21px] leading-snug font-semibold">بكالوريوس هندسة البرمجيات</b>
@@ -53,7 +53,7 @@ function About() {
         </div>
 
         <div className="card-glow flex flex-col gap-3.5 rounded-[30px] p-8">
-          <span dir="ltr" className="text-right font-mono text-xs tracking-[3px] text-orange">
+          <span className="eyebrow text-orange">
             NOW LEARNING
           </span>
           {learning.map((item) => (
@@ -70,7 +70,7 @@ function About() {
         </div>
 
         <div className="card-glow flex flex-col gap-4 rounded-[30px] px-8 py-[30px] md:col-span-2">
-          <span dir="ltr" className="text-right font-mono text-xs tracking-[3px] text-pink">
+          <span className="eyebrow text-pink">
             TOOLKIT
           </span>
           <div dir="ltr" className="flex flex-wrap justify-end gap-2.5">
