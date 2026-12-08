@@ -67,7 +67,7 @@ function FloatingButtons() {
           rel="noreferrer"
           aria-label="راسليني على واتساب"
           title="واتساب"
-          className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_14px_30px_rgb(37_211_102/0.4)] transition hover:-translate-y-0.5"
+          className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_14px_30px_rgb(37_211_102/0.4)] transition hover:opacity-90"
         >
           <WhatsAppIcon />
         </a>

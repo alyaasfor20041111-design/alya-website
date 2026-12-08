@@ -101,7 +101,7 @@ function Content() {
               </b>
               <span className="text-sm text-navy/60">Instagram</span>
             </span>
-            <span className="ms-auto rounded-2xl bg-navy px-4 whitespace-nowrap sm:px-5 py-2.5 text-sm font-bold text-cream transition group-hover:-translate-y-0.5">تابعني ↗</span>
+            <span className="ms-auto rounded-2xl bg-navy px-4 whitespace-nowrap sm:px-5 py-2.5 text-sm font-bold text-cream transition group-hover:bg-pink">تابعني ↗</span>
           </a>
         </div>
 

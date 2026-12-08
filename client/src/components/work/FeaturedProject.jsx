@@ -53,7 +53,7 @@ function FeaturedProject({ project }) {
 
         <div className="mt-auto flex flex-wrap gap-3">
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-[14px] bg-ink px-[26px] py-[13px] font-bold text-bg transition hover:-translate-y-0.5">
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-[14px] bg-ink px-[26px] py-[13px] font-bold text-bg transition hover:opacity-90">
               زيارة الموقع ↗
             </a>
           )}
