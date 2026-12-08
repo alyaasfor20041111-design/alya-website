@@ -8,6 +8,11 @@
     <script>
       const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       if (t === 'dark') document.documentElement.classList.add('dark')
+      const lang = localStorage.getItem('lang')
+      if (lang === 'en' || lang === 'tr') {
+        document.documentElement.lang = lang
+        document.documentElement.dir = 'ltr'
+      }
     </script>
     <title>عليا عصفور — Software Engineer</title>
   </head>

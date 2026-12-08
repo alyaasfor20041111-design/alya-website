@@ -1,10 +1,13 @@
+import { useLanguage } from '../../i18n/language'
+
 function CardCover({ project, className = 'h-[220px]' }) {
-  const number = <span className="absolute top-2.5 right-5 font-mono text-[70px] leading-none text-white/20">{project.number}</span>
+  const { t } = useLanguage()
+  const number = <span className="absolute start-5 top-2.5 font-mono text-[70px] leading-none text-white/20">{project.number}</span>
 
   if (project.image) {
     return (
       <div className={`relative overflow-hidden bg-leaf ${className}`}>
-        <img src={project.image} alt={`الصفحة الرئيسية لـ ${project.title}`} className="h-full w-full object-cover object-top" />
+        <img src={project.image} alt={t.work.homeAlt(project.title)} className="h-full w-full object-cover object-top" />
         {number}
       </div>
     )
