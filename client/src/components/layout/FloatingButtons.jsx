@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpIcon, WhatsAppIcon } from '../ui/Icons'
+import { IconArrowUp } from '@tabler/icons-react'
+import { WhatsAppIcon } from '../ui/Icons'
 import { profile } from '../../data/profile'
 
 const whatsappMessage = encodeURIComponent('مرحبا عليا، شفت موقعك وحابب نحكي')
@@ -55,7 +56,7 @@ function FloatingButtons() {
             strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
           />
         </svg>
-        <ArrowUpIcon />
+        <IconArrowUp size={20} stroke={2} />
       </a>
 
       {profile.whatsapp && (

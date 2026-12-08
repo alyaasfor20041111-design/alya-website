@@ -1,94 +1,86 @@
+import {
+  IconBrain,
+  IconBug,
+  IconCalendarCheck,
+  IconChartDots,
+  IconCode,
+  IconDatabase,
+  IconLanguage,
+  IconMessageLanguage,
+  IconPalette,
+  IconSchool,
+  IconSitemap,
+} from '@tabler/icons-react'
 import SectionTitle from '../ui/SectionTitle'
 
-const traits = ['كود نظيف', 'تصميم دقيق', 'تعلّم يومي', 'محتوى بالعربي']
-
-const learning = [
-  { name: 'Python', status: '25/26', width: '96%', color: 'bg-leaf' },
-  { name: 'Backend', status: 'بداية', width: '20%', color: 'bg-orange' },
-  { name: 'AI Engineering', status: '2027', width: '8%', color: 'bg-pink' },
+const traits = [
+  { label: 'كود نظيف', Icon: IconCode, className: 'bg-pink text-white' },
+  { label: 'تصميم دقيق', Icon: IconPalette, className: 'bg-orange text-white' },
+  { label: 'تعلّم يومي', Icon: IconCalendarCheck, className: 'bg-sun text-[#16223A]' },
+  { label: 'محتوى بالعربي', Icon: IconMessageLanguage, className: 'bg-leaf text-white' },
 ]
 
-const tools = [
-  { name: 'React', color: 'bg-sky' },
-  { name: 'JavaScript', color: 'bg-[#D4A500]' },
-  { name: 'Tailwind', color: 'bg-leaf' },
-  { name: 'HTML · CSS', color: 'bg-pink' },
-  { name: 'Git · GitHub', color: 'bg-orange' },
-  { name: 'Python', color: 'bg-pink' },
-  { name: 'Flutter', color: 'bg-sky' },
+const courses = [
+  { name: 'الذكاء الاصطناعي', Icon: IconBrain, className: 'bg-pink/15 text-pink' },
+  { name: 'تعلّم الآلة', Icon: IconChartDots, className: 'bg-orange/15 text-orange' },
+  { name: 'معالجة اللغات', Icon: IconLanguage, className: 'bg-sun/30 text-sun-ink' },
+  { name: 'تنقيب البيانات', Icon: IconDatabase, className: 'bg-leaf/15 text-leaf' },
+  { name: 'اختبار البرمجيات', Icon: IconBug, className: 'bg-sky/15 text-sky' },
+  { name: 'نظم المعلومات', Icon: IconSitemap, className: 'bg-ink/10 text-ink' },
 ]
-
-const courses = ['الذكاء الاصطناعي', 'تعلّم الآلة', 'معالجة اللغات', 'تنقيب البيانات', 'اختبار البرمجيات', 'نظم المعلومات']
 
 function About() {
   return (
     <section id="about" className="wrap flex flex-col gap-14 pt-28 pb-24 md:pt-[140px] md:pb-[130px]">
       <SectionTitle number="01" label="ABOUT" title="قصّتي باختصار" note="“still loading — and loving every step.”" />
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-        <div className="relative flex flex-col justify-between gap-9 overflow-hidden rounded-panel bg-navy p-8 text-cream md:col-span-2 md:p-12 lg:row-span-2 dark:bg-[#0E1628] dark:ring-1 dark:ring-line">
-          <span aria-hidden="true" className="absolute -top-10 left-5 font-ruqaa text-[300px] leading-none text-pink/15">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
+        <div className="relative flex flex-col gap-6 overflow-hidden rounded-[34px] bg-navy p-8 text-cream shadow-deep md:p-12 dark:bg-[#0E1628] dark:ring-1 dark:ring-line">
+          <span aria-hidden="true" className="absolute -bottom-16 left-4 font-ruqaa text-[260px] leading-none text-pink/15">
             ”
           </span>
-          <p className="relative text-[22px] leading-[1.85] font-light md:text-[27px]">
-            طالبة <b className="font-semibold">هندسة برمجيات</b> بجامعة باشاك شهير. بحوّل الأفكار لواجهات واضحة، وبهتم بأصغر تفصيلة بالتصميم والكود. هلأ عم أبني طريقي لـ
-            <span className="font-semibold text-pink">هندسة الذكاء الاصطناعي</span>، وبعلّم اللي بتعلّمه بالعربي.
+
+          <span dir="ltr" className="text-right font-hand text-4xl leading-none text-[#EE6A8D]">
+            hi, I'm Alya
+          </span>
+          <p className="relative font-ruqaa text-4xl leading-[1.3] font-bold md:text-5xl">
+            بحوّل الأفكار لأنظمة <span className="text-[#EE6A8D]">واضحة</span> وسهلة.
           </p>
-          <div className="relative flex flex-wrap gap-2.5 text-[15px] text-[#C9CFDA]">
-            {traits.map((t) => (
-              <span key={t} className="rounded-full border border-current px-4 py-1.5">
-                {t}
-              </span>
+          <p className="relative max-w-[620px] text-lg leading-[1.9] font-light text-[#C9CFDA] md:text-xl">
+            طالبة هندسة برمجيات بجامعة باشاك شهير. بهتم بأصغر تفصيلة بالتصميم والكود، وبشارك اللي بتعلّمه بالعربي على صفحتي Alya Loading.
+          </p>
+
+          <ul className="relative mt-2 grid grid-cols-2 gap-5 sm:grid-cols-4">
+            {traits.map(({ label, Icon, className }) => (
+              <li key={label} className="flex flex-col items-center gap-2 text-center">
+                <span className={`grid h-14 w-14 place-items-center rounded-full ${className}`}>
+                  <Icon size={26} stroke={1.8} />
+                </span>
+                <span className="text-[15px] text-[#C9CFDA]">{label}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        <div className="card-glow flex flex-col gap-2.5 rounded-[30px] p-8">
-          <span className="eyebrow text-leaf">
-            EDUCATION
-          </span>
-          <b className="text-[21px] leading-snug font-semibold">بكالوريوس هندسة البرمجيات</b>
-          <span className="text-[15px] text-mut">كلية الهندسة والتكنولوجيا · جامعة باشاك شهير</span>
-          <span className="mt-auto self-start rounded-full bg-leaf/15 px-3.5 py-0.5 font-mono text-sm text-leaf">→ 2027</span>
-        </div>
-
-        <div className="card-glow flex flex-col gap-3.5 rounded-[30px] p-8">
-          <span className="eyebrow text-orange">
-            NOW LEARNING
-          </span>
-          {learning.map((item) => (
-            <div key={item.name} className="flex flex-col gap-1.5 text-[15px]">
-              <span className="flex justify-between">
-                <span dir="ltr">{item.name}</span>
-                <span className={`text-soft ${/\d/.test(item.status) ? 'font-mono' : ''}`}>{item.status}</span>
-              </span>
-              <span className="flex h-[7px] overflow-hidden rounded-md bg-track">
-                <i className={`rounded-md ${item.color}`} style={{ width: item.width }} />
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="card-glow flex flex-col gap-4 rounded-[30px] px-8 py-[30px] md:col-span-2">
-          <span className="eyebrow text-pink">
-            TOOLKIT
-          </span>
-          <div dir="ltr" className="flex flex-wrap justify-end gap-2.5">
-            {tools.map((tool) => (
-              <span key={tool.name} className="flex items-center gap-2 rounded-[14px] border border-line bg-tint px-4 py-2 font-mono text-[15px]">
-                <i className={`h-2 w-2 rounded-full ${tool.color}`} />
-                {tool.name}
-              </span>
-            ))}
+        <div className="flex flex-col gap-5">
+          <div className="relative overflow-hidden rounded-[34px] bg-sun p-8 text-[#16223A] shadow-float">
+            <IconSchool size={130} stroke={1.2} className="absolute -top-2 left-3 opacity-15" aria-hidden="true" />
+            <span className="eyebrow block">EDUCATION</span>
+            <p className="relative mt-3 text-xl font-semibold">بكالوريوس هندسة البرمجيات</p>
+            <p className="relative text-[15px] opacity-80">جامعة باشاك شهير · كلية الهندسة والتكنولوجيا</p>
+            <p className="relative mt-4 font-ruqaa text-6xl leading-none font-bold">2027</p>
           </div>
-          <div className="flex flex-wrap gap-2 text-sm text-soft">
-            <span>مواد درستها:</span>
-            {courses.map((c) => (
-              <span key={c} className="rounded-full border border-line px-3 py-0.5">
-                {c}
-              </span>
+
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {courses.map(({ name, Icon, className }) => (
+              <li key={name} className="flex items-center gap-3 rounded-[18px] border border-line bg-card px-3.5 py-3 text-[15px]">
+                <span className={`grid h-10 w-10 flex-none place-items-center rounded-xl ${className}`}>
+                  <Icon size={20} stroke={1.8} />
+                </span>
+                {name}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

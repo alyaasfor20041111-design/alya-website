@@ -1,13 +1,13 @@
 import alya from '../../assets/images/alya.png'
-import { BriefcaseIcon, GraduationIcon, NotebookIcon, PythonIcon } from '../ui/Icons'
+import { IconBrandPython, IconBriefcase, IconNotebook, IconSchool } from '@tabler/icons-react'
 import { articles } from '../../data/articles'
 import { projects } from '../../data/projects'
 
 const stats = [
-  { value: projects.length, label: 'مشاريع حقيقية', Icon: BriefcaseIcon, className: 'bg-pink text-white' },
-  { value: '+25', label: 'درس بايثون', Icon: PythonIcon, className: 'bg-orange text-white' },
-  { value: articles.length, label: 'مقالات', Icon: NotebookIcon, className: 'bg-sun text-[#16223A]' },
-  { value: '2027', label: 'سنة التخرّج', Icon: GraduationIcon, className: 'bg-leaf text-white' },
+  { value: projects.length, label: 'مشاريع حقيقية', Icon: IconBriefcase, className: 'bg-pink text-white' },
+  { value: '+25', label: 'درس بايثون', Icon: IconBrandPython, className: 'bg-orange text-white' },
+  { value: articles.length, label: 'مقالات', Icon: IconNotebook, className: 'bg-sun text-[#16223A]' },
+  { value: '2027', label: 'سنة التخرّج', Icon: IconSchool, className: 'bg-leaf text-white' },
 ]
 
 const skills = [
@@ -125,7 +125,7 @@ function Hero() {
               className={`blob flex aspect-square flex-col items-center justify-center gap-1.5 text-center shadow-float ${className}`}
               style={{ animationDelay: `${-i * 1.8}s` }}
             >
-              <Icon size={28} />
+              <Icon size={28} stroke={1.8} />
               <b className="font-ruqaa text-[40px] leading-none sm:text-5xl">{value}</b>
               <span className="text-sm font-medium">{label}</span>
             </li>
