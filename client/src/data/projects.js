@@ -1,4 +1,8 @@
 import souq from '../assets/images/souq.jpg'
+import khatwaHome from '../assets/images/khatwa/home.jpg'
+import khatwaJobs from '../assets/images/khatwa/jobs.jpg'
+import khatwaPostJob from '../assets/images/khatwa/post-job.jpg'
+import khatwaResume from '../assets/images/khatwa/resume.jpg'
 
 export const categories = [
   { id: 'web', label: 'مواقع وأنظمة ويب' },
@@ -35,7 +39,26 @@ export const projects = [
     status: 'منشور',
     note: 'done ✓',
     color: 'var(--color-leaf)',
+    badge: 'مشروع شخصي · منصة توظيف',
+    year: '2026',
+    idea: 'منصة توظيف عربية بتجمع الباحث عن عمل والشركات بمكان واحد، من أول بحث لحد متابعة الطلب.',
+    problem: 'الباحث عن عمل بيتنقّل بين مواقع كتير، وما بيعرف شو صار بطلباته.',
+    solution: 'منصة وحدة للبحث والتقديم ومتابعة حالة كل طلب، مع لوحة تحكم للسيرة الذاتية.',
+    audience: 'الباحثين عن عمل والشركات',
+    role: 'اشتغلت المشروع لحالي: صممت الواجهات وبرمجتها باستخدام Tailwind، وبعدين نقلته إلى React بصفحات ومكوّنات بتنعاد استخدامها.',
+    features: [
+      'بحث وفلترة للوظائف والشركات مع ترقيم للصفحات',
+      'صفحة تفاصيل لكل وظيفة ولكل شركة',
+      'إنشاء حساب بأربع خطوات وتسجيل دخول واستعادة كلمة المرور',
+      'لوحة تحكم: سيرة ذاتية، طلبات، رسائل وإشعارات',
+      'نشر وظيفة بتظهر مباشرة بقائمة الوظائف',
+      'وضع ليلي ونهاري',
+    ],
+    stack: ['React', 'React Router', 'Tailwind', 'Chart.js'],
+    image: khatwaHome,
+    gallery: [khatwaJobs, khatwaPostJob, khatwaResume],
     liveUrl: 'https://alyaasfor20041111-design.github.io/khatwa-project/',
+    repoUrl: 'https://github.com/alyaasfor20041111-design/khatwa-project',
   },
   {
     slug: 'creators-tool',
