@@ -3,7 +3,6 @@ import SectionTitle from '../ui/SectionTitle'
 import FeaturedProject from '../work/FeaturedProject'
 import ProjectCard from '../work/ProjectCard'
 import { projects } from '../../data/projects'
-import { twoDigits } from '../../utils/format'
 
 const HOME_LIMIT = 4
 
@@ -20,15 +19,11 @@ function Work() {
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-      <Link
-        to="/work"
-        className="group flex items-center gap-5 self-center rounded-full bg-navy py-2.5 ps-9 pe-2.5 text-cream shadow-[0_24px_50px_rgb(27_39_64/0.35)] ring-1 ring-white/10 transition hover:bg-night"
-      >
-        <span className="text-xl font-semibold md:text-2xl">كل الأعمال</span>
-        <span dir="ltr" className="font-mono text-sm tracking-[3px] text-cream-soft">
-          {twoDigits(projects.length)}
+      <Link to="/work" className="group self-center rounded-full border border-navy p-1.5 dark:border-cream-soft">
+        <span className="flex items-center gap-3.5 rounded-full bg-navy px-9 py-4 text-xl font-semibold text-cream transition group-hover:bg-night md:text-2xl">
+          كل الأعمال
+          <span className="text-sun">←</span>
         </span>
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-pink text-2xl text-white transition group-hover:bg-pink-light">←</span>
       </Link>
     </section>
   )
