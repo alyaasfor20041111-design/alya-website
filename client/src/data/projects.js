@@ -17,8 +17,19 @@ export const projects = [
     featured: true,
   },
   {
-    slug: 'creators-tool',
+    slug: 'khatwa',
     number: '02',
+    title: 'خطوة',
+    tag: 'REACT · JOBS',
+    summary: 'منصة توظيف كاملة: بحث عن وظائف وشركات، تقديم، ولوحة تحكم للسيرة الذاتية والطلبات.',
+    status: 'منشور',
+    note: 'done ✓',
+    color: 'var(--color-leaf)',
+    liveUrl: 'https://alyaasfor20041111-design.github.io/khatwa-project/',
+  },
+  {
+    slug: 'creators-tool',
+    number: '03',
     title: 'أداة لصنّاع المحتوى',
     tag: 'FOR CREATORS',
     summary: 'أداة بتختصر شغل صانع المحتوى اليومي، من الفكرة للنشر.',
@@ -28,7 +39,7 @@ export const projects = [
   },
   {
     slug: 'weather-prayer',
-    number: '03',
+    number: '04',
     title: 'الطقس ومواقيت الصلاة',
     tag: 'REACT · API',
     summary: 'تطبيقين بيجيبوا بيانات حيّة من API ويعرضوها بوضوح.',
@@ -38,7 +49,7 @@ export const projects = [
   },
   {
     slug: 'bookstore',
-    number: '04',
+    number: '05',
     title: 'متجر الكتب',
     tag: 'REACT · STORE',
     summary: 'متجر إلكتروني للكتب: عرض، بحث، وسلة مشتريات.',
