@@ -1,3 +1,5 @@
+import { ArrowUpIcon } from '../ui/Icons'
+
 const year = new Date().getFullYear()
 
 function Footer() {
@@ -8,8 +10,8 @@ function Footer() {
       </p>
       <div className="flex flex-wrap items-center justify-between gap-3.5 border-t border-line pt-[22px] text-[15px] text-soft">
         <span>© {year} عليا عصفور · صُمّم وبُني بشغف</span>
-        <a href="#top" className="font-semibold text-ink hover:text-pink">
-          للأعلى ↑
+        <a href="#top" aria-label="للأعلى" className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition hover:border-pink hover:text-pink">
+          <ArrowUpIcon />
         </a>
       </div>
     </footer>
