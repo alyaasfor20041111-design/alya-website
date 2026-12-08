@@ -1,4 +1,5 @@
 import Header from './components/layout/Header'
+import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import TapeBand from './components/sections/TapeBand'
@@ -8,10 +9,7 @@ import Articles from './components/sections/Articles'
 import Content from './components/sections/Content'
 import Process from './components/sections/Process'
 import Journey from './components/sections/Journey'
-
-const sections = [
-  { id: 'contact', title: 'تواصل' },
-]
+import Contact from './components/sections/Contact'
 
 function App() {
   return (
@@ -27,15 +25,9 @@ function App() {
         <Content />
         <Process />
         <Journey />
-        {sections.map((s) => (
-          <section key={s.id} id={s.id} className="flex min-h-[70vh] items-center justify-center border-b border-line">
-            <h2 className="font-ruqaa text-6xl font-bold">
-              {s.title}
-              <span className="text-pink">.</span>
-            </h2>
-          </section>
-        ))}
+        <Contact />
       </main>
+      <Footer />
     </>
   )
 }

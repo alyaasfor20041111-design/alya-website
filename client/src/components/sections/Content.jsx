@@ -1,6 +1,7 @@
 import reelChallenge from '../../assets/images/reel-challenge.jpg'
 import reelLists from '../../assets/images/reel-lists.jpg'
 import reelSlicing from '../../assets/images/reel-slicing.jpg'
+import { profile } from '../../data/profile'
 
 const stats = [
   { value: '+25', label: 'درس بايثون', color: 'border-pink' },
@@ -37,7 +38,7 @@ function Content() {
             ))}
           </div>
           <a
-            href="https://www.instagram.com/alya.loading"
+            href={profile.socials.find((s) => s.label === 'Instagram').href}
             target="_blank"
             rel="noreferrer"
             className="self-start rounded-2xl bg-sun px-7 py-3.5 font-bold text-[#16223A] transition hover:-translate-y-0.5"
