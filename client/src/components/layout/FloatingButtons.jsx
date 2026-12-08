@@ -60,7 +60,7 @@ function FloatingButtons() {
 
       {profile.whatsapp && (
         <a
-          href={`https://wa.me/${profile.whatsapp}?text=${whatsappMessage}`}
+          href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}?text=${whatsappMessage}`}
           target="_blank"
           rel="noreferrer"
           aria-label="راسليني على واتساب"
