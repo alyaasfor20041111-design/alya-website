@@ -1,4 +1,5 @@
 import Header from './components/layout/Header'
+import Hero from './components/sections/Hero'
 
 const sections = [
   { id: 'about', title: 'عنّي' },
@@ -13,7 +14,8 @@ function App() {
   return (
     <>
       <Header />
-      <main id="top">
+      <main>
+        <Hero />
         {sections.map((s) => (
           <section key={s.id} id={s.id} className="flex min-h-[70vh] items-center justify-center border-b border-line">
             <h2 className="font-ruqaa text-6xl font-bold">
