@@ -1,5 +1,5 @@
 import SectionTitle from '../ui/SectionTitle'
-import { TrophyIcon } from '../ui/Icons'
+import { IconTrophy } from '@tabler/icons-react'
 
 const details = [
   { label: 'النوع', value: 'مسابقة برمجة' },
@@ -26,7 +26,7 @@ function Achievements() {
           </span>
 
           <span className="relative grid h-[150px] w-[150px] flex-none -rotate-4 place-items-center rounded-[40px] bg-sun text-[#16223A] shadow-[0_24px_50px_rgb(255_227_110/0.35)]">
-            <TrophyIcon size={78} />
+            <IconTrophy size={78} stroke={1.5} />
           </span>
 
           <div className="relative flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">
