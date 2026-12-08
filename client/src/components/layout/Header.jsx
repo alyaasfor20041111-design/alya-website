@@ -14,6 +14,7 @@ const links = [
   { id: 'contact', label: 'تواصل' },
 ]
 const ids = links.map((l) => l.id)
+const cvUrl = `${import.meta.env.BASE_URL}Alya-Asfour-CV.pdf`
 
 function Header() {
   const { pathname } = useLocation()
@@ -42,12 +43,13 @@ function Header() {
 
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
-          <Link
-            to="/#contact"
+          <a
+            href={cvUrl}
+            download
             className="hidden h-11 items-center rounded-full bg-pink px-5 text-[15px] font-semibold text-white shadow-pink transition hover:opacity-90 sm:flex"
           >
             السيرة الذاتية ↓
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -72,9 +74,9 @@ function Header() {
               {link.label}
             </Link>
           ))}
-          <Link to="/#contact" onClick={() => setMenuOpen(false)} className="mt-2 rounded-2xl bg-pink px-4 py-3 text-center font-semibold text-white">
+          <a href={cvUrl} download onClick={() => setMenuOpen(false)} className="mt-2 rounded-2xl bg-pink px-4 py-3 text-center font-semibold text-white">
             السيرة الذاتية ↓
-          </Link>
+          </a>
         </nav>
       )}
     </header>
