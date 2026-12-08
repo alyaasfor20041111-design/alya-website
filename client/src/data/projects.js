@@ -7,10 +7,6 @@ import multaqaWelcome from '../assets/images/multaqa/welcome.jpg'
 import multaqaAdmin from '../assets/images/multaqa/admin-dashboard.jpg'
 import multaqaManage from '../assets/images/multaqa/manage-bookings.jpg'
 import multaqaHalls from '../assets/images/multaqa/halls.jpg'
-import multaqaUser from '../assets/images/multaqa/user-dashboard.jpg'
-import multaqaBookings from '../assets/images/multaqa/my-bookings.jpg'
-import multaqaLogin from '../assets/images/multaqa/login.jpg'
-import multaqaSplash from '../assets/images/multaqa/splash.jpg'
 
 export const categories = [
   { id: 'web', label: 'مواقع وأنظمة ويب' },
@@ -103,7 +99,7 @@ export const projects = [
     ],
     stack: ['C#', 'WPF', 'XAML', 'MySQL', 'Material Design'],
     image: multaqaWelcome,
-    gallery: [multaqaAdmin, multaqaManage, multaqaHalls, multaqaUser, multaqaBookings, multaqaLogin, multaqaSplash],
+    gallery: [multaqaAdmin, multaqaManage, multaqaHalls],
   },
   {
     slug: 'creators-tool',
