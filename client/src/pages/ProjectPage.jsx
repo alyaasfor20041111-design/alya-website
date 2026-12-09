@@ -9,7 +9,7 @@ import { twoDigits } from '../utils/format'
 
 function Section({ number, title, children }) {
   return (
-    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[260px_1fr] md:gap-10">
+    <section data-reveal className="grid gap-4 border-t border-line py-10 md:grid-cols-[260px_1fr] md:gap-10">
       <h2 className="flex items-baseline gap-3 text-2xl font-semibold">
         <span dir="ltr" className="font-mono text-sm text-pink">
           {number}
@@ -120,9 +120,9 @@ function ProjectPage() {
       {project.gallery && (
         <section className="flex flex-col gap-6">
           <h2 className="text-2xl font-semibold">{t.work.gallery}</h2>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div data-reveal-group className="grid gap-5 md:grid-cols-2">
             {project.gallery.map((src, i) => (
-              <a key={src} href={src} target="_blank" rel="noreferrer" className="card-glow overflow-hidden rounded-[24px] first:md:col-span-2">
+              <a key={src} href={src} target="_blank" rel="noreferrer" className="card-glow lift overflow-hidden rounded-[24px] first:md:col-span-2">
                 <img src={src} alt={t.work.shot(project.title, i + 1)} loading="lazy" className="block w-full" />
               </a>
             ))}

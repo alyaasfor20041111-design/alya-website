@@ -95,7 +95,7 @@ function Contact() {
 
   return (
     <section id="contact" className="contact-bg">
-      <div className="wrap flex flex-wrap items-start gap-14 pt-28 pb-14 md:pt-[140px] md:pb-[60px]">
+      <div data-reveal-group className="wrap flex flex-wrap items-start gap-14 pt-28 pb-14 md:pt-[140px] md:pb-[60px]">
         <div className="flex flex-[1_1_440px] flex-col gap-[22px]">
           <SectionLabel number="08" label="CONTACT" />
           <h2 className="font-ruqaa text-8xl leading-none font-bold md:text-[120px] ltr:text-6xl ltr:md:text-[96px]">
