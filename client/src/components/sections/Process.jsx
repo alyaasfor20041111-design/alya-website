@@ -10,9 +10,9 @@ function Process() {
   return (
     <section className="wrap flex flex-col gap-14 pb-28 md:pb-[140px]">
       <SectionTitle number="06" label="PROCESS" title={t.process.title} note={t.process.note} />
-      <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ol data-reveal-group className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {t.process.steps.map((step, i) => (
-          <li key={step.title} className="card-glow flex flex-col gap-3 rounded-[30px] p-[34px]">
+          <li key={step.title} className="card-glow lift flex flex-col gap-3 rounded-[30px] p-[34px]">
             <span className="font-mono text-[68px] leading-none text-transparent" style={{ WebkitTextStroke: `2px ${colors[i]}` }}>
               {twoDigits(i + 1)}
             </span>

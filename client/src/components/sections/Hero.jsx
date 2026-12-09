@@ -73,7 +73,7 @@ function Hero() {
 
   return (
     <section id="top" className="hero-bg relative overflow-hidden">
-      <div className="wrap flex flex-wrap items-center gap-12 pt-16 md:pt-[90px]">
+      <div data-reveal-group className="wrap flex flex-wrap items-center gap-12 pt-16 md:pt-[90px]">
         <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-6">
           <div className="flex flex-wrap gap-2.5">
             <span className="flex items-center gap-2.5 rounded-full border border-line bg-tint px-[18px] py-[7px] text-[15px] text-mut">
@@ -109,7 +109,7 @@ function Hero() {
       </div>
 
       <div className="wrap pt-14 md:pt-[60px]">
-        <ul className="mx-auto grid max-w-[1000px] grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
+        <ul data-reveal className="mx-auto grid max-w-[1000px] grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
           {stats.map(({ key, value, Icon, className }, i) => (
             <li key={key} className={`blob flex aspect-square flex-col items-center justify-center gap-1.5 text-center shadow-float ${className}`} style={{ animationDelay: `${-i * 1.8}s` }}>
               <Icon size={28} stroke={1.8} />

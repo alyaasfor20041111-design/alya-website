@@ -36,7 +36,7 @@ function ArticleRow({ article, index }) {
   const { t } = useLanguage()
 
   return (
-    <a href={`/articles/${article.slug}`} className="card-glow group flex items-center gap-5 rounded-[26px] px-[26px] py-6">
+    <a href={`/articles/${article.slug}`} className="card-glow lift group flex items-center gap-5 rounded-[26px] px-[26px] py-6">
       <span className={`flex-none font-mono text-[34px] leading-none ${numberColors[index % 3]}`}>{twoDigits(index + 1)}</span>
       <div className="flex min-w-0 grow flex-col gap-1">
         <span className="text-[13px] text-soft">{t.articles.readTime(article.minutes)}</span>
@@ -61,7 +61,7 @@ function Articles() {
       <div className="wrap flex flex-col gap-14 py-28 md:py-[140px]">
         <SectionTitle number="04" label="ARTICLES" title={t.articles.title} note={t.articles.note} />
 
-        <div className="flex flex-wrap items-stretch gap-6">
+        <div data-reveal-group className="flex flex-wrap items-stretch gap-6">
           <FeaturedArticle article={featured} />
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
             {latest.map((a, i) => (

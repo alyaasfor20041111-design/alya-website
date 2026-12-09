@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { IconArrowUp } from '@tabler/icons-react'
 import { WhatsAppIcon } from '../ui/Icons'
 import { profile } from '../../data/profile'
@@ -8,28 +8,36 @@ const RADIUS = 25
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 function useScrollProgress() {
-  const [progress, setProgress] = useState(0)
+  const ring = useRef(null)
+  const [showTop, setShowTop] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0
+    const update = () => {
+      frame = 0
       const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? window.scrollY / max : 0)
+      const progress = max > 0 ? window.scrollY / max : 0
+      ring.current?.setAttribute('stroke-dashoffset', CIRCUMFERENCE * (1 - progress))
+      setShowTop(progress > 0.05)
     }
-    onScroll()
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
   }, [])
 
-  return progress
+  return [ring, showTop]
 }
 
 function FloatingButtons() {
-  const progress = useScrollProgress()
-  const showTop = progress > 0.05
+  const [ring, showTop] = useScrollProgress()
   const { t } = useLanguage()
 
   return (
@@ -47,15 +55,16 @@ function FloatingButtons() {
         <svg width="56" height="56" viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden="true">
           <circle cx="28" cy="28" r={RADIUS} fill="none" strokeWidth="3" className="stroke-track" />
           <circle
+            ref={ring}
             cx="28"
             cy="28"
             r={RADIUS}
             fill="none"
             strokeWidth="3"
             strokeLinecap="round"
-            className="stroke-pink transition-[stroke-dashoffset] duration-150"
+            className="stroke-pink"
             strokeDasharray={CIRCUMFERENCE}
-            strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
+            strokeDashoffset={CIRCUMFERENCE}
           />
         </svg>
         <IconArrowUp size={20} stroke={2} />

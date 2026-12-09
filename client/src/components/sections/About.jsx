@@ -26,7 +26,7 @@ function About() {
     <section id="about" className="wrap flex flex-col gap-14 pt-28 pb-24 md:pt-[140px] md:pb-[130px]">
       <SectionTitle number="01" label="ABOUT" title={t.about.title} note="“still loading — and loving every step.”" />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
+      <div data-reveal-group className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative flex flex-col gap-6 overflow-hidden rounded-panel navy-panel p-8 shadow-deep md:p-12">
           <span aria-hidden="true" className="absolute -bottom-16 end-4 font-ruqaa text-[260px] leading-none text-pink/15">
             ”

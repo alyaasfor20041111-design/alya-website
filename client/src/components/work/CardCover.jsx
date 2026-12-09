@@ -7,7 +7,7 @@ function CardCover({ project, className = 'h-[220px]' }) {
   if (project.image) {
     return (
       <div className={`relative overflow-hidden bg-leaf ${className}`}>
-        <img src={project.image} alt={t.work.homeAlt(project.title)} className="h-full w-full object-cover object-top" />
+        <img src={project.image} alt={t.work.homeAlt(project.title)} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         {number}
       </div>
     )

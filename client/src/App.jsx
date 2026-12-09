@@ -2,8 +2,11 @@ import { Outlet, ScrollRestoration } from 'react-router-dom'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import FloatingButtons from './components/layout/FloatingButtons'
+import { useReveal } from './hooks/useReveal'
 
 function App() {
+  useReveal()
+
   return (
     <>
       <Header />

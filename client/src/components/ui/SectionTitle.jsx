@@ -10,7 +10,7 @@ export function SectionLabel({ number, label }) {
 
 function SectionTitle({ as: Heading = 'h2', number, label, title, note }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-7">
+    <div data-reveal className="flex flex-wrap items-end justify-between gap-7">
       <div className="relative flex flex-col gap-3">
         <span aria-hidden="true" className="pointer-events-none absolute -top-[70px] -start-3.5 font-mono text-[150px] leading-none font-medium text-transparent [-webkit-text-stroke:1px_var(--line)] md:text-[210px]">
           {number}

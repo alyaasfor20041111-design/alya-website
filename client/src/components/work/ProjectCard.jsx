@@ -7,7 +7,7 @@ function ProjectCard({ project }) {
   const { t } = useLanguage()
 
   return (
-    <article className="card-glow flex flex-col overflow-hidden rounded-[30px]">
+    <article className="card-glow lift flex h-full flex-col overflow-hidden rounded-[30px]">
       <CardCover project={project} />
       <div className="flex grow flex-col gap-2.5 p-[30px]">
         <div className="flex flex-wrap items-center justify-between gap-2">
