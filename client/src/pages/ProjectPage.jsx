@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import BrowserFrame from '../components/work/BrowserFrame'
 import CardCover from '../components/work/CardCover'
 import ProjectLinks from '../components/work/ProjectLinks'
+import StatusBadge from '../components/work/StatusBadge'
 import { projectFacts } from '../components/work/facts'
 import { useProjects } from '../i18n/content'
 import { useLanguage } from '../i18n/language'
@@ -98,7 +99,10 @@ function ProjectPage() {
 
       <header className="flex flex-wrap items-center gap-10">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
-          <span className="self-start rounded-full bg-sun px-4 py-1 text-sm font-bold text-navy">{project.badge ?? project.tag}</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full bg-sun px-4 py-1 text-sm font-bold text-navy">{project.badge ?? project.tag}</span>
+            <StatusBadge project={project} />
+          </div>
           <h1 className="font-ruqaa text-6xl leading-[1.1] font-bold md:text-7xl">
             {project.title}
             <span className="text-pink">.</span>
