@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SELECTOR = '[data-reveal]:not(.is-visible), [data-reveal-group] > :not(.is-visible)'
+const SELECTOR = '[data-reveal]:not(.is-visible), [data-stage]:not(.is-visible), [data-reveal-group] > :not(.is-visible)'
 const STAGGER = 90
 
 export function useReveal() {

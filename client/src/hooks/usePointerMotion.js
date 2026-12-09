@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 const TILT = 9
-const MAGNET = 0.3
 
 const resetTilt = (el) => {
   el.classList.remove('is-tilting')
@@ -18,7 +17,6 @@ export function usePointerMotion() {
     let frame = 0
     let pointer = null
     let tilted = null
-    let magnet = null
 
     const update = () => {
       frame = 0
@@ -40,16 +38,6 @@ export function usePointerMotion() {
         tilted.style.setProperty('--my', `${py * 100}%`)
       }
 
-      const button = target.closest?.('[data-magnetic]') ?? null
-      if (button !== magnet) {
-        if (magnet) magnet.style.transform = ''
-        magnet = button
-      }
-      if (magnet) {
-        const r = magnet.getBoundingClientRect()
-        magnet.style.transform = `translate(${(x - r.left - r.width / 2) * MAGNET}px, ${(y - r.top - r.height / 2) * MAGNET}px)`
-      }
-
       const dx = x / innerWidth - 0.5
       const dy = y / innerHeight - 0.5
       document.querySelectorAll('[data-depth]').forEach((el) => {
@@ -65,8 +53,7 @@ export function usePointerMotion() {
 
     const onLeave = () => {
       if (tilted) resetTilt(tilted)
-      if (magnet) magnet.style.transform = ''
-      tilted = magnet = null
+      tilted = null
     }
 
     window.addEventListener('pointermove', onMove, { passive: true })

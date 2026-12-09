@@ -33,7 +33,7 @@ function Header() {
         <div className="flex items-center gap-2.5">
           <LanguageSwitcher />
           <ThemeToggle />
-          <Link to="/#contact" data-magnetic className="hidden h-11 items-center rounded-full bg-pink px-5 text-[15px] font-semibold text-white shadow-pink transition hover:opacity-90 sm:flex">
+          <Link to="/#contact" className="hidden h-11 items-center rounded-full bg-pink px-5 text-[15px] font-semibold text-white shadow-pink transition hover:opacity-90 sm:flex">
             {t.nav.cv}
           </Link>
           <button
