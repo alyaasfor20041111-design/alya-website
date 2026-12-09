@@ -126,7 +126,7 @@ function ProjectPage() {
           <h2 className="text-2xl font-semibold">{t.work.gallery}</h2>
           <div data-reveal-group className="grid gap-5 md:grid-cols-2">
             {project.gallery.map((src, i) => (
-              <a key={src} href={src} target="_blank" rel="noreferrer" className="card-glow lift overflow-hidden rounded-[24px] first:md:col-span-2">
+              <a key={src} href={src} target="_blank" rel="noreferrer" data-tilt className="card-glow overflow-hidden rounded-[24px] first:md:col-span-2">
                 <img src={src} alt={t.work.shot(project.title, i + 1)} loading="lazy" className="block w-full" />
               </a>
             ))}

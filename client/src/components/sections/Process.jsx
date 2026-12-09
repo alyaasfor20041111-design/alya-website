@@ -12,7 +12,7 @@ function Process() {
       <SectionTitle number="06" label="PROCESS" title={t.process.title} note={t.process.note} />
       <ol data-reveal-group className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {t.process.steps.map((step, i) => (
-          <li key={step.title} className="card-glow lift flex flex-col gap-3 rounded-[30px] p-[34px]">
+          <li key={step.title} data-tilt className="card-glow flex flex-col gap-3 rounded-[30px] p-[34px]">
             <span className="font-mono text-[68px] leading-none text-transparent" style={{ WebkitTextStroke: `2px ${colors[i]}` }}>
               {twoDigits(i + 1)}
             </span>

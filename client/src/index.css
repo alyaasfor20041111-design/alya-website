@@ -29,6 +29,7 @@
   --sun-ink: #6B5000;
   --track: #EFE8D8;
   --shadow: rgb(35 50 74 / 0.16);
+  --glare: rgb(226 85 123 / 0.13);
 }
 
 .dark {
@@ -46,6 +47,7 @@
   --sun-ink: #FFE36E;
   --track: rgb(251 247 238 / 0.1);
   --shadow: rgb(0 0 0 / 0.4);
+  --glare: rgb(255 255 255 / 0.09);
 }
 
 @theme inline {
@@ -194,8 +196,27 @@ html[dir="ltr"] {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(48px);
+    clip-path: inset(0 0 35% 0);
   }
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+
+@keyframes title-in {
+  from {
+    transform: translateY(75%) skewY(5deg);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(-40% -10% -40% -10%);
+  }
+}
+
+@keyframes drift {
+  from { transform: translateY(50px); }
+  to { transform: translateY(-70px); }
 }
 
 @keyframes marquee {
@@ -227,12 +248,61 @@ html[dir="ltr"] {
   }
 }
 
+[data-tilt] {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glare), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  &.is-tilting {
+    transition-duration: 0.2s;
+    will-change: transform;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+[data-magnetic],
+[data-depth] {
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s,
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
 .reveal-ready :is([data-reveal], [data-reveal-group] > *):not(.is-visible) {
   opacity: 0;
 }
 
 .reveal-ready .is-visible:is([data-reveal], [data-reveal-group] > *) {
-  animation: reveal 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+  animation: reveal 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+.reveal-ready .is-visible[data-reveal="title"] {
+  animation: title-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

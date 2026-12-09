@@ -77,7 +77,7 @@ function ContactForm() {
         {errors.message && <span className="text-sm text-pink">{c.errors.message}</span>}
       </label>
 
-      <button type="submit" className="cursor-pointer rounded-2xl bg-pink p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90">
+      <button type="submit" data-magnetic className="cursor-pointer rounded-2xl bg-pink p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90">
         {c.send}
       </button>
 

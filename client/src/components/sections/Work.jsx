@@ -22,7 +22,7 @@ function Work() {
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-      <Link to="/work" className="group self-center rounded-full border border-navy p-1.5 dark:border-cream-soft">
+      <Link to="/work" data-magnetic className="group self-center rounded-full border border-navy p-1.5 dark:border-cream-soft">
         <span className="flex items-center gap-3.5 rounded-full bg-navy px-9 py-4 text-xl font-semibold text-cream transition group-hover:bg-night md:text-2xl">
           {t.work.allButton}
           <span className="text-sun">{t.ui.next}</span>
