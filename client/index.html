@@ -13,6 +13,7 @@
         document.documentElement.lang = lang
         document.documentElement.dir = 'ltr'
       }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-ready')
     </script>
     <title>عليا عصفور — Software Engineer</title>
   </head>

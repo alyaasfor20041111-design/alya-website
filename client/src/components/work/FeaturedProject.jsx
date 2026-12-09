@@ -8,7 +8,7 @@ function FeaturedProject({ project }) {
   const facts = projectFacts(project, t.work.facts)
 
   return (
-    <article className="card-glow flex flex-wrap items-stretch gap-5 rounded-[40px] p-[18px] shadow-deep">
+    <article data-reveal className="card-glow flex flex-wrap items-stretch gap-5 rounded-[40px] p-[18px] shadow-deep">
       <BrowserFrame project={project} />
 
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-[18px] px-4 py-6 md:px-[26px] md:py-[30px]">

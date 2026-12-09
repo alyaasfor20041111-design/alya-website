@@ -31,7 +31,7 @@ function Achievements() {
       <div className="wrap flex flex-col gap-14 py-28 md:py-[140px]">
         <SectionTitle number="02" label="ACHIEVEMENTS" title={t.achievements.title} note={t.achievements.note} />
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr]">
+        <div data-reveal-group className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr]">
           <article className="flex flex-col justify-between gap-10 rounded-[30px] navy-panel p-8 shadow-deep sm:col-span-2 md:p-10 lg:col-span-1 lg:row-span-2">
             <div>
               <IconBadge Icon={IconBrandInstagram} color="var(--color-pink-light)" background={tint('var(--color-pink-light)', 18)} />
@@ -59,7 +59,7 @@ function Achievements() {
           </article>
 
           {highlights.map(({ Icon, value, title, mark, after, text, color }) => (
-            <article key={value} className="card-glow relative overflow-hidden rounded-[30px] p-8 shadow-soft">
+            <article key={value} className="card-glow lift relative overflow-hidden rounded-[30px] p-8 shadow-soft">
               <IconBadge Icon={Icon} color={color} background={tint(color, 15)} />
               <span dir="ltr" className="inline-block font-mono text-5xl leading-none" style={{ color }}>
                 {value}
