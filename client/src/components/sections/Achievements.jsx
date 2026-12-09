@@ -59,7 +59,7 @@ function Achievements() {
           </article>
 
           {highlights.map(({ Icon, value, title, mark, after, text, color }) => (
-            <article key={value} className="card-glow lift relative overflow-hidden rounded-[30px] p-8 shadow-soft">
+            <article key={value} data-tilt className="card-glow relative overflow-hidden rounded-[30px] p-8 shadow-soft">
               <IconBadge Icon={Icon} color={color} background={tint(color, 15)} />
               <span dir="ltr" className="inline-block font-mono text-5xl leading-none" style={{ color }}>
                 {value}

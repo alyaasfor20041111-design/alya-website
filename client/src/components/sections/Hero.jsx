@@ -46,15 +46,15 @@ function Portrait({ alt }) {
       <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] ltr:origin-top-left sm:scale-100">
         <div className="absolute inset-x-2.5 top-5 bottom-10 rounded-full border border-dashed border-line" />
 
-        <div className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
+        <div data-depth="18" className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
           <img src={alya} alt={alt} className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top" />
         </div>
 
-        <div dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
+        <div data-depth="44" dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
           <span className="text-pink">const</span> dev = <span className="text-leaf">"Alya"</span>
         </div>
 
-        <div dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
+        <div data-depth="-30" dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
           <span className="flex justify-between gap-8 font-hand text-2xl leading-none">
             Alya loading...
             <span className="font-mono text-[13px] text-pink">5%</span>
@@ -86,7 +86,7 @@ function Hero() {
             <p className="mb-1 font-hand text-[40px] leading-none text-pink" dir="ltr">
               {t.hero.hello}
             </p>
-            <h1 className="font-ruqaa text-[76px] leading-[1.05] font-bold whitespace-nowrap sm:text-[110px] lg:text-[150px] ltr:text-[54px] ltr:sm:text-[96px] ltr:lg:text-[124px]">
+            <h1 data-reveal="title" style={{ '--reveal-delay': '150ms' }} className="font-ruqaa text-[76px] leading-[1.05] font-bold whitespace-nowrap sm:text-[110px] lg:text-[150px] ltr:text-[54px] ltr:sm:text-[96px] ltr:lg:text-[124px]">
               {t.hero.first} <span className="text-pink">{t.hero.last}</span>
             </h1>
           </div>
@@ -94,10 +94,10 @@ function Hero() {
           <p className="max-w-[580px] text-xl leading-[1.7] font-light text-mut sm:text-2xl">{t.hero.tagline}</p>
 
           <div className="mt-1 flex flex-wrap items-center gap-3.5">
-            <a href="#work" className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:opacity-90">
+            <a href="#work" data-magnetic className="rounded-[18px] bg-ink px-9 py-[18px] text-lg font-bold text-bg shadow-float transition hover:opacity-90">
               {t.hero.browse}
             </a>
-            <a href="#contact" className="rounded-[18px] border border-line bg-tint px-8 py-[17px] text-lg font-semibold transition hover:border-pink">
+            <a href="#contact" data-magnetic className="rounded-[18px] border border-line bg-tint px-8 py-[17px] text-lg font-semibold transition hover:border-pink">
               {t.hero.contact}
             </a>
           </div>

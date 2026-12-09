@@ -3,9 +3,11 @@ import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import FloatingButtons from './components/layout/FloatingButtons'
 import { useReveal } from './hooks/useReveal'
+import { usePointerMotion } from './hooks/usePointerMotion'
 
 function App() {
   useReveal()
+  usePointerMotion()
 
   return (
     <>

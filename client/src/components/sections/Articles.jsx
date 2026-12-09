@@ -9,7 +9,7 @@ function FeaturedArticle({ article }) {
   const { t } = useLanguage()
 
   return (
-    <article className="card-glow flex min-w-0 flex-[1_1_520px] flex-col overflow-hidden rounded-[36px] shadow-deep">
+    <article data-tilt className="card-glow flex min-w-0 flex-[1_1_520px] flex-col overflow-hidden rounded-[36px] shadow-deep">
       <div className="relative flex h-[300px] flex-col items-center justify-center gap-1 bg-sun bg-[linear-gradient(rgb(27_39_64/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(27_39_64/0.08)_1px,transparent_1px)] bg-[size:28px_28px] text-navy">
         <span dir="ltr" className="font-mono text-[13px] tracking-[4px]">
           DAY 01 → 25
