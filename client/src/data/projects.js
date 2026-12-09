@@ -7,6 +7,10 @@ import multaqaWelcome from '../assets/images/multaqa/welcome.jpg'
 import multaqaAdmin from '../assets/images/multaqa/admin-dashboard.jpg'
 import multaqaManage from '../assets/images/multaqa/manage-bookings.jpg'
 import multaqaHalls from '../assets/images/multaqa/halls.jpg'
+import alBabHome from '../assets/images/al-bab/home.jpg'
+import alBabLandmarks from '../assets/images/al-bab/landmarks.jpg'
+import alBabOldTown from '../assets/images/al-bab/old-town.jpg'
+import alBabAbout from '../assets/images/al-bab/about-dark.jpg'
 
 export const categories = ['web', 'desktop']
 
@@ -45,5 +49,18 @@ export const projects = [
     stack: ['C#', 'WPF', 'XAML', 'MySQL', 'Material Design'],
     image: multaqaWelcome,
     gallery: [multaqaAdmin, multaqaManage, multaqaHalls],
+  },  {
+    slug: 'al-bab-city',
+    number: '04',
+    category: 'web',
+    tag: 'REACT · CITY GUIDE',
+    color: 'var(--color-ocean)',
+    year: '2026',
+    inProgress: true,
+    stack: ['React', 'React Router', 'Tailwind', 'Leaflet'],
+    image: alBabHome,
+    gallery: [alBabLandmarks, alBabOldTown, alBabAbout],
+    liveUrl: 'https://alyaasfor20041111-design.github.io/al-bab-city/',
+    repoUrl: 'https://github.com/alyaasfor20041111-design/al-bab-city',
   },
 ]
