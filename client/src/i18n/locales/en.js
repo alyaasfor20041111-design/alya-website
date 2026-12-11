@@ -14,6 +14,7 @@ export default {
     contact: 'Contact',
     cv: 'Resume ↓',
     menu: 'Menu',
+    close: 'Close menu',
     light: 'Light mode',
     dark: 'Dark mode',
     language: 'Language',

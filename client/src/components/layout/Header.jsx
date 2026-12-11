@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { IconMenu2, IconX } from '@tabler/icons-react'
+import { IconMenu2 } from '@tabler/icons-react'
 import Logo from '../ui/Logo'
 import LanguageSwitcher from '../ui/LanguageSwitcher'
 import ThemeToggle from '../ui/ThemeToggle'
+import MobileMenu from './MobileMenu'
 import { useLanguage } from '../../i18n/language'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
@@ -14,6 +15,7 @@ function Header() {
   const section = useActiveSection(ids, pathname)
   const active = pathname === '/' ? section : pathname.slice(1)
   const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
   const { t } = useLanguage()
   const links = ids.map((id) => ({ id, label: t.nav[id] }))
 
@@ -38,28 +40,17 @@ function Header() {
           </Link>
           <button
             type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen(true)}
             aria-label={t.nav.menu}
             aria-expanded={menuOpen}
             className="grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-tint sm:size-11 lg:hidden"
           >
-            {menuOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
+            <IconMenu2 size={20} />
           </button>
         </div>
       </div>
 
-      {menuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-line px-5 py-4 lg:hidden">
-          {links.map((link) => (
-            <Link key={link.id} to={`/#${link.id}`} onClick={() => setMenuOpen(false)} className={`rounded-2xl px-4 py-3 font-medium ${active === link.id ? 'bg-ink text-bg' : ''}`}>
-              {link.label}
-            </Link>
-          ))}
-          <Link to="/#contact" onClick={() => setMenuOpen(false)} className="mt-2 rounded-2xl bg-pink px-4 py-3 text-center font-semibold text-white">
-            {t.nav.cv}
-          </Link>
-        </nav>
-      )}
+      <MobileMenu open={menuOpen} onClose={closeMenu} links={links} active={active} />
     </header>
   )
 }

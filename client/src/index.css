@@ -102,6 +102,36 @@ html[dir="ltr"] {
 }
 
 @layer base {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--alt);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--alt);
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--color-pink), var(--color-orange) 55%, var(--color-sun));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--alt);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-pink) var(--alt);
+      scrollbar-width: thin;
+    }
+  }
+
   html {
     scroll-padding-top: 90px;
 
