@@ -11,13 +11,16 @@ import alBabHome from '../assets/images/al-bab/home.jpg'
 import alBabLandmarks from '../assets/images/al-bab/landmarks.jpg'
 import alBabOldTown from '../assets/images/al-bab/old-town.jpg'
 import alBabAbout from '../assets/images/al-bab/about-dark.jpg'
+import sawmakTimer from '../assets/images/sawmak/timer.jpg'
+import sawmakWelcome from '../assets/images/sawmak/welcome.jpg'
+import sawmakPlans from '../assets/images/sawmak/plans.jpg'
+import sawmakEating from '../assets/images/sawmak/eating-dark.jpg'
 
 export const categories = ['web', 'desktop']
 
 export const projects = [
   {
     slug: 'souq-alhal',
-    number: '01',
     category: 'web',
     tag: 'REACT · CLIENT',
     color: 'var(--color-sky)',
@@ -25,11 +28,10 @@ export const projects = [
     image: souq,
     liveUrl: '',
     repoUrl: '',
-    featured: true,
+    hidden: true,
   },
   {
     slug: 'khatwa',
-    number: '02',
     category: 'web',
     tag: 'REACT · JOBS',
     color: 'var(--color-leaf)',
@@ -39,19 +41,19 @@ export const projects = [
     gallery: [khatwaJobs, khatwaPostJob, khatwaResume],
     liveUrl: 'https://alyaasfor20041111-design.github.io/khatwa-project/',
     repoUrl: 'https://github.com/alyaasfor20041111-design/khatwa-project',
+    featured: true,
   },
   {
     slug: 'multaqa',
-    number: '03',
     category: 'desktop',
     tag: 'C# · WPF',
     color: 'var(--color-navy)',
     stack: ['C#', 'WPF', 'XAML', 'MySQL', 'Material Design'],
     image: multaqaWelcome,
     gallery: [multaqaAdmin, multaqaManage, multaqaHalls],
-  },  {
+  },
+  {
     slug: 'al-bab-city',
-    number: '04',
     category: 'web',
     tag: 'REACT · CITY GUIDE',
     color: 'var(--color-ocean)',
@@ -62,5 +64,18 @@ export const projects = [
     gallery: [alBabLandmarks, alBabOldTown, alBabAbout],
     liveUrl: 'https://alyaasfor20041111-design.github.io/al-bab-city/',
     repoUrl: 'https://github.com/alyaasfor20041111-design/al-bab-city',
+  },
+  {
+    slug: 'sawmak-sehtak',
+    category: 'web',
+    tag: 'REACT · PWA',
+    color: 'var(--color-pink)',
+    year: '2026',
+    inProgress: true,
+    stack: ['React', 'React Router', 'Tailwind', 'PWA', 'Vitest'],
+    image: sawmakTimer,
+    gallery: [sawmakWelcome, sawmakPlans, sawmakEating],
+    liveUrl: 'https://alyaasfor20041111-design.github.io/sawmak-sehtak/',
+    repoUrl: 'https://github.com/alyaasfor20041111-design/sawmak-sehtak',
   },
 ]
