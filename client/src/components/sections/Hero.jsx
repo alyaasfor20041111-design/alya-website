@@ -2,12 +2,12 @@ import alya from '../../assets/images/alya.png'
 import { IconBrandPython, IconBriefcase, IconNotebook, IconSchool } from '@tabler/icons-react'
 import { articles } from '../../data/articles'
 import { profile } from '../../data/profile'
-import { projects } from '../../data/projects'
+import { visibleProjects } from '../../i18n/content'
 import { useLanguage } from '../../i18n/language'
 import CountUp from '../ui/CountUp'
 
 const stats = [
-  { key: 'projects', value: projects.length, Icon: IconBriefcase, className: 'bg-pink text-white' },
+  { key: 'projects', value: visibleProjects.length, Icon: IconBriefcase, className: 'bg-pink text-white' },
   { key: 'lessons', value: profile.stats.pythonLessons, Icon: IconBrandPython, className: 'bg-orange text-white' },
   { key: 'articles', value: articles.length, Icon: IconNotebook, className: 'bg-sun text-navy' },
   { key: 'graduation', value: '2027', Icon: IconSchool, className: 'bg-leaf text-white' },
