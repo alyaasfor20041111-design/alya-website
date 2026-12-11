@@ -93,7 +93,7 @@ function ProjectPage() {
   return (
     <article className="wrap flex flex-col gap-14 py-16 md:py-24">
       <title>{`${project.title} — ${t.meta.suffix}`}</title>
-      <Link to="/work" className="self-start font-semibold text-mut hover:text-pink">
+      <Link to="/work" className="inline-flex min-h-11 items-center self-start font-semibold text-mut hover:text-pink">
         {t.work.back}
       </Link>
 

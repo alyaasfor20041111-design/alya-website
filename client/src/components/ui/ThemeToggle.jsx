@@ -12,7 +12,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? t.nav.light : t.nav.dark}
-      className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line bg-tint text-ink transition-colors hover:text-pink"
+      className="grid size-10 cursor-pointer sm:size-11 place-items-center rounded-full border border-line bg-tint text-ink transition-colors hover:text-pink"
     >
       {isDark ? <IconSun size={20} /> : <IconMoon size={20} />}
     </button>

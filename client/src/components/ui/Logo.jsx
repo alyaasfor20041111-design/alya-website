@@ -18,11 +18,11 @@ function Logo() {
   const { t } = useLanguage()
 
   return (
-    <Link to="/" className="flex items-center gap-3.5">
-      <LogoMark className="h-[50px] w-[50px] rounded-2xl bg-ink text-4xl text-bg" />
+    <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+      <LogoMark className="size-11 shrink-0 rounded-2xl bg-ink text-3xl text-bg sm:size-[50px] sm:text-4xl" />
       <span className="flex flex-col leading-tight">
-        <b className="whitespace-nowrap text-lg font-semibold">{t.name}</b>
-        <span className="font-mono text-[11px] tracking-[2px] text-soft" dir="ltr">
+        <b className="whitespace-nowrap text-base font-semibold sm:text-lg">{t.name}</b>
+        <span className="font-mono text-[10px] tracking-[1.5px] text-soft max-[379px]:hidden sm:text-[11px] sm:tracking-[2px]" dir="ltr">
           SOFTWARE ENGINEER
         </span>
       </span>

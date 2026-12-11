@@ -86,7 +86,7 @@ function Content() {
             <span className="text-leaf">.</span>
           </h2>
           <p className="text-xl text-navy/75">{t.content.text}</p>
-          <a href={instagram} target="_blank" rel="noreferrer" className="group mt-2 flex items-center gap-3.5 rounded-3xl border border-navy/15 bg-white/45 p-3.5 transition hover:border-pink">
+          <a href={instagram} target="_blank" rel="noreferrer" className="group mt-2 flex flex-wrap items-center gap-3.5 rounded-3xl border border-navy/15 bg-white/45 p-3.5 transition hover:border-pink">
             <span className="h-14 w-14 flex-none rounded-full bg-[conic-gradient(var(--color-pink),var(--color-orange),var(--color-sun),var(--color-pink))] p-[3px]">
               <LogoMark className="h-full w-full rounded-full border-2 border-sun bg-navy text-[28px] text-cream" />
             </span>
