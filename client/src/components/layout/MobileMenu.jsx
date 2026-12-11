@@ -33,17 +33,17 @@ function MobileMenu({ open, onClose, links, active }) {
   const footer = reveal(links.length)
 
   return createPortal(
-    <div inert={!open} className="lg:hidden">
+    <div inert={!open} className={`fixed inset-0 z-[60] overflow-hidden lg:hidden ${open ? '' : 'pointer-events-none'}`}>
       <div
         onClick={onClose}
-        className={`fixed inset-0 z-[60] bg-navy/50 backdrop-blur-[6px] transition-opacity duration-500 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`absolute inset-0 bg-navy/50 backdrop-blur-[6px] transition-opacity duration-500 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       />
       <aside
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={t.nav.menu}
-        className={`fixed inset-y-3 end-3 z-[70] flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[30px] border border-line bg-bg shadow-deep transition-[translate,opacity,scale] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute inset-y-3 end-3 flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[30px] border border-line bg-bg shadow-deep transition-[translate,opacity,scale] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open ? 'translate-x-0 scale-100 opacity-100' : 'scale-95 opacity-0 ltr:translate-x-[110%] rtl:-translate-x-[110%]'
         }`}
       >
@@ -57,7 +57,7 @@ function MobileMenu({ open, onClose, links, active }) {
           </button>
         </div>
 
-        <nav className="relative flex flex-col gap-1 overflow-y-auto px-4 py-5">
+        <nav className="relative flex flex-col gap-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-5 [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-track]:bg-transparent">
           {links.map((link, i) => {
             const current = active === link.id
             const { style, className } = reveal(i)
