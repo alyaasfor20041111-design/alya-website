@@ -21,7 +21,7 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-header backdrop-blur-md">
-      <div className="wrap flex items-center justify-between gap-3 py-3 sm:gap-4 sm:py-4">
+      <div className="wrap flex items-center justify-between gap-3 py-3 sm:gap-4 sm:py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
 
         <nav className="hidden gap-0.5 rounded-full border border-line bg-tint p-1.5 text-sm font-medium lg:flex xl:text-[15px]">
@@ -32,10 +32,10 @@ function Header() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:justify-self-end">
           <LanguageSwitcher />
           <ThemeToggle />
-          <Link to="/#contact" className="hidden h-11 items-center rounded-full bg-pink px-5 text-[15px] font-semibold text-white shadow-pink transition hover:opacity-90 sm:flex">
+          <Link to="/#contact" className="hidden h-11 items-center rounded-full bg-pink px-4 text-sm font-semibold xl:px-5 xl:text-[15px] text-white shadow-pink transition hover:opacity-90 sm:flex">
             {t.nav.cv}
           </Link>
           <button
