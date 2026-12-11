@@ -14,6 +14,7 @@ export default {
     contact: 'İletişim',
     cv: 'Özgeçmiş ↓',
     menu: 'Menü',
+    close: 'Menüyü kapat',
     light: 'Açık mod',
     dark: 'Koyu mod',
     language: 'Dil',

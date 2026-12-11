@@ -14,6 +14,7 @@ export default {
     contact: 'تواصل',
     cv: 'السيرة الذاتية ↓',
     menu: 'القائمة',
+    close: 'سكّر القائمة',
     light: 'الوضع الفاتح',
     dark: 'الوضع الداكن',
     language: 'اللغة',
