@@ -18,7 +18,7 @@ function Logo({ onClick }) {
   const { t } = useLanguage()
 
   return (
-    <Link to="/" onClick={onClick} aria-label={t.name} className="shrink-0 rounded-2xl transition hover:scale-105">
+    <Link to="/" onClick={onClick} aria-label={t.name} className="shrink-0 justify-self-start rounded-2xl transition hover:scale-105">
       <LogoMark className="size-11 rounded-2xl bg-ink text-3xl text-bg sm:size-[50px] sm:text-4xl" />
     </Link>
   )
