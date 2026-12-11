@@ -3,6 +3,8 @@ import App from './App'
 import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
 import WorkPage from './pages/WorkPage'
+import ArticlesPage from './pages/ArticlesPage'
+import ArticlePage from './pages/ArticlePage'
 
 export const router = createBrowserRouter([
   {
@@ -11,6 +13,8 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'work', element: <WorkPage /> },
       { path: 'work/:slug', element: <ProjectPage /> },
+      { path: 'articles', element: <ArticlesPage /> },
+      { path: 'articles/:slug', element: <ArticlePage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

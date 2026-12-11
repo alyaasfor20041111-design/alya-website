@@ -81,6 +81,11 @@ export default {
     cover: '25 days of Python',
     read: 'Read article →',
     all: 'All articles →',
+    pageTitle: 'All articles',
+    pageNote: 'Everything I\'ve written about programming and learning — clearly, and in my own words.',
+    back: '← All articles',
+    more: 'More articles',
+    listLabel: 'Articles',
     readTime: (minutes) => `${minutes} min read`,
     items: {
       '25-days-of-python': {
@@ -89,7 +94,7 @@ export default {
       },
       'souq-alhal-website': { title: "How I built a website for my family's business at Souq Al-Hal", excerpt: 'From a phone call every morning to a daily price page.' },
       'python-challenge': { title: 'Python Challenge: why quizzes beat lessons for engagement', excerpt: 'What the reel numbers taught me.' },
-      'ai-engineering-plan-2027': { title: 'My plan to learn AI engineering in 2027', excerpt: 'Phases, resources and how I split my time.' },
+      'ai-engineering-plan-2027': { title: 'My plan to learn AI engineering in 2027', excerpt: 'The stages, what I learn in each one, and how I document the way.' },
       'assign-vs-equal': { title: 'The difference between = and ==, simply', excerpt: 'The most common beginner mistake, and how to avoid it.' },
       'reading-error-messages': { title: 'How to read an error message instead of fearing it', excerpt: 'Error messages are your friend, not your enemy.' },
       'what-is-machine-learning': { title: 'What is Machine Learning?', excerpt: 'The term explained simply, without a single equation.' },

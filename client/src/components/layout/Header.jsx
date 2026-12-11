@@ -13,7 +13,7 @@ const ids = ['about', 'awards', 'work', 'articles', 'content', 'contact']
 function Header() {
   const { pathname } = useLocation()
   const section = useActiveSection(ids, pathname)
-  const active = pathname === '/' ? section : pathname.slice(1)
+  const active = pathname === '/' ? section : pathname.split('/')[1]
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const { t } = useLanguage()

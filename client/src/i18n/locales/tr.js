@@ -81,6 +81,11 @@ export default {
     cover: '25 gün Python',
     read: 'Yazıyı oku →',
     all: 'Tüm yazılar →',
+    pageTitle: 'Tüm yazılar',
+    pageNote: 'Programlama ve öğrenme üzerine yazdığım her şey — açık ve sade.',
+    back: '← Tüm yazılar',
+    more: 'Diğer yazılar',
+    listLabel: 'Yazılar',
     readTime: (minutes) => `${minutes} dk okuma`,
     items: {
       '25-days-of-python': {
@@ -89,7 +94,7 @@ export default {
       },
       'souq-alhal-website': { title: 'Ailemin Souq Al-Hal’deki işi için siteyi nasıl kurdum', excerpt: 'Her sabahki telefondan günlük fiyat sayfasına.' },
       'python-challenge': { title: 'Python Challenge: sorular neden derslerden daha çok etkileşim aldı?', excerpt: 'Reel rakamlarından öğrendiklerim.' },
-      'ai-engineering-plan-2027': { title: '2027’de yapay zekâ mühendisliğini öğrenme planım', excerpt: 'Aşamalar, kaynaklar ve zaman planı.' },
+      'ai-engineering-plan-2027': { title: '2027’de yapay zekâ mühendisliğini öğrenme planım', excerpt: 'Aşamalar, her birinde ne öğrendiğim ve yolu nasıl belgelediğim.' },
       'assign-vs-equal': { title: '= ile == arasındaki fark, en basit hâliyle', excerpt: 'Başlangıçta en sık yapılan hata ve ondan nasıl kaçınılır.' },
       'reading-error-messages': { title: 'Hata mesajından korkmak yerine onu okumak', excerpt: 'Hata mesajı düşmanın değil, dostun.' },
       'what-is-machine-learning': { title: 'Machine Learning nedir?', excerpt: 'Terimin sade anlatımı, tek bir denklem olmadan.' },

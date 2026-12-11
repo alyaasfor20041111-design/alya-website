@@ -81,7 +81,16 @@ export default {
     cover: '٢٥ يوم بايثون',
     read: 'اقرأ المقال ←',
     all: 'كل المقالات ←',
-    readTime: (minutes) => `${minutes.toLocaleString('ar-EG')} دقائق قراءة`,
+    pageTitle: 'كل المقالات',
+    pageNote: 'كل اللي كتبته عن البرمجة والتعلّم — بالعربي، وبوضوح.',
+    back: '→ كل المقالات',
+    more: 'مقالات تانية',
+    listLabel: 'المقالات',
+    readTime: (minutes) => {
+      if (minutes === 1) return 'دقيقة قراءة'
+      if (minutes === 2) return 'دقيقتين قراءة'
+      return `${minutes.toLocaleString('ar-EG')} ${minutes <= 10 ? 'دقائق' : 'دقيقة'} قراءة`
+    },
     items: {
       '25-days-of-python': {
         title: 'شو تعلّمت من ٢٥ يوم بايثون علني؟',
@@ -89,7 +98,7 @@ export default {
       },
       'souq-alhal-website': { title: 'كيف بنيت موقع لتجارة عائلتي بسوق الهال', excerpt: 'من مكالمة كل صبح لصفحة أسعار يومية.' },
       'python-challenge': { title: 'تحدي بايثون: ليش الأسئلة جابت تفاعل أكتر من الدروس؟', excerpt: 'شو تعلّمت من أرقام الريلات.' },
-      'ai-engineering-plan-2027': { title: 'خطتي لتعلّم هندسة الذكاء الاصطناعي بـ 2027', excerpt: 'المراحل والمصادر وتوزيع الوقت.' },
+      'ai-engineering-plan-2027': { title: 'خطتي لتعلّم هندسة الذكاء الاصطناعي بـ 2027', excerpt: 'المراحل، وشو بتعلّم بكل وحدة، وكيف بوثّق الطريق.' },
       'assign-vs-equal': { title: 'الفرق بين = و == ببساطة', excerpt: 'أكتر غلطة بتصير بالبداية، وكيف تتجنّبها.' },
       'reading-error-messages': { title: 'كيف تقرأ رسالة الخطأ بدل ما تخاف منها', excerpt: 'رسالة الخطأ صاحبتك، مش عدوّتك.' },
       'what-is-machine-learning': { title: 'شو يعني Machine Learning؟', excerpt: 'المصطلح ببساطة، ومن غير ولا معادلة.' },

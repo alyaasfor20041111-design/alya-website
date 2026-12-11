@@ -1,6 +1,12 @@
 import { useLanguage } from './language'
 import { projects } from '../data/projects'
 import { articles } from '../data/articles'
+import { readTime } from '../utils/readTime'
+import ar from './articles/ar'
+import en from './articles/en'
+import tr from './articles/tr'
+
+const bodies = { ar, en, tr }
 
 const localize = (items, texts) => items.map((item) => ({ ...item, ...texts[item.slug] }))
 
@@ -10,6 +16,9 @@ export function useProjects() {
 }
 
 export function useArticles() {
-  const { t } = useLanguage()
-  return localize(articles, t.articles.items)
+  const { lang, t } = useLanguage()
+  return localize(articles, t.articles.items).map((article, i) => {
+    const body = bodies[lang][article.slug]
+    return { ...article, number: i + 1, body, minutes: readTime(body) }
+  })
 }
