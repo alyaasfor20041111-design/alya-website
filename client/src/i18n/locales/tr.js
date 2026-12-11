@@ -86,6 +86,10 @@ export default {
     back: '← Tüm yazılar',
     more: 'Diğer yazılar',
     listLabel: 'Yazılar',
+    topics: { journey: 'Deneyimim', projects: 'Projeler', python: 'Python', ai: 'Yapay zekâ' },
+    allTopics: 'Tümü',
+    tabsLabel: 'Yazı konuları',
+    progress: 'Okuma ilerlemesi',
     readTime: (minutes) => `${minutes} dk okuma`,
     items: {
       '25-days-of-python': {
