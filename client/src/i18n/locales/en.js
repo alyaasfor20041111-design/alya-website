@@ -86,6 +86,10 @@ export default {
     back: '← All articles',
     more: 'More articles',
     listLabel: 'Articles',
+    topics: { journey: 'My journey', projects: 'Projects', python: 'Python', ai: 'AI' },
+    allTopics: 'All',
+    tabsLabel: 'Article topics',
+    progress: 'Reading progress',
     readTime: (minutes) => `${minutes} min read`,
     items: {
       '25-days-of-python': {

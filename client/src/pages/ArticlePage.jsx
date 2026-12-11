@@ -1,6 +1,9 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import ArticleBody from '../components/articles/ArticleBody'
 import ArticleRow from '../components/articles/ArticleRow'
+import ArticleMeta from '../components/articles/ArticleMeta'
+import { topicColors } from '../components/articles/topicColors'
+import ReadingProgress from '../components/articles/ReadingProgress'
 import { useArticles } from '../i18n/content'
 import { useLanguage } from '../i18n/language'
 import { twoDigits } from '../utils/format'
@@ -18,18 +21,19 @@ function ArticlePage() {
   return (
     <article className="wrap flex max-w-[820px] flex-col gap-12 py-16 md:py-24">
       <title>{`${article.title} — ${t.meta.suffix}`}</title>
+      <ReadingProgress />
       <Link to="/articles" className="inline-flex min-h-11 items-center self-start font-semibold text-mut hover:text-pink">
         {t.articles.back}
       </Link>
 
       <header className="flex flex-col gap-5 border-b border-line pb-10">
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <span dir="ltr" className="font-mono text-pink">
+        <div className="flex flex-wrap items-center gap-3">
+          <span dir="ltr" className={`font-mono text-sm ${topicColors[article.topic].text}`}>
             {twoDigits(article.number)}
           </span>
           <i className="h-px w-8 bg-line" />
-          <span className="text-soft">{t.articles.readTime(article.minutes)}</span>
-          {article.featured && <span className="rounded-full bg-pink px-3 py-0.5 font-semibold text-white">{t.articles.featured}</span>}
+          <ArticleMeta article={article} />
+          {article.featured && <span className="rounded-full bg-pink px-3 py-0.5 text-sm font-semibold text-white">{t.articles.featured}</span>}
         </div>
         <h1 className="font-ruqaa text-4xl leading-[1.3] font-bold md:text-6xl ltr:leading-[1.15]">
           {article.title}

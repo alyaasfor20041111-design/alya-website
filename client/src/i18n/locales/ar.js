@@ -86,6 +86,10 @@ export default {
     back: '→ كل المقالات',
     more: 'مقالات تانية',
     listLabel: 'المقالات',
+    topics: { journey: 'تجربتي', projects: 'مشاريع', python: 'بايثون', ai: 'ذكاء اصطناعي' },
+    allTopics: 'الكل',
+    tabsLabel: 'تصنيف المقالات',
+    progress: 'تقدّم القراءة',
     readTime: (minutes) => {
       if (minutes === 1) return 'دقيقة قراءة'
       if (minutes === 2) return 'دقيقتين قراءة'
