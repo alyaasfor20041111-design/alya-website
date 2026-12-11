@@ -12,9 +12,11 @@ import alBabLandmarks from '../assets/images/al-bab/landmarks.jpg'
 import alBabOldTown from '../assets/images/al-bab/old-town.jpg'
 import alBabAbout from '../assets/images/al-bab/about-dark.jpg'
 import sawmakTimer from '../assets/images/sawmak/timer.jpg'
+import sawmakSplash from '../assets/images/sawmak/splash.jpg'
+import sawmakStats from '../assets/images/sawmak/stats.jpg'
+import sawmakHistory from '../assets/images/sawmak/history-dark.jpg'
+import sawmakCelebration from '../assets/images/sawmak/celebration.jpg'
 import sawmakWelcome from '../assets/images/sawmak/welcome.jpg'
-import sawmakPlans from '../assets/images/sawmak/plans.jpg'
-import sawmakEating from '../assets/images/sawmak/eating-dark.jpg'
 
 export const categories = ['web', 'desktop']
 
@@ -74,7 +76,7 @@ export const projects = [
     inProgress: true,
     stack: ['React', 'React Router', 'Tailwind', 'PWA', 'Vitest'],
     image: sawmakTimer,
-    gallery: [sawmakWelcome, sawmakPlans, sawmakEating],
+    gallery: [sawmakCelebration, sawmakSplash, sawmakStats, sawmakHistory, sawmakWelcome],
     liveUrl: 'https://alyaasfor20041111-design.github.io/sawmak-sehtak/',
     repoUrl: 'https://github.com/alyaasfor20041111-design/sawmak-sehtak',
   },
