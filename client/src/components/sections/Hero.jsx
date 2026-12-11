@@ -43,8 +43,8 @@ function SkillsMarquee() {
 
 function Portrait({ alt }) {
   return (
-    <div className="h-[370px] w-[330px] sm:h-[540px] sm:w-[480px]">
-      <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] ltr:origin-top-left sm:scale-100">
+    <div className="h-[370px] w-[330px] sm:h-[540px] sm:w-[480px] lg:h-[459px] lg:w-[408px] xl:h-[540px] xl:w-[480px]">
+      <div className="relative h-[540px] w-[480px] origin-top-right scale-[0.6875] ltr:origin-top-left sm:scale-100 lg:scale-[0.85] xl:scale-100">
         <div className="spin-slow absolute inset-x-2.5 top-5 bottom-10 rounded-full border border-dashed border-line" />
         <div aria-hidden="true" className="halo absolute top-[30px] left-[30px] h-[420px] w-[420px] rounded-full" />
 
@@ -78,7 +78,7 @@ function Hero() {
   return (
     <section id="top" className="hero-bg relative overflow-hidden">
       <div data-stage className="wrap flex flex-wrap items-center gap-12 pt-16 md:pt-[90px]">
-        <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-6">
+        <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-6 lg:basis-[440px] xl:basis-[600px]">
           <div data-cue="rise" className="flex flex-wrap gap-2.5">
             <span className="flex items-center gap-2.5 rounded-full border border-line bg-tint px-[18px] py-[7px] text-[15px] text-mut">
               <i className="pulse-dot h-[9px] w-[9px] rounded-full bg-leaf" />
@@ -90,7 +90,7 @@ function Hero() {
             <p data-cue="write" style={{ '--cue-delay': '250ms' }} className="mb-1 font-hand text-[40px] leading-none text-pink" dir="ltr">
               {t.hero.hello}
             </p>
-            <h1 data-cue="title" style={{ '--cue-delay': '450ms' }} className="font-ruqaa text-[76px] leading-[1.05] font-bold whitespace-nowrap sm:text-[110px] lg:text-[150px] ltr:text-[54px] ltr:sm:text-[96px] ltr:lg:text-[124px]">
+            <h1 data-cue="title" style={{ '--cue-delay': '450ms' }} className="font-ruqaa text-[76px] leading-[1.05] font-bold whitespace-nowrap sm:text-[110px] xl:text-[150px] ltr:text-[54px] ltr:sm:text-[96px] ltr:xl:text-[124px]">
               {t.hero.first} <span className="text-pink">{t.hero.last}</span>
             </h1>
           </div>
@@ -107,7 +107,7 @@ function Hero() {
           </div>
         </div>
 
-        <div data-cue="portrait" style={{ '--cue-delay': '200ms' }} className="flex flex-[1_1_460px] justify-center">
+        <div data-cue="portrait" style={{ '--cue-delay': '200ms' }} className="flex flex-[1_1_460px] justify-center lg:basis-[400px] xl:basis-[460px]">
           <Portrait alt={t.hero.portraitAlt} />
         </div>
       </div>

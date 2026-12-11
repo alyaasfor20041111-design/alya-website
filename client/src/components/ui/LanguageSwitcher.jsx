@@ -35,7 +35,7 @@ function LanguageSwitcher() {
         aria-label={t.nav.language}
         aria-haspopup="true"
         aria-expanded={open}
-        className="flex h-11 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-tint px-3 text-sm font-semibold text-ink transition-colors hover:text-pink"
+        className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-tint px-2.5 text-sm sm:h-11 sm:px-3 font-semibold text-ink transition-colors hover:text-pink"
       >
         <IconWorld size={19} />
         {current.short}

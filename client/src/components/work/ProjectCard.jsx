@@ -18,7 +18,7 @@ function ProjectCard({ project }) {
         </div>
         <h3 className="text-[26px] font-semibold">{project.title}</h3>
         <p className="text-base text-mut">{project.summary}</p>
-        <Link to={`/work/${project.slug}`} className="mt-auto text-base font-semibold hover:text-pink">
+        <Link to={`/work/${project.slug}`} className="mt-auto self-start py-2.5 text-base font-semibold hover:text-pink">
           {t.work.details}
         </Link>
       </div>
