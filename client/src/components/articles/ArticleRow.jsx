@@ -8,7 +8,7 @@ function ArticleRow({ article }) {
   const { t } = useLanguage()
 
   return (
-    <Link to={`/articles/${article.slug}`} className="card-glow lift group flex h-full items-center gap-5 rounded-[26px] px-5 py-6 sm:px-7">
+    <Link to={`/articles/${article.slug}`} data-tilt className="card-glow lift group flex h-full items-center gap-5 rounded-[26px] px-5 py-6 sm:px-7">
       <span dir="ltr" className={`flex-none font-mono text-[34px] leading-none ${topicColors[article.topic].text}`}>
         {twoDigits(article.number)}
       </span>
