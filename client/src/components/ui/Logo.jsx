@@ -18,8 +18,14 @@ function Logo({ onClick }) {
   const { t } = useLanguage()
 
   return (
-    <Link to="/" onClick={onClick} aria-label={t.name} className="shrink-0 justify-self-start rounded-2xl transition hover:scale-105">
-      <LogoMark className="size-11 rounded-2xl bg-ink text-3xl text-bg sm:size-[50px] sm:text-4xl" />
+    <Link to="/" onClick={onClick} className="flex min-w-0 items-center gap-2.5 justify-self-start sm:gap-3.5">
+      <LogoMark className="size-11 shrink-0 rounded-2xl bg-ink text-3xl text-bg sm:size-[50px] sm:text-4xl" />
+      <span className="flex flex-col leading-tight">
+        <b className="whitespace-nowrap text-base font-semibold sm:text-lg">{t.name}</b>
+        <span className="font-mono text-[10px] tracking-[1.5px] text-soft max-[379px]:hidden sm:text-[11px] sm:tracking-[2px]" dir="ltr">
+          SOFTWARE ENGINEER
+        </span>
+      </span>
     </Link>
   )
 }
