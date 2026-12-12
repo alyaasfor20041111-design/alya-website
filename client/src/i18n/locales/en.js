@@ -66,7 +66,7 @@ export default {
     visit: 'Visit site ↗',
     back: '← All work',
     facts: { problem: 'Problem', solution: 'Solution', audience: 'For' },
-    sections: { idea: 'The idea', problemSolution: 'Problem & solution', role: 'My role', features: 'Features', steps: 'How it works', stack: 'Tech stack' },
+    sections: { idea: 'The idea', problemSolution: 'Problem & solution', role: 'My role', features: 'Features', steps: 'How it works' },
     gallery: 'Screenshots',
     shot: (title, n) => `${title} — screenshot ${n}`,
     homeAlt: (title) => `${title} home page`,

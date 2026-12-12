@@ -76,18 +76,6 @@ function ProjectPage() {
         </ol>
       ),
     },
-    project.stack && {
-      title: labels.stack,
-      body: (
-        <ul className="flex flex-wrap gap-2.5">
-          {project.stack.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-tint px-4 py-1.5 font-mono text-sm text-ink">
-              {t}
-            </li>
-          ))}
-        </ul>
-      ),
-    },
   ].filter(Boolean)
 
   return (
@@ -100,7 +88,7 @@ function ProjectPage() {
       <header className="flex flex-wrap items-center gap-10">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-sun px-4 py-1 text-sm font-bold text-navy">{project.badge ?? project.tag}</span>
+            <span className="rounded-full bg-sun px-4 py-1 text-sm font-bold text-navy">{project.badge}</span>
             <StatusBadge project={project} />
           </div>
           <h1 className="font-ruqaa text-6xl leading-[1.1] font-bold md:text-7xl">
