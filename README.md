@@ -1,6 +1,19 @@
 # alya-website
 
-الموقع الشخصي ومعرض أعمال عليا عصفور — Full-Stack (React + Node.js + MongoDB).
+الموقع الشخصي ومعرض أعمال عليا عصفور.
+
+**الموقع:** https://alya-asfour.pages.dev/
 
 - `client/` — الواجهة (React + Vite + Tailwind)
-- `server/` — الخادم (Node.js + Express + MongoDB)
+
+## التشغيل
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+## النشر
+
+الموقع منشور على Cloudflare Pages، وبيتحدّث لحاله مع كل دمج على `main`.

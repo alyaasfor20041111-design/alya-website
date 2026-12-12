@@ -54,7 +54,7 @@ export const projects = [
     inProgress: true,
     image: alBabHome,
     gallery: [alBabLandmarks, alBabOldTown, alBabAbout],
-    liveUrl: 'https://alyaasfor20041111-design.github.io/al-bab-city/',
+    liveUrl: 'https://al-bab-city.pages.dev/',
   },
   {
     slug: 'sawmak-sehtak',
@@ -64,6 +64,6 @@ export const projects = [
     inProgress: true,
     image: sawmakTimer,
     gallery: [sawmakCelebration, sawmakSplash, sawmakStats, sawmakHistory, sawmakWelcome],
-    liveUrl: 'https://alyaasfor20041111-design.github.io/sawmak-sehtak/',
+    liveUrl: 'https://sawmak-sehtak.pages.dev/',
   },
 ]
