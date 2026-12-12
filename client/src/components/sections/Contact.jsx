@@ -3,7 +3,7 @@ import { SectionLabel } from '../ui/SectionTitle'
 import { profile } from '../../data/profile'
 import { useLanguage } from '../../i18n/language'
 
-const emptyForm = { name: '', email: '', type: 0, message: '' }
+const emptyForm = { name: '', email: '', type: 0, message: '', website: '' }
 
 const inputClass = 'rounded-[14px] border border-line bg-bg px-3.5 py-[13px] text-base text-ink outline-none transition placeholder:text-soft focus:border-pink'
 
@@ -18,23 +18,41 @@ function validate(form) {
 function ContactForm() {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle')
   const { t } = useLanguage()
   const c = t.contact
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value })
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const found = validate(form)
     setErrors(found)
-    if (Object.keys(found).length) return
+    if (Object.keys(found).length || status === 'sending') return
 
-    const subject = `${c.types[form.type]} — ${form.name}`
-    const body = `${form.message}\n\n${form.name}\n${form.email}`
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
-    setForm(emptyForm)
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `${c.types[form.type]} — ${form.name}`,
+          _replyto: form.email,
+          _template: 'table',
+          _honey: form.website,
+          name: form.name,
+          email: form.email,
+          type: c.types[form.type],
+          message: form.message,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message)
+      setStatus('sent')
+      setForm(emptyForm)
+    } catch {
+      setStatus('failed')
+    }
   }
 
   return (
@@ -77,15 +95,16 @@ function ContactForm() {
         {errors.message && <span className="text-sm text-pink">{c.errors.message}</span>}
       </label>
 
-      <button type="submit" className="cursor-pointer rounded-2xl bg-pink p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90">
-        {c.send}
+      <input type="text" name="website" value={form.website} onChange={update('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+      <button type="submit" disabled={status === 'sending'} className="cursor-pointer rounded-2xl bg-pink p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90 disabled:cursor-wait disabled:opacity-70">
+        {status === 'sending' ? c.sending : c.send}
       </button>
 
-      {sent && (
-        <p role="status" className="rounded-2xl bg-leaf/15 p-3.5 text-center text-[15px] text-ink">
-          {c.sent}
-        </p>
-      )}
+      <p role="status" className={status === 'sent' || status === 'failed' ? `rounded-2xl p-3.5 text-center text-[15px] text-ink ${status === 'sent' ? 'bg-leaf/15' : 'bg-pink/15'}` : 'sr-only'}>
+        {status === 'sent' && c.sent}
+        {status === 'failed' && c.failed}
+      </p>
     </form>
   )
 }

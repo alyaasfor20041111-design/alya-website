@@ -29,7 +29,6 @@ export const projects = [
     stack: ['React', 'Tailwind', 'Supabase'],
     image: souq,
     liveUrl: '',
-    repoUrl: '',
     hidden: true,
   },
   {
@@ -42,7 +41,6 @@ export const projects = [
     image: khatwaHome,
     gallery: [khatwaJobs, khatwaPostJob, khatwaResume],
     liveUrl: 'https://alyaasfor20041111-design.github.io/khatwa-project/',
-    repoUrl: 'https://github.com/alyaasfor20041111-design/khatwa-project',
     featured: true,
   },
   {
@@ -65,7 +63,6 @@ export const projects = [
     image: alBabHome,
     gallery: [alBabLandmarks, alBabOldTown, alBabAbout],
     liveUrl: 'https://alyaasfor20041111-design.github.io/al-bab-city/',
-    repoUrl: 'https://github.com/alyaasfor20041111-design/al-bab-city',
   },
   {
     slug: 'sawmak-sehtak',
@@ -78,6 +75,5 @@ export const projects = [
     image: sawmakTimer,
     gallery: [sawmakCelebration, sawmakSplash, sawmakStats, sawmakHistory, sawmakWelcome],
     liveUrl: 'https://alyaasfor20041111-design.github.io/sawmak-sehtak/',
-    repoUrl: 'https://github.com/alyaasfor20041111-design/sawmak-sehtak',
   },
 ]

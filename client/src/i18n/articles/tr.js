@@ -25,25 +25,6 @@ export default {
     { note: 'Yeni bir şey öğreniyorsan onu belgelemeyi dene. Kimse görmese bile sen daha iyi anlarsın.' },
   ],
 
-  'souq-alhal-website': [
-    'Ailem Souq Al-Hal’de toptan meyve ve sebze ticareti yapıyor. Her sabah aynı hikâye yaşanıyordu: telefon susmuyor, dükkân ve restoran sahipleri günün fiyatlarını sormak için arıyordu.',
-    { h: 'Sorun' },
-    'Fiyatlar her gün değişiyor ve aynı soru sabahın ilk saatlerinde, işin en yoğun saatlerinde onlarca kez soruluyordu.',
-    { h: 'Fikir' },
-    'Her müşteri fiyatı öğrenmek için aramak yerine, fiyatlar neden istediği zaman bakabileceği tek bir yerde olmasın? Ve aynı yerden doğrudan sipariş verebilsin.',
-    {
-      list: [
-        'Meyve ve sebze için günlük fiyat sayfası.',
-        'WhatsApp üzerinden doğrudan sipariş, çünkü müşteriler zaten buna alışkın.',
-        'Mobilde iyi açılan açık ve sade bir arayüz, çünkü müşteriler onu böyle kullanıyor.',
-      ],
-    },
-    { h: 'Teknolojiler' },
-    'Siteyi React ve Tailwind ile kurdum, verileri saklamak için Supabase kullandım. Hızlı geliştirmeme ve kolayca değiştirmeme izin veren araçları seçtim, çünkü gerçek bir proje işle birlikte sürekli değişiyor.',
-    { h: 'Ne öğrendim' },
-    'Bu, müşteri ailem olsa da gerçek bir müşteri için yaptığım ilk projeydi. İlk adımın kod olmadığını öğrendim. İlk adım, sorunu sahibinden dinlemek ve gününün nasıl geçtiğini anlamak. Kod sonra geliyor.',
-    { note: 'Başlamak için en iyi proje, çevrende gördüğün gerçek bir sorundur.' },
-  ],
 
   'python-challenge': [
     'Yirmiden fazla Python dersi yayınladıktan sonra farklı bir şey denedim: yeni bir ders yerine sorular. Adını "Python Challenge" koydum.',
@@ -64,25 +45,6 @@ export default {
     { note: 'Gerçek öğrenme, yalnızca cevabı duyduğunda değil, cevap vermeyi denediğinde olur.' },
   ],
 
-  'ai-engineering-plan-2027': [
-    '2027’de Yazılım Mühendisliği’nden mezun oluyorum ve hedefim yapay zekâ mühendisliğinde çalışmak. Bu yazı benim planım; ona geri dönüp kendimi sorgulayabilmek için yazıyorum.',
-    { h: 'Başlangıç noktam' },
-    'Üniversitede Yapay Zekâ, Makine Öğrenmesi, Doğal Dil İşleme ve Veri Madenciliği gibi dersler aldım. Ama dersler tek başına yetmiyor; güçlü bir programlama temeli ve uygulama gerekiyor.',
-    { h: 'Aşamalar' },
-    {
-      list: [
-        'Python temelleri: değişkenlerden hataları ele almaya ve kütüphanelere kadar. Bu aşamayı sayfamda gün gün belgeliyorum.',
-        'Nesne yönelimli programlama: `class` ve `object`, `__init__` ve `self`, kalıtım ve kapsülleme. Çünkü kütüphanelerin çoğu bunların üzerine kurulu.',
-        'Makine öğrenmesi kavramları: araçlardan önce terimleri doğru anlamak, Machine Learning’in kendisinden başlayarak.',
-        'Uygulamalı projeler: her aşama yalnızca notlarla değil, çalışan bir şeyle bitmeli.',
-      ],
-    },
-    { h: 'Nasıl ilerleyeceğim' },
-    'Adım adım ve sırayla. Önceki konuyu tamamen bitirmeden yenisine geçmiyorum. Öğrendiğim her şeyi Alya Loading’de Arapça paylaşıyorum, çünkü anlatmak anlamanın en iyi sınavı.',
-    { h: 'Neden herkesin önünde yazıyorum?' },
-    'Çünkü yazılı bir plan daha zor unutulur. Ve aynı yola başlamayı düşünen birine yardımcı olmasını umuyorum.',
-    { note: 'Başlamak için planın eksiksiz olması gerekmez. Bir sonraki adımı bilecek kadar net olması yeter.' },
-  ],
 
   'assign-vs-equal': [
     'Başlangıçta en sık yapılan hatalardan biri `=` ile `==` işaretlerini karıştırmak. Birbirlerine benziyorlar ama tamamen farklı işler yapıyorlar.',
