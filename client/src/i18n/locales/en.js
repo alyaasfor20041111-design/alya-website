@@ -36,7 +36,7 @@ export default {
     title: 'My story, briefly',
     hi: "hi, I'm Alya",
     headline: { before: 'I turn ideas into ', mark: 'clear', after: ', simple systems.' },
-    bio: 'Software engineering student at Başakşehir University. I care about the smallest details in design and code, and I share what I learn in Arabic on my page, Alya Loading.',
+    bio: 'Software engineering student at Başakşehir University. I build clear, easy-to-use websites and systems, from the first idea until they are up and running, and I share what I learn in Arabic on my page, Alya Loading.',
     traits: ['Clean code', 'Precise design', 'Daily learning', 'Arabic content'],
     degree: 'B.Sc. in Software Engineering',
     school: 'Başakşehir University · Faculty of Engineering and Technology',
@@ -48,7 +48,7 @@ export default {
     views: { before: 'views on my content — an Arabic ', mark: 'content creator', after: '.', sub: 'I explain programming simply on my page' },
     highlights: [
       { title: 'Python lessons published ', mark: 'day by day', text: 'A from-scratch series in Arabic.' },
-      { title: 'First website for a ', mark: 'real client', text: "Souq Al-Hal, my family's wholesale business." },
+      { title: 'First website for a ', mark: 'real client', text: 'The Souq Al-Hal website.' },
       { title: '“Python Challenge” rounds got the ', mark: 'highest engagement', text: 'Interactive quizzes on my page.' },
     ],
     competition: { title: 'Took part in a programming competition', text: '2026 · It taught me to think fast under time pressure.' },

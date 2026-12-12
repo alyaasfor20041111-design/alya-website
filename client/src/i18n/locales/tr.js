@@ -36,7 +36,7 @@ export default {
     title: 'Kısaca hikâyem',
     hi: "hi, I'm Alya",
     headline: { before: 'Fikirleri ', mark: 'net', after: ' ve kolay sistemlere dönüştürüyorum.' },
-    bio: 'Başakşehir Üniversitesi’nde yazılım mühendisliği öğrencisiyim. Tasarımda ve kodda en küçük ayrıntıya özen gösteriyor, öğrendiklerimi Alya Loading sayfamda Arapça paylaşıyorum.',
+    bio: 'Başakşehir Üniversitesi’nde yazılım mühendisliği öğrencisiyim. İlk fikirden çalışır hâle gelene kadar düzenli ve kullanımı kolay web siteleri ve sistemler geliştiriyor, öğrendiklerimi Alya Loading sayfamda Arapça paylaşıyorum.',
     traits: ['Temiz kod', 'Özenli tasarım', 'Her gün öğrenme', 'Arapça içerik'],
     degree: 'Yazılım Mühendisliği Lisansı',
     school: 'Başakşehir Üniversitesi · Mühendislik ve Teknoloji Fakültesi',
@@ -48,7 +48,7 @@ export default {
     views: { before: 'izlenme — Arapça ', mark: 'içerik üreticisi', after: '.', sub: 'Programlamayı sayfamda sade bir dille anlatıyorum:' },
     highlights: [
       { title: 'Python dersi, ', mark: 'gün gün', text: 'Sıfırdan Arapça bir seri.' },
-      { title: 'Gerçek bir müşteri için ', mark: 'ilk web sitesi', text: 'Ailemin toptan ticareti için Souq Al-Hal sitesi.' },
+      { title: 'Gerçek bir müşteri için ', mark: 'ilk web sitesi', text: 'Souq Al-Hal web sitesi.' },
       { title: '“Python Challenge” turları ', mark: 'en yüksek etkileşimi', after: ' aldı', text: 'Sayfamda etkileşimli testler.' },
     ],
     competition: { title: 'Bir programlama yarışmasına katıldım', text: '2026 · Zaman baskısı altında hızlı düşünmeyi öğretti.' },
