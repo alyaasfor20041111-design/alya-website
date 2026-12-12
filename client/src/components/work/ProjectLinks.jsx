@@ -19,11 +19,6 @@ function ProjectLinks({ project, details, className = '' }) {
           {t.work.visit}
         </a>
       )}
-      {project.repoUrl && (
-        <a href={project.repoUrl} target="_blank" rel="noreferrer" className={secondary}>
-          {t.work.code}
-        </a>
-      )}
     </div>
   )
 }

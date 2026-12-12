@@ -25,25 +25,6 @@ export default {
     { note: 'If you are learning something new, try documenting it. Even if nobody sees it, you will understand it better.' },
   ],
 
-  'souq-alhal-website': [
-    'My family works in the wholesale fruit and vegetable trade at Souq Al-Hal. Every morning it was the same story: the phone never stopped, with shop and restaurant owners calling to ask about the day’s prices.',
-    { h: 'The problem' },
-    'Prices change every day, and the same question was asked dozens of times in the first hours of the morning, the busiest hours of work.',
-    { h: 'The idea' },
-    'Instead of every customer calling to find out the price, why not put the prices in one place they can check any time? And let them order directly from the same place.',
-    {
-      list: [
-        'A daily prices page for fruit and vegetables.',
-        'Direct ordering on WhatsApp, because that is how customers were already used to ordering.',
-        'A clear, simple interface that works well on mobile, because that is how customers use it.',
-      ],
-    },
-    { h: 'The tech' },
-    'I built the site with React and Tailwind, and used Supabase to store the data. I chose tools that let me build quickly and change things easily, because a real project keeps changing with the work.',
-    { h: 'What I learned' },
-    'This was my first project for a real client, even if the client was my family. I learned that the first step isn’t the code. The first step is listening to the problem from the person who has it and understanding how their day works. The code comes later.',
-    { note: 'The best project to start with is a real problem you can see around you.' },
-  ],
 
   'python-challenge': [
     'After publishing more than twenty Python lessons, I tried something different: instead of a new lesson, questions. I called it "Python Challenge".',
@@ -64,25 +45,6 @@ export default {
     { note: 'Real learning happens when you try to answer, not only when you hear the answer.' },
   ],
 
-  'ai-engineering-plan-2027': [
-    'I graduate in Software Engineering in 2027, and my goal is to work in AI engineering. This article is my plan, and I’m writing it so I can come back to it and hold myself to it.',
-    { h: 'Where I start' },
-    'At university I studied courses like Artificial Intelligence, Machine Learning, Natural Language Processing and Data Mining. But courses alone aren’t enough. I need a strong programming base and hands-on practice.',
-    { h: 'The stages' },
-    {
-      list: [
-        'Python basics: from variables to handling errors and libraries. I’m documenting this stage day by day on my page.',
-        'Object-oriented programming: `class` and `object`, `__init__` and `self`, inheritance and encapsulation, because most libraries are built on them.',
-        'Machine learning concepts: understanding the terms properly before the tools, starting with Machine Learning itself.',
-        'Practical projects: every stage has to end with something that works, not just notes.',
-      ],
-    },
-    { h: 'How I’ll go about it' },
-    'Step by step, in order. I don’t move to a new topic before finishing the one before it. And everything I learn I share in Arabic on Alya Loading, because explaining is the best test of understanding.',
-    { h: 'Why write it in public?' },
-    'Because a written plan is harder to forget. And because I hope it helps someone else thinking about starting the same path.',
-    { note: 'A plan doesn’t have to be complete to start. It has to be clear enough to know the next step.' },
-  ],
 
   'assign-vs-equal': [
     'One of the most common mistakes at the start is mixing up `=` and `==`. They look alike, but they do completely different things.',
