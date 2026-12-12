@@ -25,10 +25,6 @@ function FeaturedProject({ project }) {
           ))}
         </dl>
 
-        <p dir="ltr" className="self-start font-mono text-sm text-soft">
-          {project.stack.join(' · ')}
-        </p>
-
         <ProjectLinks project={project} details className="mt-auto" />
       </div>
     </article>

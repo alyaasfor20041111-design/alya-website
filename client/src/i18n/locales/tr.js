@@ -66,7 +66,7 @@ export default {
     visit: 'Siteyi ziyaret et ↗',
     back: '← Tüm projeler',
     facts: { problem: 'Sorun', solution: 'Çözüm', audience: 'Kimin için' },
-    sections: { idea: 'Fikir', problemSolution: 'Sorun ve çözüm', role: 'Rolüm', features: 'Özellikler', steps: 'Nasıl çalışır', stack: 'Teknolojiler' },
+    sections: { idea: 'Fikir', problemSolution: 'Sorun ve çözüm', role: 'Rolüm', features: 'Özellikler', steps: 'Nasıl çalışır' },
     gallery: 'Ekran görüntüleri',
     shot: (title, n) => `${title} — ekran görüntüsü ${n}`,
     homeAlt: (title) => `${title} ana sayfası`,

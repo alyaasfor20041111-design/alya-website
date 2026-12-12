@@ -66,7 +66,7 @@ export default {
     visit: 'زيارة الموقع ↗',
     back: '→ كل الأعمال',
     facts: { problem: 'المشكلة', solution: 'الحل', audience: 'لمين' },
-    sections: { idea: 'الفكرة', problemSolution: 'المشكلة والحل', role: 'دوري', features: 'الميزات', steps: 'آلية العمل', stack: 'التقنيات' },
+    sections: { idea: 'الفكرة', problemSolution: 'المشكلة والحل', role: 'دوري', features: 'الميزات', steps: 'آلية العمل' },
     gallery: 'لقطات من المشروع',
     shot: (title, n) => `${title} — لقطة ${n}`,
     homeAlt: (title) => `الصفحة الرئيسية لـ ${title}`,

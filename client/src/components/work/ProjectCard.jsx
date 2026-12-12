@@ -12,7 +12,7 @@ function ProjectCard({ project }) {
       <div className="flex grow flex-col gap-2.5 p-[30px]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="eyebrow" style={{ color: project.color }}>
-            {project.tag}
+            {t.work.categories[project.category]}
           </span>
           <StatusBadge project={project} />
         </div>
