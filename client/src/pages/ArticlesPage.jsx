@@ -20,11 +20,11 @@ function ArticlesPage() {
       <FilterTabs label={t.articles.tabsLabel} tabs={tabs} active={active} onSelect={select} />
 
       <div key={active} role="tabpanel" className={`grid items-start gap-6 ${featured ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : ''}`}>
-        {featured && <FeaturedArticle article={featured} className="lg:sticky lg:top-28" />}
+        {featured && <FeaturedArticle article={featured} heading="h2" className="lg:sticky lg:top-28" />}
         <ul aria-label={t.articles.listLabel} data-reveal-group className={`grid gap-4 ${featured ? '' : 'lg:grid-cols-2'}`}>
           {rest.map((a) => (
             <li key={a.slug}>
-              <ArticleRow article={a} />
+              <ArticleRow article={a} heading="h2" />
             </li>
           ))}
         </ul>

@@ -152,7 +152,7 @@ export default {
     failed: 'The message could not be sent. Try again, or email me directly.',
     errors: { name: 'Enter your name', email: "That email isn't valid", message: 'The message is too short' },
   },
-  floating: { top: 'Back to top', whatsapp: 'Message me on WhatsApp', whatsappMessage: "Hi Alya, I saw your website and I'd like to talk" },
+  floating: { label: 'Quick actions', top: 'Back to top', whatsapp: 'Message me on WhatsApp', whatsappMessage: "Hi Alya, I saw your website and I'd like to talk" },
   footer: 'Designed and built with passion',
   projects: {
     'souq-alhal': {

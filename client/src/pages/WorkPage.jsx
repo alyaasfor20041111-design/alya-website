@@ -18,7 +18,7 @@ function WorkPage() {
 
       <div key={active} role="tabpanel" data-reveal-group className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+          <ProjectCard key={p.slug} project={p} heading="h2" />
         ))}
       </div>
     </section>

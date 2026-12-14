@@ -63,12 +63,12 @@ function ContactForm() {
         <label className="flex flex-col gap-1.5 text-[15px] font-medium text-mut">
           {c.name}
           <input type="text" value={form.name} onChange={update('name')} placeholder={c.namePlaceholder} className={inputClass} />
-          {errors.name && <span className="text-sm text-pink">{c.errors.name}</span>}
+          {errors.name && <span className="text-sm text-pink-ink">{c.errors.name}</span>}
         </label>
         <label className="flex flex-col gap-1.5 text-[15px] font-medium text-mut">
           {c.email}
           <input type="email" dir="ltr" value={form.email} onChange={update('email')} placeholder="you@email.com" className={`${inputClass} rtl:text-right`} />
-          {errors.email && <span className="text-sm text-pink">{c.errors.email}</span>}
+          {errors.email && <span className="text-sm text-pink-ink">{c.errors.email}</span>}
         </label>
       </div>
 
@@ -92,12 +92,12 @@ function ContactForm() {
       <label className="flex flex-col gap-1.5 text-[15px] font-medium text-mut">
         {c.message}
         <textarea rows="4" value={form.message} onChange={update('message')} placeholder={c.messagePlaceholder} className={`${inputClass} resize-y`} />
-        {errors.message && <span className="text-sm text-pink">{c.errors.message}</span>}
+        {errors.message && <span className="text-sm text-pink-ink">{c.errors.message}</span>}
       </label>
 
       <input type="text" name="website" value={form.website} onChange={update('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-      <button type="submit" disabled={status === 'sending'} className="cursor-pointer rounded-2xl bg-pink p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90 disabled:cursor-wait disabled:opacity-70">
+      <button type="submit" disabled={status === 'sending'} className="cursor-pointer rounded-2xl bg-pink-deep p-[17px] text-lg font-bold text-white shadow-pink transition hover:opacity-90 disabled:cursor-wait disabled:opacity-70">
         {status === 'sending' ? c.sending : c.send}
       </button>
 

@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="عليا عصفور — مهندسة برمجيات. معرض الأعمال والمقالات." />
+    <meta name="description" content="عليا عصفور — مطوّرة مواقع وأنظمة. معرض الأعمال والمقالات." />
+    <meta name="theme-color" content="#FBF7EE" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://alya-asfour.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alya Asfour" />
+    <meta property="og:title" content="عليا عصفور — Software Engineer" />
+    <meta property="og:description" content="مطوّرة مواقع وأنظمة. معرض الأعمال والمقالات." />
+    <meta property="og:url" content="https://alya-asfour.pages.dev/" />
+    <meta property="og:image" content="https://alya-asfour.pages.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       if (t === 'dark') document.documentElement.classList.add('dark')
@@ -13,18 +26,8 @@
         document.documentElement.lang = lang
         document.documentElement.dir = 'ltr'
       }
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('reveal-ready')
-        try {
-          if (!sessionStorage.getItem('alya-splash')) document.documentElement.classList.add('splash')
-        } catch {}
-      }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-ready')
     </script>
-    <style>
-      html.splash, html.splash body { overflow: hidden; background: #1b2740; }
-      html.dark.splash, html.dark.splash body { background: #0e1628; }
-    </style>
-    <link rel="preload" href="/fonts/Caveat-VF.woff2" as="font" type="font/woff2" crossorigin />
     <title>عليا عصفور — Software Engineer</title>
   </head>
   <body>

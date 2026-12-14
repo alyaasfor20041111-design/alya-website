@@ -3,7 +3,7 @@ import CardCover from './CardCover'
 import StatusBadge from './StatusBadge'
 import { useLanguage } from '../../i18n/language'
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, heading: Heading = 'h3' }) {
   const { t } = useLanguage()
 
   return (
@@ -16,7 +16,7 @@ function ProjectCard({ project }) {
           </span>
           <StatusBadge project={project} />
         </div>
-        <h3 className="text-[26px] font-semibold">{project.title}</h3>
+        <Heading className="text-[26px] font-semibold">{project.title}</Heading>
         <p className="text-base text-mut">{project.summary}</p>
         <Link to={`/work/${project.slug}`} className="mt-auto self-start py-2.5 text-base font-semibold hover:text-pink">
           {t.work.details}
