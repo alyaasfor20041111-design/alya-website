@@ -1,4 +1,4 @@
-import alya from '../../assets/images/alya.webp'
+import alya from '../../assets/images/alya.png'
 import { IconBrandPython, IconBriefcase, IconNotebook, IconSchool } from '@tabler/icons-react'
 import { articles } from '../../data/articles'
 import { profile } from '../../data/profile'
@@ -7,10 +7,10 @@ import { useLanguage } from '../../i18n/language'
 import CountUp from '../ui/CountUp'
 
 const stats = [
-  { key: 'projects', value: visibleProjects.length, Icon: IconBriefcase, className: 'bg-pink-deep text-white' },
-  { key: 'lessons', value: profile.stats.pythonLessons, Icon: IconBrandPython, className: 'bg-orange text-navy' },
+  { key: 'projects', value: visibleProjects.length, Icon: IconBriefcase, className: 'bg-pink text-white' },
+  { key: 'lessons', value: profile.stats.pythonLessons, Icon: IconBrandPython, className: 'bg-orange text-white' },
   { key: 'articles', value: articles.length, Icon: IconNotebook, className: 'bg-sun text-navy' },
-  { key: 'graduation', value: '2027', Icon: IconSchool, className: 'bg-leaf text-navy' },
+  { key: 'graduation', value: '2027', Icon: IconSchool, className: 'bg-leaf text-white' },
 ]
 
 const skills = [
@@ -54,14 +54,14 @@ function Portrait({ alt }) {
 
         <div data-depth="44" data-cue="pop" style={{ '--cue-delay': '1100ms' }} dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
           <span data-cue="type" style={{ '--cue-delay': '1400ms' }} className="inline-block">
-            <span className="text-pink-light">const</span> dev = <span className="text-leaf">"Alya"</span>
+            <span className="text-pink">const</span> dev = <span className="text-leaf">"Alya"</span>
           </span>
         </div>
 
         <div data-depth="-30" data-cue="rise" style={{ '--cue-delay': '1300ms' }} dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
           <span className="flex justify-between gap-8 font-hand text-2xl leading-none">
             Alya loading...
-            <span className="font-mono text-[13px] text-pink-ink">5%</span>
+            <span className="font-mono text-[13px] text-pink">5%</span>
           </span>
           <span className="flex h-2 w-[190px] overflow-hidden rounded-md bg-track">
             <i data-cue="grow" style={{ '--cue-delay': '1700ms' }} className="w-[5%] origin-left rounded-md bg-pink" />

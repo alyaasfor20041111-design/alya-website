@@ -156,7 +156,7 @@ export default {
     failed: 'ما قدرت ابعت الرسالة. جرّب كمان مرة، أو راسلني مباشرة على الإيميل.',
     errors: { name: 'اكتب اسمك', email: 'الإيميل مش صحيح', message: 'الرسالة قصيرة كتير' },
   },
-  floating: { label: 'أزرار سريعة', top: 'للأعلى', whatsapp: 'راسليني على واتساب', whatsappMessage: 'مرحبا عليا، شفت موقعك وحابب نحكي' },
+  floating: { top: 'للأعلى', whatsapp: 'راسليني على واتساب', whatsappMessage: 'مرحبا عليا، شفت موقعك وحابب نحكي' },
   footer: 'صُمّم وبُني بشغف',
   projects: {
     'souq-alhal': {

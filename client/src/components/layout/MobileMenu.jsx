@@ -83,9 +83,9 @@ function MobileMenu({ open, onClose, links, active }) {
         </nav>
 
         <div style={footer.style} className={`relative mt-auto flex flex-col gap-4 border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] ${footer.className}`}>
-          <a href={profile.cv} download onClick={onClose} className="rounded-2xl bg-pink-deep px-4 py-3.5 text-center font-semibold text-white shadow-pink transition hover:opacity-90">
+          <Link to="/#contact" onClick={onClose} className="rounded-2xl bg-pink px-4 py-3.5 text-center font-semibold text-white shadow-pink transition hover:opacity-90">
             {t.nav.cv}
-          </a>
+          </Link>
           <div className="flex flex-wrap justify-center gap-2 text-sm font-semibold">
             {profile.socials
               .filter((s) => s.href)
