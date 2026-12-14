@@ -1,6 +1,6 @@
-export function SectionLabel({ number, label, tone = 'text-pink-ink' }) {
+export function SectionLabel({ number, label }) {
   return (
-    <span data-reveal dir="ltr" className={`flex items-center gap-3 font-mono rtl:justify-end text-[13px] tracking-[4px] ${tone}`}>
+    <span data-reveal dir="ltr" className="flex items-center gap-3 font-mono rtl:justify-end text-[13px] tracking-[4px] text-pink">
       <span>{number}</span>
       <i className="h-px w-10 bg-current" />
       <span>{label}</span>

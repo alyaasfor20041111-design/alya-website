@@ -152,7 +152,7 @@ export default {
     failed: 'Mesaj gönderilemedi. Tekrar dene ya da bana doğrudan e-posta gönder.',
     errors: { name: 'Adını yaz', email: 'E-posta adresi geçerli değil', message: 'Mesaj çok kısa' },
   },
-  floating: { label: 'Hızlı işlemler', top: 'Yukarı çık', whatsapp: 'WhatsApp’tan yaz', whatsappMessage: 'Merhaba Alya, siteni gördüm ve konuşmak isterim' },
+  floating: { top: 'Yukarı çık', whatsapp: 'WhatsApp’tan yaz', whatsappMessage: 'Merhaba Alya, siteni gördüm ve konuşmak isterim' },
   footer: 'Tutkuyla tasarlandı ve geliştirildi',
   projects: {
     'souq-alhal': {
