@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import { SectionLabel } from '../ui/SectionTitle'
+import { inputClass, isEmail } from '../ui/form'
 import { profile } from '../../data/profile'
 import { useLanguage } from '../../i18n/language'
 
 const emptyForm = { name: '', email: '', type: 0, message: '', website: '' }
 
-const inputClass = 'rounded-[14px] border border-line bg-bg px-3.5 py-[13px] text-base text-ink outline-none transition placeholder:text-soft focus:border-pink'
-
 function validate(form) {
   const errors = {}
   if (!form.name.trim()) errors.name = true
-  if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = true
+  if (!isEmail(form.email)) errors.email = true
   if (form.message.trim().length < 10) errors.message = true
   return errors
 }

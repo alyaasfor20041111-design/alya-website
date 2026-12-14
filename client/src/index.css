@@ -23,6 +23,7 @@
   --soft: #66728A;
   --line: #E4DCCB;
   --sun-soft: #FFF1B8;
+  --pink-ink: #C2385F;
   --tint: rgb(35 50 74 / 0.04);
   --header: rgb(251 247 238 / 0.88);
   --grid: rgb(35 50 74 / 0.05);
@@ -41,6 +42,7 @@
   --soft: #8E99AD;
   --line: rgb(251 247 238 / 0.11);
   --sun-soft: rgb(255 227 110 / 0.14);
+  --pink-ink: #F2809E;
   --tint: rgb(251 247 238 / 0.05);
   --header: rgb(19 30 51 / 0.86);
   --grid: rgb(251 247 238 / 0.04);
@@ -59,6 +61,7 @@
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-sun-soft: var(--sun-soft);
+  --color-pink-ink: var(--pink-ink);
   --color-tint: var(--tint);
   --color-header: var(--header);
   --color-grid: var(--grid);
@@ -71,6 +74,7 @@
 @theme {
   --color-pink: #E2557B;
   --color-pink-light: #EE6A8D;
+  --color-pink-deep: #C2385F;
   --color-navy: #1B2740;
   --color-night: #0E1628;
   --color-cream-mut: #C9CFDA;
