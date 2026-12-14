@@ -12,7 +12,7 @@ function Section({ number, title, children }) {
   return (
     <section data-reveal className="grid gap-4 border-t border-line py-10 md:grid-cols-[260px_1fr] md:gap-10">
       <h2 className="flex items-baseline gap-3 text-2xl font-semibold">
-        <span dir="ltr" className="font-mono text-sm text-pink">
+        <span dir="ltr" className="font-mono text-sm text-pink-ink">
           {number}
         </span>
         {title}

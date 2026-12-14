@@ -1,7 +1,7 @@
 function Inline({ text }) {
   return text.split('`').map((part, i) =>
     i % 2 ? (
-      <code key={i} dir="ltr" className="rounded-md bg-tint px-1.5 py-0.5 font-mono text-[0.9em] text-pink">
+      <code key={i} dir="ltr" className="rounded-md bg-tint px-1.5 py-0.5 font-mono text-[0.9em] text-pink-ink">
         {part}
       </code>
     ) : (

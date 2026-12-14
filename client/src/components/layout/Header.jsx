@@ -5,6 +5,7 @@ import Logo from '../ui/Logo'
 import LanguageSwitcher from '../ui/LanguageSwitcher'
 import ThemeToggle from '../ui/ThemeToggle'
 import MobileMenu from './MobileMenu'
+import { profile } from '../../data/profile'
 import { useLanguage } from '../../i18n/language'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
@@ -35,9 +36,9 @@ function Header() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:justify-self-end">
           <LanguageSwitcher />
           <ThemeToggle />
-          <Link to="/#contact" className="hidden h-11 items-center rounded-full bg-pink px-4 text-sm font-semibold xl:px-5 xl:text-[15px] text-white shadow-pink transition hover:opacity-90 sm:flex">
+          <a href={profile.cv} download className="hidden h-11 items-center rounded-full bg-pink-deep px-4 text-sm font-semibold xl:px-5 xl:text-[15px] text-white shadow-pink transition hover:opacity-90 sm:flex">
             {t.nav.cv}
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}

@@ -32,7 +32,7 @@ function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        aria-label={t.nav.language}
+        aria-label={`${t.nav.language}: ${current.short}`}
         aria-haspopup="true"
         aria-expanded={open}
         className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-tint px-2.5 text-sm sm:h-11 sm:px-3 font-semibold text-ink transition-colors hover:text-pink"

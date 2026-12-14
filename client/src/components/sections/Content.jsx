@@ -30,7 +30,7 @@ function Reel({ reel, onPlay }) {
         className="group relative block overflow-hidden rounded-2xl border-[3px] border-navy sm:rounded-[22px] sm:border-4 shadow-[0_24px_50px_rgb(27_39_64/0.3)]"
       >
         <img src={image} alt={alt} loading="lazy" decoding="async" className="aspect-[9/16] w-full object-cover transition duration-500 group-hover:scale-105" />
-        {badge && <span className="absolute start-2 top-2 sm:start-3 sm:top-3 rounded-full bg-pink px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap sm:px-3 sm:py-1 sm:text-xs text-white">{badge}</span>}
+        {badge && <span className="absolute start-2 top-2 sm:start-3 sm:top-3 rounded-full bg-pink-deep px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap sm:px-3 sm:py-1 sm:text-xs text-white">{badge}</span>}
         <span className="absolute end-2 bottom-2 grid h-8 w-8 sm:end-3 sm:bottom-3 sm:h-10 sm:w-10 place-items-center rounded-full bg-navy/75 text-white backdrop-blur transition group-hover:scale-110 group-hover:bg-pink">
           <IconPlayerPlayFilled size={16} />
         </span>
@@ -41,7 +41,7 @@ function Reel({ reel, onPlay }) {
         </span>
         <span className="flex min-w-0 flex-col leading-tight">
           <b className="text-sm font-semibold">{title}</b>
-          <span className="text-xs text-navy/60">{text}</span>
+          <span className="text-xs text-navy/80">{text}</span>
         </span>
       </div>
     </li>
@@ -79,7 +79,7 @@ function Content() {
     <section id="content" className="wrap py-28 md:py-[140px]">
       <div data-reveal className="grid items-center gap-14 rounded-[48px] bg-sun px-6 py-14 text-navy shadow-deep md:px-16 md:py-[72px] lg:grid-cols-[1fr_1.4fr]">
         <div className="flex min-w-0 flex-col gap-5">
-          <SectionLabel number="05" label="CONTENT" />
+          <SectionLabel number="05" label="CONTENT" tone="text-[#B8325A]" />
           <h2 dir="ltr" className="self-start font-hand text-6xl leading-[0.9] sm:text-7xl whitespace-nowrap md:text-[96px]">
             Alya loading<span className="text-pink">.</span>
             <span className="text-orange">.</span>
@@ -94,7 +94,7 @@ function Content() {
               <b dir="ltr" className="font-semibold">
                 @alya.loading
               </b>
-              <span className="text-sm text-navy/60">Instagram</span>
+              <span className="text-sm text-navy/80">Instagram</span>
             </span>
             <span className="ms-auto rounded-2xl bg-navy px-4 whitespace-nowrap sm:px-5 py-2.5 text-sm font-bold text-cream transition group-hover:bg-pink">{t.content.follow}</span>
           </a>

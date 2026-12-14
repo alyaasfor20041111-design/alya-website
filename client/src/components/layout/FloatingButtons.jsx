@@ -41,7 +41,7 @@ function FloatingButtons() {
   const { t } = useLanguage()
 
   return (
-    <div className="fixed end-5 bottom-5 z-40 flex flex-col items-center gap-3 md:end-7 md:bottom-7">
+    <aside aria-label={t.floating.label} className="fixed end-5 bottom-5 z-40 flex flex-col items-center gap-3 md:end-7 md:bottom-7">
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0 })}
@@ -82,7 +82,7 @@ function FloatingButtons() {
           <WhatsAppIcon />
         </a>
       )}
-    </div>
+    </aside>
   )
 }
 

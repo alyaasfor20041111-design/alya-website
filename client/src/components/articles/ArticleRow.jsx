@@ -4,7 +4,7 @@ import { topicColors } from './topicColors'
 import { useLanguage } from '../../i18n/language'
 import { twoDigits } from '../../utils/format'
 
-function ArticleRow({ article }) {
+function ArticleRow({ article, heading: Heading = 'h3' }) {
   const { t } = useLanguage()
 
   return (
@@ -14,7 +14,7 @@ function ArticleRow({ article }) {
       </span>
       <div className="flex min-w-0 grow flex-col gap-1.5">
         <ArticleMeta article={article} />
-        <h3 className="text-xl leading-[1.45] font-semibold transition-colors group-hover:text-pink">{article.title}</h3>
+        <Heading className="text-xl leading-[1.45] font-semibold transition-colors group-hover:text-pink">{article.title}</Heading>
         <p className="text-[15px] leading-relaxed text-mut">{article.excerpt}</p>
       </div>
       <span aria-hidden="true" className="hidden size-11 flex-none place-items-center rounded-full border border-line transition group-hover:border-pink group-hover:bg-pink group-hover:text-white sm:grid">

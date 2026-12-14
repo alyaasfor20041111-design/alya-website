@@ -28,12 +28,12 @@ function ArticlePage() {
 
       <header data-stage className="flex flex-col gap-5 border-b border-line pb-10">
         <div data-cue="rise" className="flex flex-wrap items-center gap-3">
-          <span dir="ltr" className={`font-mono text-sm ${topicColors[article.topic].text}`}>
+          <span dir="ltr" className={`font-mono text-sm ${topicColors[article.topic].ink}`}>
             {twoDigits(article.number)}
           </span>
           <i className="h-px w-8 bg-line" />
           <ArticleMeta article={article} />
-          {article.featured && <span className="rounded-full bg-pink px-3 py-0.5 text-sm font-semibold text-white">{t.articles.featured}</span>}
+          {article.featured && <span className="rounded-full bg-pink-deep px-3 py-0.5 text-sm font-semibold text-white">{t.articles.featured}</span>}
         </div>
         <h1 data-cue="title" style={{ '--cue-delay': '150ms' }} className="font-ruqaa text-4xl leading-[1.3] font-bold md:text-6xl ltr:leading-[1.15]">
           {article.title}
