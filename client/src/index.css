@@ -463,6 +463,113 @@ html[dir="ltr"] {
   }
 }
 
+html.splash .is-visible [data-cue] {
+  animation-play-state: paused;
+}
+
+.splash-grid {
+  background-image:
+    linear-gradient(rgb(251 247 238 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(251 247 238 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black, transparent 70%);
+}
+
+.splash-glow {
+  animation: splash-fade 1.6s ease both;
+}
+
+.splash-tile {
+  animation: splash-rise 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s both;
+}
+
+.splash-letter {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-dasharray: 420;
+  animation: splash-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+}
+
+.splash-dot {
+  animation:
+    splash-rise 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) calc(1.5s + var(--i) * 0.15s) both,
+    splash-wave 1.4s ease-in-out calc(2.2s + var(--i) * 0.18s) infinite;
+}
+
+.splash-name {
+  animation: splash-rise 1s cubic-bezier(0.25, 0.8, 0.25, 1) 1.3s both;
+}
+
+.splash-role {
+  animation: splash-fade 1s ease 1.6s both;
+}
+
+.splash-loader {
+  animation: splash-fade 0.8s ease 0.5s both;
+}
+
+.splash-bar {
+  animation: splash-load 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.6s both;
+}
+
+.splash-out {
+  animation: splash-out 0.8s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+@keyframes splash-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes splash-draw {
+  from {
+    stroke-dashoffset: 420;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    fill: transparent;
+  }
+  to {
+    stroke-dashoffset: 0;
+    fill: currentColor;
+  }
+}
+
+@keyframes splash-wave {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes splash-load {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    scale: 1.03;
+    filter: blur(4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blob,
   .marquee,
