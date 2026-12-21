@@ -12,7 +12,6 @@ export default {
     articles: 'Yazılar',
     content: 'İçerik',
     contact: 'İletişim',
-    cv: 'Özgeçmiş ↓',
     menu: 'Menü',
     close: 'Menüyü kapat',
     light: 'Açık mod',
@@ -48,7 +47,7 @@ export default {
     views: { before: 'izlenme — Arapça ', mark: 'içerik üreticisi', after: '.', sub: 'Programlamayı sayfamda sade bir dille anlatıyorum:' },
     highlights: [
       { title: 'Python dersi, ', mark: 'gün gün', text: 'Sıfırdan Arapça bir seri.' },
-      { title: 'Gerçek bir müşteri için ', mark: 'ilk web sitesi', text: 'Souq Al-Hal web sitesi.' },
+      { title: 'Gerçek bir müşteri için ', mark: 'ilk web sitesi' },
       { title: '“Python Challenge” turları ', mark: 'en yüksek etkileşimi', after: ' aldı', text: 'Sayfamda etkileşimli testler.' },
     ],
     competition: { title: 'Bir programlama yarışmasına katıldım', text: '2026 · Zaman baskısı altında hızlı düşünmeyi öğretti.' },
@@ -126,7 +125,7 @@ export default {
   },
   journey: {
     title: 'Şimdiye kadarki yolculuk',
-    note: 'Her durak bana bir şey öğretti — sıradaki daha güzel.',
+    note: 'Her durak bana bir şey öğretti — en güzeli henüz gelmedi, inşallah.',
     stops: [
       { when: '2022', title: 'Yazılım mühendisliğine başlangıç', text: 'Programlama dünyasındaki ilk adım.' },
       { when: '2025', title: 'Sistem geliştirme', text: 'Web’de gerçek siteler ve sistemler.' },

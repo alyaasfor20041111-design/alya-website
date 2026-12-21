@@ -17,10 +17,10 @@ function BrowserFrame({ project }) {
         <img src={project.image} alt={t.work.homeAlt(project.title)} className="block w-full" />
       </div>
 
-      {project.category !== 'desktop' && (
+      {project.mobileImage && (
         <div className="absolute end-6 bottom-6 hidden h-[300px] w-[150px] rounded-[30px] bg-navy p-2 shadow-[0_30px_60px_rgb(0_0_0/0.45)] sm:block">
           <div className="h-full w-full overflow-hidden rounded-[23px] bg-white">
-            <img src={project.image} alt={t.work.mobileAlt(project.title)} className="h-full w-full object-cover object-[75%_top]" />
+            <img src={project.mobileImage} alt={t.work.mobileAlt(project.title)} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
         </div>
       )}

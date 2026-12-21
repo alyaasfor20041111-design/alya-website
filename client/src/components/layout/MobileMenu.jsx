@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import { IconX } from '@tabler/icons-react'
 import Logo from '../ui/Logo'
 import { useLanguage } from '../../i18n/language'
-import { twoDigits } from '../../utils/format'
 import { profile } from '../../data/profile'
 
 function MobileMenu({ open, onClose, links, active }) {
@@ -25,81 +24,51 @@ function MobileMenu({ open, onClose, links, active }) {
     }
   }, [open, onClose])
 
-  const reveal = (i) => ({
-    style: { transitionDelay: open ? `${140 + i * 50}ms` : '0ms' },
-    className: `transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'translate-x-0 opacity-100' : 'opacity-0 ltr:translate-x-6 rtl:-translate-x-6'}`,
-  })
-
-  const footer = reveal(links.length)
-
   return createPortal(
-    <div inert={!open} className={`fixed inset-0 z-[60] overflow-hidden lg:hidden ${open ? '' : 'pointer-events-none'}`}>
-      <div
-        onClick={onClose}
-        className={`absolute inset-0 bg-navy/50 backdrop-blur-[6px] transition-opacity duration-500 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-      />
+    <div inert={!open} className={`fixed inset-0 z-[60] lg:hidden ${open ? '' : 'pointer-events-none'}`}>
+      <div onClick={onClose} className={`absolute inset-0 bg-navy/40 transition-opacity duration-500 ease-out ${open ? 'opacity-100' : 'opacity-0'}`} />
       <aside
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={t.nav.menu}
-        className={`absolute inset-y-3 end-3 flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[30px] border border-line bg-bg shadow-deep transition-[translate,opacity,scale] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          open ? 'translate-x-0 scale-100 opacity-100' : 'scale-95 opacity-0 ltr:translate-x-[110%] rtl:-translate-x-[110%]'
+        className={`absolute inset-y-0 end-0 flex w-[min(19rem,85vw)] flex-col border-s border-line bg-bg shadow-deep transition-transform duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${
+          open ? 'translate-x-0' : 'ltr:translate-x-full rtl:-translate-x-full'
         }`}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] bg-[size:28px_28px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -end-24 size-64 rounded-full bg-pink/15 blur-3xl" />
-
-        <div className="relative flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
           <Logo onClick={onClose} />
-          <button type="button" onClick={onClose} aria-label={t.nav.close} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-card transition hover:rotate-90 hover:border-pink hover:text-pink">
+          <button type="button" onClick={onClose} aria-label={t.nav.close} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line transition-colors hover:border-pink hover:text-pink">
             <IconX size={20} />
           </button>
         </div>
 
-        <nav className="relative flex flex-col gap-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-5 [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-track]:bg-transparent">
-          {links.map((link, i) => {
+        <nav className="flex flex-col gap-1 overflow-y-auto overscroll-contain px-3 py-4">
+          {links.map((link) => {
             const current = active === link.id
-            const { style, className } = reveal(i)
             return (
               <Link
                 key={link.id}
                 to={`/#${link.id}`}
                 onClick={onClose}
                 aria-current={current ? 'location' : undefined}
-                style={style}
-                className={`group flex items-center gap-4 rounded-2xl px-4 py-3.5 text-lg font-medium ${className} ${current ? 'bg-ink text-bg' : 'hover:bg-card hover:text-pink'}`}
+                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-lg font-medium transition-colors ${current ? 'bg-tint text-pink' : 'hover:bg-tint hover:text-pink'}`}
               >
-                <span dir="ltr" className={`font-mono text-xs ${current ? 'text-sun' : 'text-pink'}`}>
-                  {twoDigits(i + 1)}
-                </span>
-                <span className="grow">{link.label}</span>
-                <span aria-hidden="true" className={`transition ${current ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                  {t.ui.next}
-                </span>
+                <i className={`size-1.5 rounded-full ${current ? 'bg-pink' : 'bg-line'}`} />
+                {link.label}
               </Link>
             )
           })}
         </nav>
 
-        <div style={footer.style} className={`relative mt-auto flex flex-col gap-4 border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] ${footer.className}`}>
-          <Link to="/#contact" onClick={onClose} className="rounded-2xl bg-pink px-4 py-3.5 text-center font-semibold text-white shadow-pink transition hover:opacity-90">
-            {t.nav.cv}
-          </Link>
-          <div className="flex flex-wrap justify-center gap-2 text-sm font-semibold">
-            {profile.socials
-              .filter((s) => s.href)
-              .map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-line bg-card px-4 py-2 transition hover:border-pink hover:text-pink">
-                  {s.label} {t.ui.external}
-                </a>
-              ))}
-          </div>
-          <p dir="ltr" aria-hidden="true" className="text-center font-hand text-3xl leading-none text-soft">
-            alya loading<span className="text-pink">.</span>
-            <span className="text-orange">.</span>
-            <span className="text-leaf">.</span>
-          </p>
+        <div className="mt-auto flex flex-wrap justify-center gap-2 border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-sm font-semibold">
+          {profile.socials
+            .filter((s) => s.href)
+            .map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-line px-4 py-2 transition-colors hover:border-pink hover:text-pink">
+                {s.label} {t.ui.external}
+              </a>
+            ))}
         </div>
       </aside>
     </div>,

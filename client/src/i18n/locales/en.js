@@ -12,7 +12,6 @@ export default {
     articles: 'Articles',
     content: 'Content',
     contact: 'Contact',
-    cv: 'Resume ↓',
     menu: 'Menu',
     close: 'Close menu',
     light: 'Light mode',
@@ -48,7 +47,7 @@ export default {
     views: { before: 'views on my content — an Arabic ', mark: 'content creator', after: '.', sub: 'I explain programming simply on my page' },
     highlights: [
       { title: 'Python lessons published ', mark: 'day by day', text: 'A from-scratch series in Arabic.' },
-      { title: 'First website for a ', mark: 'real client', text: 'The Souq Al-Hal website.' },
+      { title: 'First website for a ', mark: 'real client' },
       { title: '“Python Challenge” rounds got the ', mark: 'highest engagement', text: 'Interactive quizzes on my page.' },
     ],
     competition: { title: 'Took part in a programming competition', text: '2026 · It taught me to think fast under time pressure.' },
@@ -126,7 +125,7 @@ export default {
   },
   journey: {
     title: 'The journey so far',
-    note: 'Every stop taught me something — and the next one is better.',
+    note: 'Every stop taught me something — and the best is yet to come, God willing.',
     stops: [
       { when: '2022', title: 'Starting software engineering', text: 'My first step into programming.' },
       { when: '2025', title: 'Building systems', text: 'Real websites and systems on the web.' },

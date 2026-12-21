@@ -13,18 +13,8 @@
         document.documentElement.lang = lang
         document.documentElement.dir = 'ltr'
       }
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('reveal-ready')
-        try {
-          if (!sessionStorage.getItem('alya-splash')) document.documentElement.classList.add('splash')
-        } catch {}
-      }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-ready')
     </script>
-    <style>
-      html.splash, html.splash body { overflow: hidden; background: #1b2740; }
-      html.dark.splash, html.dark.splash body { background: #0e1628; }
-    </style>
-    <link rel="preload" href="/fonts/Caveat-VF.woff2" as="font" type="font/woff2" crossorigin />
     <title>عليا عصفور — Software Engineer</title>
   </head>
   <body>
