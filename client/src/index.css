@@ -541,7 +541,17 @@ html.splash .is-visible [data-cue] {
   }
 }
 
+.chat-in {
+  animation: splash-rise 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.chat-dot {
+  animation: splash-wave 1.2s ease-in-out calc(var(--i) * 0.15s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .chat-in,
+  .chat-dot,
   .blob,
   .marquee,
   .halo,
