@@ -1,4 +1,4 @@
-import alya from '../../assets/images/alya.png'
+import alya from '../../assets/images/alya.webp'
 import { IconBrandPython, IconBriefcase, IconNotebook, IconSchool } from '@tabler/icons-react'
 import { articles } from '../../data/articles'
 import { profile } from '../../data/profile'
@@ -49,7 +49,7 @@ function Portrait({ alt }) {
         <div aria-hidden="true" className="halo absolute top-[30px] left-[30px] h-[420px] w-[420px] rounded-full" />
 
         <div data-depth="10" className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
-          <img src={alya} alt={alt} className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top" />
+          <img src={alya} alt={alt} width="760" height="760" fetchPriority="high" className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top" />
         </div>
 
         <div data-depth="20" data-cue="pop" style={{ '--cue-delay': '1100ms' }} dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
