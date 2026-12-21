@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconArrowUp } from '@tabler/icons-react'
 import { WhatsAppIcon } from '../ui/Icons'
-import ChatBot from './ChatBot'
 import { profile } from '../../data/profile'
 import { useLanguage } from '../../i18n/language'
 
@@ -70,8 +69,6 @@ function FloatingButtons() {
         </svg>
         <IconArrowUp size={20} stroke={2} />
       </button>
-
-      <ChatBot />
 
       {profile.whatsapp && (
         <a
