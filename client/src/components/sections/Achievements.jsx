@@ -71,7 +71,7 @@ function Achievements() {
                 </mark>
                 {after}
               </h3>
-              <p className="text-[15px] text-mut">{text}</p>
+              {text && <p className="text-[15px] text-mut">{text}</p>}
               <span aria-hidden="true" className="absolute -bottom-6 end-3 font-ruqaa text-[110px] leading-none text-ink/5">
                 {value.replace('+', '')}
               </span>

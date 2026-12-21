@@ -48,17 +48,17 @@ function Portrait({ alt }) {
         <div className="spin-slow absolute inset-x-2.5 top-5 bottom-10 rounded-full border border-dashed border-line" />
         <div aria-hidden="true" className="halo absolute top-[30px] left-[30px] h-[420px] w-[420px] rounded-full" />
 
-        <div data-depth="18" className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
+        <div data-depth="10" className="absolute top-[50px] left-[50px] h-[380px] w-[380px] rounded-full bg-[conic-gradient(from_200deg,var(--color-pink),var(--color-orange),var(--color-sun),var(--color-leaf),var(--color-pink))] p-1.5 shadow-deep">
           <img src={alya} alt={alt} className="h-full w-full rounded-full border-[6px] border-bg bg-sun-soft object-cover object-top" />
         </div>
 
-        <div data-depth="44" data-cue="pop" style={{ '--cue-delay': '1100ms' }} dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
+        <div data-depth="20" data-cue="pop" style={{ '--cue-delay': '1100ms' }} dir="ltr" className="absolute top-[70px] -right-4 rotate-4 rounded-2xl bg-navy px-4 py-3 font-mono text-[15px] text-cream shadow-float dark:ring-1 dark:ring-line">
           <span data-cue="type" style={{ '--cue-delay': '1400ms' }} className="inline-block">
             <span className="text-pink">const</span> dev = <span className="text-leaf">"Alya"</span>
           </span>
         </div>
 
-        <div data-depth="-30" data-cue="rise" style={{ '--cue-delay': '1300ms' }} dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
+        <div data-depth="-14" data-cue="rise" style={{ '--cue-delay': '1300ms' }} dir="ltr" className="absolute right-2.5 bottom-[30px] flex flex-col gap-2 rounded-[18px] border border-line bg-card px-[18px] py-3.5 shadow-float">
           <span className="flex justify-between gap-8 font-hand text-2xl leading-none">
             Alya loading...
             <span className="font-mono text-[13px] text-pink">5%</span>

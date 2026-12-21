@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const TILT = 9
+const TILT = 4
 
 const resetTilt = (el) => {
   el.classList.remove('is-tilting')
