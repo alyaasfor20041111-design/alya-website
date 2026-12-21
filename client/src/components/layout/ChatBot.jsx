@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { IconX } from '@tabler/icons-react'
+import { IconMessageChatbot, IconX } from '@tabler/icons-react'
 import { LogoMark } from '../ui/Logo'
 import { profile } from '../../data/profile'
 import { useArticles, useProjects } from '../../i18n/content'
@@ -8,6 +8,24 @@ import { useLanguage } from '../../i18n/language'
 
 const TOPICS = ['about', 'projects', 'articles', 'content', 'available', 'contact']
 const TYPING_MS = 900
+const HINT_KEY = 'alya-chat-hint'
+const HINT_DELAY = 6000
+
+const hintSeen = () => {
+  try {
+    return Boolean(sessionStorage.getItem(HINT_KEY))
+  } catch {
+    return false
+  }
+}
+
+const rememberHint = () => {
+  try {
+    sessionStorage.setItem(HINT_KEY, '1')
+  } catch {
+    // private mode: the hint may show again next visit
+  }
+}
 
 const linkClass = 'font-semibold underline decoration-pink decoration-2 underline-offset-4 transition-colors hover:text-pink'
 
@@ -130,6 +148,7 @@ function ChatBot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([])
   const [typing, setTyping] = useState(false)
+  const [hint, setHint] = useState(false)
   const button = useRef(null)
   const panel = useRef(null)
   const end = useRef(null)
@@ -141,6 +160,17 @@ function ChatBot() {
   }, [])
 
   useEffect(() => () => clearTimeout(timer.current), [])
+
+  useEffect(() => {
+    if (hintSeen()) return
+    const show = setTimeout(() => setHint(true), HINT_DELAY)
+    return () => clearTimeout(show)
+  }, [])
+
+  const hideHint = () => {
+    setHint(false)
+    rememberHint()
+  }
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
@@ -164,6 +194,7 @@ function ChatBot() {
   }
 
   const openChat = () => {
+    hideHint()
     setOpen(true)
     if (!messages.length) reply({ from: 'bot', topic: 'hello' })
   }
@@ -188,7 +219,7 @@ function ChatBot() {
         role="dialog"
         aria-label={c.title}
         inert={!open}
-        className={`fixed end-5 bottom-24 z-50 flex max-h-[min(34rem,calc(100dvh-8rem))] w-[min(22rem,calc(100vw-2.5rem))] origin-bottom flex-col overflow-hidden rounded-[26px] border border-line bg-card shadow-deep transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] md:end-7 md:bottom-28 ${
+        className={`fixed start-5 bottom-24 z-50 flex max-h-[min(34rem,calc(100dvh-8rem))] w-[min(22rem,calc(100vw-2.5rem))] origin-bottom flex-col overflow-hidden rounded-[26px] border border-line bg-card shadow-deep transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] md:start-7 md:bottom-28 ${
           open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
         }`}
       >
@@ -236,18 +267,31 @@ function ChatBot() {
         </div>
       </div>
 
-      <button
-        ref={button}
-        type="button"
-        onClick={open ? close : openChat}
-        aria-label={open ? c.close : c.open}
-        aria-expanded={open}
-        title={c.title}
-        className="relative grid h-14 w-14 cursor-pointer place-items-center rounded-full bg-ink text-bg shadow-float transition hover:opacity-90"
-      >
-        {open ? <IconX size={22} /> : <LogoMark className="text-[30px]" />}
-        {!open && !messages.length && <i className="pulse-dot absolute end-0.5 top-0.5 size-3 rounded-full border-2 border-bg bg-pink" />}
-      </button>
+      <div className="fixed start-5 bottom-5 z-40 flex items-end gap-3 md:start-7 md:bottom-7">
+        <button
+          ref={button}
+          type="button"
+          onClick={open ? close : openChat}
+          aria-label={open ? c.close : c.open}
+          aria-expanded={open}
+          title={c.title}
+          className="grid size-14 shrink-0 cursor-pointer place-items-center rounded-full bg-ink text-bg shadow-float transition hover:-translate-y-0.5"
+        >
+          {open ? <IconX size={22} /> : <IconMessageChatbot size={27} stroke={1.6} />}
+        </button>
+
+        {hint && !open && (
+          <div role="status" className="chat-in relative mb-1.5 flex w-[min(15rem,calc(100vw-7rem))] items-start gap-2 rounded-2xl rounded-es-md border border-line bg-card py-3 ps-3.5 pe-9 shadow-float">
+            <button type="button" onClick={openChat} className="cursor-pointer text-start text-sm leading-relaxed">
+              <b className="block font-semibold">{c.hintTitle}</b>
+              <span className="text-mut">{c.hintText}</span>
+            </button>
+            <button type="button" onClick={hideHint} aria-label={c.hintClose} className="absolute end-1.5 top-1.5 grid size-7 cursor-pointer place-items-center rounded-full text-mut transition-colors hover:bg-tint hover:text-pink">
+              <IconX size={15} />
+            </button>
+          </div>
+        )}
+      </div>
     </>
   )
 }
