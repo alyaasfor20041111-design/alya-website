@@ -30,6 +30,41 @@
     <title>عليا عصفور — Software Engineer</title>
   </head>
   <body>
+    <div id="splash" aria-hidden="true" class="splash fixed inset-0 z-[100] hidden cursor-pointer flex-col items-center justify-center overflow-hidden bg-navy text-cream dark:bg-night">
+      <span class="splash-tile relative flex size-32 flex-col items-center justify-center gap-2 rounded-[38px] bg-cream text-navy shadow-[0_24px_60px_rgb(0_0_0/0.3)] sm:size-36">
+        <svg viewBox="0 0 100 100" class="h-[4.5rem] w-[4.5rem] overflow-visible sm:h-20 sm:w-20">
+          <text x="50" y="84" text-anchor="middle" class="splash-letter font-hand text-[110px]">A</text>
+        </svg>
+        <span class="flex gap-2">
+          <i class="splash-dot size-2.5 rounded-full bg-pink sm:size-3" style="--i: 0"></i>
+          <i class="splash-dot size-2.5 rounded-full bg-orange sm:size-3" style="--i: 1"></i>
+          <i class="splash-dot size-2.5 rounded-full bg-leaf sm:size-3" style="--i: 2"></i>
+        </span>
+      </span>
+      <b class="splash-name relative mt-8 text-2xl font-semibold sm:text-3xl">عليا عصفور</b>
+      <span dir="ltr" class="splash-role relative mt-1.5 font-mono text-[11px] tracking-[4px] text-cream/60">SOFTWARE ENGINEER</span>
+    </div>
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        const splash = document.getElementById('splash')
+        if (!root.classList.contains('splash')) return splash.remove()
+        if (root.lang !== 'ar') splash.querySelector('.splash-name').textContent = 'Alya Asfour'
+        splash.classList.replace('hidden', 'flex')
+        try {
+          sessionStorage.setItem('alya-splash', '1')
+        } catch {}
+        const leave = () => {
+          if (splash.classList.contains('splash-out')) return
+          root.classList.remove('splash')
+          splash.classList.add('splash-out')
+          splash.addEventListener('animationend', (e) => e.target === splash && splash.remove())
+        }
+        setTimeout(leave, 2000)
+        splash.addEventListener('click', leave)
+        addEventListener('keydown', leave, { once: true })
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

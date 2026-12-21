@@ -3,7 +3,6 @@ import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import FloatingButtons from './components/layout/FloatingButtons'
 import ChatBot from './components/layout/ChatBot'
-import Splash from './components/layout/Splash'
 import { useReveal } from './hooks/useReveal'
 import { usePointerMotion } from './hooks/usePointerMotion'
 
@@ -21,7 +20,6 @@ function App() {
       <FloatingButtons />
       <ChatBot />
       <ScrollRestoration />
-      <Splash />
     </>
   )
 }
