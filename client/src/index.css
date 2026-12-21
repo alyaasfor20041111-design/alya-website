@@ -468,44 +468,44 @@ html.splash .is-visible [data-cue] {
 }
 
 .splash-tile {
-  animation: splash-rise 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s both;
+  animation: splash-rise 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.05s both;
 }
 
 .splash-letter {
-  fill: transparent;
+  fill: currentColor;
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-dasharray: 420;
-  animation: splash-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+  animation: splash-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
 }
 
 .splash-dot {
   animation:
-    splash-rise 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) calc(1.5s + var(--i) * 0.15s) both,
-    splash-wave 1.6s ease-in-out calc(2.3s + var(--i) * 0.2s) infinite;
+    splash-rise 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) calc(0.85s + var(--i) * 0.1s) both,
+    splash-wave 1.2s ease-in-out calc(1.35s + var(--i) * 0.15s) infinite;
 }
 
 .splash-name {
-  animation: splash-rise 1s cubic-bezier(0.25, 0.8, 0.25, 1) 1.3s both;
+  animation: splash-rise 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.7s both;
 }
 
 .splash-role {
-  animation: splash-fade 1s ease 1.6s both;
+  animation: splash-fade 0.8s ease 0.9s both;
 }
 
 .splash-out {
-  animation: splash-out 0.8s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation: splash-out 0.6s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 
 @keyframes splash-fade {
   from {
-    opacity: 0;
+    opacity: 0.01;
   }
 }
 
 @keyframes splash-rise {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(12px) scale(0.97);
   }
 }
@@ -513,13 +513,17 @@ html.splash .is-visible [data-cue] {
 @keyframes splash-draw {
   from {
     stroke-dashoffset: 420;
+    fill-opacity: 0.02;
+    fill: currentColor;
   }
   70% {
     stroke-dashoffset: 0;
-    fill: transparent;
+    fill-opacity: 0.02;
+    fill: currentColor;
   }
   to {
     stroke-dashoffset: 0;
+    fill-opacity: 1;
     fill: currentColor;
   }
 }
