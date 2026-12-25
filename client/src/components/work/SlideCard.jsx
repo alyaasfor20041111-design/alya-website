@@ -3,11 +3,11 @@ import ProjectLinks from './ProjectLinks'
 import StatusBadge from './StatusBadge'
 import { useLanguage } from '../../i18n/language'
 
-function SlideCard({ project, active, heading: Heading = 'h3' }) {
+function SlideCard({ project, heading: Heading = 'h3' }) {
   const { t } = useLanguage()
 
   return (
-    <article className={`flex h-full flex-col gap-5 rounded-[32px] border border-line bg-card p-3 ${active ? 'slide-bob' : ''}`}>
+    <article className="flex h-full flex-col gap-5 rounded-[32px] border border-line bg-card p-3 transition duration-500 hover:-translate-y-1 hover:border-pink/40">
       <CardCover project={project} className="aspect-[16/10] rounded-[24px]" />
 
       <div className="flex grow flex-col gap-3 px-3 pb-3">
