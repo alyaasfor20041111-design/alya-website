@@ -71,6 +71,7 @@ export default {
     homeAlt: (title) => `الصفحة الرئيسية لـ ${title}`,
     mobileAlt: (title) => `${title} على الموبايل`,
     inProgress: 'قيد التطوير',
+    building: 'قيد البناء',
   },
   articles: {
     title: 'مقالات',

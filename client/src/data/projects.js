@@ -78,7 +78,7 @@ export const projects = [
     category: 'web',
     color: 'var(--color-sun)',
     year: '2026',
-    inProgress: true,
+    building: true,
     image: alyaLoadingCover,
     liveUrl: '',
   },
