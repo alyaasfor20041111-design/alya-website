@@ -73,6 +73,7 @@ export default {
     inProgress: 'قيد التطوير',
     building: 'قيد البناء',
     soon: 'قريباً',
+    slider: { prev: 'المشروع السابق', next: 'المشروع التالي', goTo: (title) => `اعرض ${title}`, of: (n, total) => `${n} من ${total}` },
   },
   articles: {
     title: 'مقالات',

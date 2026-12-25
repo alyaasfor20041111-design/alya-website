@@ -73,6 +73,7 @@ export default {
     inProgress: 'Geliştiriliyor',
     building: 'Yapım aşamasında',
     soon: 'Yakında',
+    slider: { prev: 'Önceki proje', next: 'Sonraki proje', goTo: (title) => `${title} göster`, of: (n, total) => `${n} / ${total}` },
   },
   articles: {
     title: 'Yazılar',
