@@ -223,6 +223,14 @@ html[dir="ltr"] {
   50% { transform: translateY(-10px) rotate(4deg); }
 }
 
+@keyframes bob {
+  50% { transform: translateY(-6px); }
+}
+
+.slide-bob {
+  animation: bob 4s ease-in-out infinite;
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
@@ -556,6 +564,7 @@ html.splash .is-visible [data-cue] {
 @media (prefers-reduced-motion: reduce) {
   .chat-in,
   .chat-dot,
+  .slide-bob,
   .blob,
   .marquee,
   .halo,
