@@ -70,6 +70,7 @@ export default {
     shot: (title, n) => `${title} — screenshot ${n}`,
     homeAlt: (title) => `${title} home page`,
     mobileAlt: (title) => `${title} on mobile`,
+    done: 'Completed',
     inProgress: 'In progress',
     building: 'Under construction',
     soon: 'Coming soon',

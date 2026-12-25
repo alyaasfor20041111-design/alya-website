@@ -70,6 +70,7 @@ export default {
     shot: (title, n) => `${title} — لقطة ${n}`,
     homeAlt: (title) => `الصفحة الرئيسية لـ ${title}`,
     mobileAlt: (title) => `${title} على الموبايل`,
+    done: 'مكتمل',
     inProgress: 'قيد التطوير',
     building: 'قيد البناء',
     soon: 'قريباً',

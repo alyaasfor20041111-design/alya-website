@@ -70,6 +70,7 @@ export default {
     shot: (title, n) => `${title} — ekran görüntüsü ${n}`,
     homeAlt: (title) => `${title} ana sayfası`,
     mobileAlt: (title) => `${title} mobilde`,
+    done: 'Tamamlandı',
     inProgress: 'Geliştiriliyor',
     building: 'Yapım aşamasında',
     soon: 'Yakında',

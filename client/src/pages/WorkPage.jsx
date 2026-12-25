@@ -1,6 +1,6 @@
 import SectionTitle from '../components/ui/SectionTitle'
 import FilterTabs from '../components/ui/FilterTabs'
-import ProjectCard from '../components/work/ProjectCard'
+import ProjectSlider from '../components/work/ProjectSlider'
 import { categories } from '../data/projects'
 import { useFilter } from '../hooks/useFilter'
 import { useProjects } from '../i18n/content'
@@ -16,10 +16,8 @@ function WorkPage() {
       <SectionTitle as="h1" number="03" label="ALL WORK" title={t.work.pageTitle} note={t.work.pageNote} />
       <FilterTabs label={t.work.tabsLabel} tabs={tabs} active={active} onSelect={select} />
 
-      <div key={active} role="tabpanel" data-reveal-group className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:mx-auto md:[&>*:last-child:nth-child(odd)]:w-[calc(50%-0.75rem)] lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%-1rem)]">
-        {visible.map((p) => (
-          <ProjectCard key={p.slug} project={p} heading="h2" />
-        ))}
+      <div role="tabpanel">
+        <ProjectSlider key={active} projects={visible} label={t.work.pageTitle} heading="h2" />
       </div>
     </section>
   )
