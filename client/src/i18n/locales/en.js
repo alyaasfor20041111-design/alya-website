@@ -73,6 +73,7 @@ export default {
     inProgress: 'In progress',
     building: 'Under construction',
     soon: 'Coming soon',
+    slider: { prev: 'Previous project', next: 'Next project', goTo: (title) => `Show ${title}`, of: (n, total) => `${n} of ${total}` },
   },
   articles: {
     title: 'Articles',
