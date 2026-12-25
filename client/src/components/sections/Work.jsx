@@ -12,7 +12,7 @@ function Work() {
   return (
     <section id="work" className="wrap flex flex-col gap-16 py-28 md:py-[140px]">
       <SectionTitle number="03" label="SELECTED WORK" title={t.work.title} note={t.work.note} />
-      <ProjectSlider projects={ordered} />
+      <ProjectSlider projects={ordered} label={t.work.title} />
       <Link to="/work" className="group self-center rounded-full border border-navy p-1.5 dark:border-cream-soft">
         <span className="flex items-center gap-3.5 rounded-full bg-navy px-9 py-4 text-xl font-semibold text-cream transition group-hover:bg-night md:text-2xl">
           {t.work.allButton}

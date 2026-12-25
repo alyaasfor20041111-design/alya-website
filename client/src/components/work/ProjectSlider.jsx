@@ -6,7 +6,7 @@ import { useLanguage } from '../../i18n/language'
 const SWIPE = 50
 const arrow = 'grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-card transition hover:border-pink hover:bg-pink hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-card disabled:hover:text-current'
 
-function ProjectSlider({ projects }) {
+function ProjectSlider({ projects, label, heading }) {
   const { t, dir } = useLanguage()
   const s = t.work.slider
   const [active, setActive] = useState(0)
@@ -40,8 +40,8 @@ function ProjectSlider({ projects }) {
   const Next = dir === 'rtl' ? IconArrowLeft : IconArrowRight
 
   return (
-    <div data-reveal role="region" aria-roledescription="carousel" aria-label={t.work.title} onKeyDown={onKeyDown} className="flex flex-col gap-8">
-      <div className="-mx-5 overflow-hidden px-5 pt-4 pb-10 [--gap:1rem] [--slide:78%] sm:[--slide:56%] md:-mx-8 md:px-8 md:[--gap:1.5rem] lg:[--slide:38%]">
+    <div data-reveal role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown} className="flex flex-col gap-8">
+      <div className="-mx-5 overflow-hidden px-5 pt-4 pb-10 [--gap:1rem] [--slide:86%] sm:[--slide:60%] md:-mx-8 md:px-8 md:[--gap:1.5rem] lg:[--slide:40%]">
         <div
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
@@ -73,7 +73,7 @@ function ProjectSlider({ projects }) {
               inert={i !== active}
               className={`w-(--slide) shrink-0 transition duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${i === active ? 'scale-100 opacity-100' : 'scale-90 cursor-pointer opacity-50'}`}
             >
-              <SlideCard project={p} active={i === active} />
+              <SlideCard project={p} active={i === active} heading={heading} />
             </div>
           ))}
         </div>
