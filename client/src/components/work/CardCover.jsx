@@ -1,25 +1,18 @@
 import { useLanguage } from '../../i18n/language'
 
-function CardCover({ project, className = 'h-[220px]' }) {
+function CardCover({ project, className = 'aspect-[16/10]' }) {
   const { t } = useLanguage()
-  const number = <span className="absolute start-5 top-2.5 font-mono text-[70px] leading-none text-white/20">{project.number}</span>
-
-  if (project.image) {
-    return (
-      <div className={`relative overflow-hidden bg-leaf ${className}`}>
-        <img src={project.image} alt={t.work.homeAlt(project.title)} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
-        {number}
-      </div>
-    )
-  }
 
   return (
-    <div className={`stripes relative flex flex-col ${className} items-center justify-center gap-2.5 text-white`} style={{ backgroundColor: project.color }}>
-      {number}
-      <span dir="ltr" className="font-hand text-[42px] leading-none">
-        {project.note}
-      </span>
-      <span className="rounded-full bg-white/20 px-3.5 py-0.5 text-sm font-bold">{project.status}</span>
+    <div className={`relative overflow-hidden bg-tint px-6 pt-6 sm:px-8 sm:pt-8 ${className}`} style={{ backgroundImage: `radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, ${project.color} 26%, transparent), transparent 70%)` }}>
+      <div className="flex h-full flex-col overflow-hidden rounded-t-2xl border border-b-0 border-line bg-card shadow-[0_-6px_30px_rgb(27_39_64/0.08)] transition duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)] group-hover:-translate-y-1.5">
+        <span aria-hidden="true" className="flex h-6 shrink-0 items-center gap-1.5 border-b border-line px-3">
+          <i className="size-2 rounded-full bg-pink/70" />
+          <i className="size-2 rounded-full bg-sun" />
+          <i className="size-2 rounded-full bg-leaf/70" />
+        </span>
+        {project.image && <img src={project.image} alt={t.work.homeAlt(project.title)} loading="lazy" decoding="async" className="min-h-0 w-full grow object-cover object-top" />}
+      </div>
     </div>
   )
 }

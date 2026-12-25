@@ -72,6 +72,7 @@ export default {
     mobileAlt: (title) => `${title} على الموبايل`,
     inProgress: 'قيد التطوير',
     building: 'قيد البناء',
+    soon: 'قريباً',
   },
   articles: {
     title: 'مقالات',

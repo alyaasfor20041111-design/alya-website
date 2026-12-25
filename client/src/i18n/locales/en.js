@@ -72,6 +72,7 @@ export default {
     mobileAlt: (title) => `${title} on mobile`,
     inProgress: 'In progress',
     building: 'Under construction',
+    soon: 'Coming soon',
   },
   articles: {
     title: 'Articles',
