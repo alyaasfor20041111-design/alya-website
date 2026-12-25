@@ -266,5 +266,14 @@ export default {
         'Light and dark mode, and full keyboard navigation',
       ],
     },
+    'alya-loading': {
+      title: 'Alya Loading',
+      badge: 'Personal project · Learning platform',
+      summary: 'A site in the Alya Loading identity that brings Python lessons, an AI engineering roadmap and my page’s content together in one place.',
+      idea: 'A home for everything I share on my Alya Loading page: day-by-day Python lessons, a path for learning AI engineering, and all the reels in order.',
+      audience: 'People learning Python and AI engineering in Arabic',
+      role: 'I designed every screen in the Alya Loading identity and I am building it from scratch, each feature in its own branch and pull request.',
+      features: ['A page of Python lessons, day by day', 'A roadmap for learning AI engineering', 'All the reels and content in one place'],
+    },
   },
 }
