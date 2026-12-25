@@ -1,10 +1,10 @@
 import { useLanguage } from '../../i18n/language'
 
-function BrowserFrame({ project, basis = 'flex-[1_1_620px]' }) {
+function BrowserFrame({ project }) {
   const { t } = useLanguage()
 
   return (
-    <div className={`relative flex min-h-[320px] min-w-0 ${basis} items-end overflow-hidden rounded-card border border-line bg-tint px-6 pt-12 md:px-11`} style={{ backgroundImage: `radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, ${project.color} 26%, transparent), transparent 70%)` }}>
+    <div className="relative flex min-h-[320px] min-w-0 flex-[1_1_620px] items-end overflow-hidden rounded-card border border-line bg-tint px-6 pt-12 md:px-11" style={{ backgroundImage: `radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, ${project.color} 26%, transparent), transparent 70%)` }}>
 
       <div className="relative w-full overflow-hidden rounded-t-2xl border border-b-0 border-line shadow-[0_-6px_30px_rgb(27_39_64/0.1)]">
         <div dir="ltr" className="flex items-center gap-2 border-b border-[#E6E6E6] bg-white px-3.5 py-2.5">
