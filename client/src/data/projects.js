@@ -20,6 +20,7 @@ import sawmakHistory from '../assets/images/sawmak/history-dark.jpg'
 import sawmakCelebration from '../assets/images/sawmak/celebration.jpg'
 import sawmakWelcome from '../assets/images/sawmak/welcome.jpg'
 import sawmakMobile from '../assets/images/sawmak/mobile.jpg'
+import alyaLoadingCover from '../assets/images/alya-loading/cover.jpg'
 
 export const categories = ['web', 'desktop']
 
@@ -71,5 +72,14 @@ export const projects = [
     mobileImage: sawmakMobile,
     gallery: [sawmakCelebration, sawmakSplash, sawmakStats, sawmakHistory, sawmakWelcome],
     liveUrl: 'https://sawmak-sehtak.pages.dev/',
+  },
+  {
+    slug: 'alya-loading',
+    category: 'web',
+    color: 'var(--color-sun)',
+    year: '2026',
+    inProgress: true,
+    image: alyaLoadingCover,
+    liveUrl: '',
   },
 ]

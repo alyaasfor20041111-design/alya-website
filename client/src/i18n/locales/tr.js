@@ -266,5 +266,14 @@ export default {
         'Açık ve koyu mod, tam klavye ile gezinme',
       ],
     },
+    'alya-loading': {
+      title: 'Alya Loading',
+      badge: 'Kişisel proje · Eğitim platformu',
+      summary: 'Python derslerini, yapay zekâ mühendisliği yol haritasını ve sayfamın içeriğini tek yerde toplayan, Alya Loading kimliğinde bir site.',
+      idea: 'Alya Loading sayfamda paylaştığım her şeyin evi: gün gün Python dersleri, yapay zekâ mühendisliği öğrenme yolu ve sıralı tüm reels videoları.',
+      audience: 'Python ve yapay zekâ mühendisliğini Arapça öğrenenler',
+      role: 'Tüm ekranları Alya Loading kimliğinde tasarladım ve sıfırdan geliştiriyorum; her özellik kendi dalında ve pull request ile.',
+      features: ['Gün gün sıralı Python dersleri sayfası', 'Yapay zekâ mühendisliği öğrenme yol haritası', 'Tüm reels ve içerik tek yerde'],
+    },
   },
 }
