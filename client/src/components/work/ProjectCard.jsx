@@ -3,26 +3,31 @@ import CardCover from './CardCover'
 import StatusBadge from './StatusBadge'
 import { useLanguage } from '../../i18n/language'
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, heading: Heading = 'h3' }) {
   const { t } = useLanguage()
 
   return (
-    <article data-reveal data-tilt className="card-glow flex h-full flex-col overflow-hidden rounded-[30px]">
+    <article data-reveal className="group card-glow relative flex h-full flex-col overflow-hidden rounded-[28px] transition duration-500 hover:-translate-y-1 hover:shadow-deep">
       <CardCover project={project} />
-      <div className="flex grow flex-col gap-2.5 p-[30px]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="eyebrow" style={{ color: project.color }}>
-            {t.work.categories[project.category]}
+      <div className="flex grow flex-col gap-3 p-7">
+        <div className="flex min-h-7 items-center justify-between gap-3">
+          <span dir="ltr" className="font-mono text-sm text-soft">
+            {[project.number, project.year].filter(Boolean).join(' · ')}
           </span>
           <StatusBadge project={project} />
         </div>
-        <h3 className="text-[26px] font-semibold">{project.title}</h3>
-        <p className="text-base text-mut">{project.summary}</p>
-        {!project.building && (
-          <Link to={`/work/${project.slug}`} className="mt-auto self-start py-2.5 text-base font-semibold hover:text-pink">
-            {t.work.details}
-          </Link>
-        )}
+        <Heading className="text-2xl font-semibold">{project.title}</Heading>
+        <p className="line-clamp-2 text-mut">{project.summary}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 text-[15px]">
+          <span className="text-mut">{t.work.categories[project.category]}</span>
+          {project.building ? (
+            <span className="font-semibold text-soft">{t.work.soon}</span>
+          ) : (
+            <Link to={`/work/${project.slug}`} className="font-semibold transition-colors after:absolute after:inset-0 hover:text-pink">
+              {t.work.details}
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   )

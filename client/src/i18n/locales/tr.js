@@ -72,6 +72,7 @@ export default {
     mobileAlt: (title) => `${title} mobilde`,
     inProgress: 'Geliştiriliyor',
     building: 'Yapım aşamasında',
+    soon: 'Yakında',
   },
   articles: {
     title: 'Yazılar',

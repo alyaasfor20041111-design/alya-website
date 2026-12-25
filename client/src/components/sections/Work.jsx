@@ -17,7 +17,7 @@ function Work() {
     <section id="work" className="wrap flex flex-col gap-16 py-28 md:py-[140px]">
       <SectionTitle number="03" label="SELECTED WORK" title={t.work.title} note={t.work.note} />
       <FeaturedProject project={featured} />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:mx-auto md:[&>*:last-child:nth-child(odd)]:w-[calc(50%-0.75rem)] lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%-1rem)]">
         {others.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
