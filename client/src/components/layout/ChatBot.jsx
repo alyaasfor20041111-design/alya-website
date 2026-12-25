@@ -52,9 +52,15 @@ function Answer({ topic, close }) {
         <ul className="mt-2 flex flex-col gap-1.5">
           {projects.map((p) => (
             <li key={p.slug}>
-              <Link to={`/work/${p.slug}`} onClick={close} className={linkClass}>
-                {p.title}
-              </Link>
+              {p.building ? (
+                <span>
+                  {p.title} <span className="text-mut">· {t.work.building}</span>
+                </span>
+              ) : (
+                <Link to={`/work/${p.slug}`} onClick={close} className={linkClass}>
+                  {p.title}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

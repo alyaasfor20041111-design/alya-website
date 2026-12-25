@@ -26,7 +26,7 @@ function ProjectPage() {
   const { slug } = useParams()
   const { t } = useLanguage()
   const project = useProjects().find((p) => p.slug === slug)
-  if (!project) return <Navigate to="/work" replace />
+  if (!project || project.building) return <Navigate to="/work" replace />
 
   const labels = t.work.sections
   const facts = projectFacts(project, t.work.facts)

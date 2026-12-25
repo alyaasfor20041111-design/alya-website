@@ -71,6 +71,7 @@ export default {
     homeAlt: (title) => `${title} home page`,
     mobileAlt: (title) => `${title} on mobile`,
     inProgress: 'In progress',
+    building: 'Under construction',
   },
   articles: {
     title: 'Articles',

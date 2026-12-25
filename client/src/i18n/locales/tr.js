@@ -71,6 +71,7 @@ export default {
     homeAlt: (title) => `${title} ana sayfası`,
     mobileAlt: (title) => `${title} mobilde`,
     inProgress: 'Geliştiriliyor',
+    building: 'Yapım aşamasında',
   },
   articles: {
     title: 'Yazılar',
